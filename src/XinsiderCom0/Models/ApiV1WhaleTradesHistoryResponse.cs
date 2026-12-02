@@ -1,0 +1,40 @@
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Models;
+
+namespace XinsiderCom0.Models;
+
+public record ApiV1WhaleTradesHistoryResponse
+{
+    [JsonPropertyName("object")]
+    public string Object { get; } = "list";
+
+    [JsonPropertyName("data")]
+    public required IReadOnlyList<LargeTrade> Data { get; init; }
+
+    /// <summary>
+    /// Writer-backed age and coverage for this page; it is part of the representation and the ETag, while transport cache facts remain in meta.
+    /// </summary>
+    [JsonPropertyName("data_quality")]
+    public required DataQuality1 DataQuality { get; init; }
+
+    [JsonPropertyName("has_more")]
+    public required bool HasMore { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("next_cursor")]
+    public string? NextCursor { get; init; }
+
+    /// <summary>
+    /// Total matching rows when the read model exposes a count; absent (or null) when it does not.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("total")]
+    public int? Total { get; init; }
+
+    [JsonPropertyName("meta")]
+    public required LargeTradeHistoryMeta Meta { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}

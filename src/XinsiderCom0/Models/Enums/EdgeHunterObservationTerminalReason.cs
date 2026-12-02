@@ -1,0 +1,182 @@
+using System;
+using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Enum;
+
+namespace XinsiderCom0.Models.Enums;
+
+/// <summary>
+/// Closed 25-value terminal-reason vocabulary for the accountable Edge Hunter observation funnel. capacity_limited is intentional bounded provider-work admission and does not itself set the snapshot degraded. board_source_unavailable is a completed board-source failure; board_deadline_unavailable means live-board work missed either an internal configured-scope deadline or the outer fair-wave deadline; both classify only already-started rows, so for the upcoming source read funnel.sports[].board_upcoming_status instead; provider_unavailable is reserved for a holder read sent to the provider that failed, with no reusable holder page; holder_deadline_unavailable is holder cache/provider absolute-deadline exhaustion or a holder read local capacity never sent, with no reusable holder page.
+/// </summary>
+[JsonConverter(typeof(StringEnumConverter<EdgeHunterObservationTerminalReason>))]
+public sealed record EdgeHunterObservationTerminalReason : OpenStringEnum<EdgeHunterObservationTerminalReason>
+{
+    private EdgeHunterObservationTerminalReason(string value) : base(value)
+    {
+    }
+
+    public static readonly EdgeHunterObservationTerminalReason OutsideHorizon = new("outside_horizon");
+
+    public static readonly EdgeHunterObservationTerminalReason Resolved = new("resolved");
+
+    public static readonly EdgeHunterObservationTerminalReason ProviderClosed = new("provider_closed");
+
+    public static readonly EdgeHunterObservationTerminalReason ProviderExcluded = new("provider_excluded");
+
+    public static readonly EdgeHunterObservationTerminalReason InvalidMarket = new("invalid_market");
+
+    public static readonly EdgeHunterObservationTerminalReason MissingToken = new("missing_token");
+
+    public static readonly EdgeHunterObservationTerminalReason MissingStoredMarket = new("missing_stored_market");
+
+    public static readonly EdgeHunterObservationTerminalReason NotProviderLive = new("not_provider_live");
+
+    public static readonly EdgeHunterObservationTerminalReason BoardSourceUnavailable = new("board_source_unavailable");
+
+    public static readonly EdgeHunterObservationTerminalReason BoardDeadlineUnavailable = new(
+        "board_deadline_unavailable");
+
+    public static readonly EdgeHunterObservationTerminalReason PrimarySlateCandidate = new("primary_slate_candidate");
+
+    public static readonly EdgeHunterObservationTerminalReason ZeroIndexedHolderResearch = new(
+        "zero_indexed_holder_research");
+
+    public static readonly EdgeHunterObservationTerminalReason CapacityLimited = new("capacity_limited");
+
+    public static readonly EdgeHunterObservationTerminalReason ProviderUnavailable = new("provider_unavailable");
+
+    public static readonly EdgeHunterObservationTerminalReason HolderDeadlineUnavailable = new(
+        "holder_deadline_unavailable");
+
+    public static readonly EdgeHunterObservationTerminalReason HolderComputationUnavailable = new(
+        "holder_computation_unavailable");
+
+    public static readonly EdgeHunterObservationTerminalReason HolderScanIncomplete = new("holder_scan_incomplete");
+
+    public static readonly EdgeHunterObservationTerminalReason NoCurrentGradedHolder = new("no_current_graded_holder");
+
+    public static readonly EdgeHunterObservationTerminalReason SplitHolderPile = new("split_holder_pile");
+
+    public static readonly EdgeHunterObservationTerminalReason PriceUnavailable = new("price_unavailable");
+
+    public static readonly EdgeHunterObservationTerminalReason WiderHolderEmitted = new("wider_holder_emitted");
+
+    public static readonly EdgeHunterObservationTerminalReason InPlayEmitted = new("in_play_emitted");
+
+    public static readonly EdgeHunterObservationTerminalReason InPlayStaleObserved = new("in_play_stale_observed");
+
+    public static readonly EdgeHunterObservationTerminalReason InPlayDirectionalUnavailable = new(
+        "in_play_directional_unavailable");
+
+    public static readonly EdgeHunterObservationTerminalReason InternalUnclassified = new("internal_unclassified");
+
+    public TResult Match<TResult>(Func<TResult> onOutsideHorizon,
+        Func<TResult> onResolved,
+        Func<TResult> onProviderClosed,
+        Func<TResult> onProviderExcluded,
+        Func<TResult> onInvalidMarket,
+        Func<TResult> onMissingToken,
+        Func<TResult> onMissingStoredMarket,
+        Func<TResult> onNotProviderLive,
+        Func<TResult> onBoardSourceUnavailable,
+        Func<TResult> onBoardDeadlineUnavailable,
+        Func<TResult> onPrimarySlateCandidate,
+        Func<TResult> onZeroIndexedHolderResearch,
+        Func<TResult> onCapacityLimited,
+        Func<TResult> onProviderUnavailable,
+        Func<TResult> onHolderDeadlineUnavailable,
+        Func<TResult> onHolderComputationUnavailable,
+        Func<TResult> onHolderScanIncomplete,
+        Func<TResult> onNoCurrentGradedHolder,
+        Func<TResult> onSplitHolderPile,
+        Func<TResult> onPriceUnavailable,
+        Func<TResult> onWiderHolderEmitted,
+        Func<TResult> onInPlayEmitted,
+        Func<TResult> onInPlayStaleObserved,
+        Func<TResult> onInPlayDirectionalUnavailable,
+        Func<TResult> onInternalUnclassified,
+        Func<string, TResult> otherwise) =>
+        this switch
+        {
+            _ when this == OutsideHorizon => onOutsideHorizon(),
+            _ when this == Resolved => onResolved(),
+            _ when this == ProviderClosed => onProviderClosed(),
+            _ when this == ProviderExcluded => onProviderExcluded(),
+            _ when this == InvalidMarket => onInvalidMarket(),
+            _ when this == MissingToken => onMissingToken(),
+            _ when this == MissingStoredMarket => onMissingStoredMarket(),
+            _ when this == NotProviderLive => onNotProviderLive(),
+            _ when this == BoardSourceUnavailable => onBoardSourceUnavailable(),
+            _ when this == BoardDeadlineUnavailable => onBoardDeadlineUnavailable(),
+            _ when this == PrimarySlateCandidate => onPrimarySlateCandidate(),
+            _ when this == ZeroIndexedHolderResearch => onZeroIndexedHolderResearch(),
+            _ when this == CapacityLimited => onCapacityLimited(),
+            _ when this == ProviderUnavailable => onProviderUnavailable(),
+            _ when this == HolderDeadlineUnavailable => onHolderDeadlineUnavailable(),
+            _ when this == HolderComputationUnavailable => onHolderComputationUnavailable(),
+            _ when this == HolderScanIncomplete => onHolderScanIncomplete(),
+            _ when this == NoCurrentGradedHolder => onNoCurrentGradedHolder(),
+            _ when this == SplitHolderPile => onSplitHolderPile(),
+            _ when this == PriceUnavailable => onPriceUnavailable(),
+            _ when this == WiderHolderEmitted => onWiderHolderEmitted(),
+            _ when this == InPlayEmitted => onInPlayEmitted(),
+            _ when this == InPlayStaleObserved => onInPlayStaleObserved(),
+            _ when this == InPlayDirectionalUnavailable => onInPlayDirectionalUnavailable(),
+            _ when this == InternalUnclassified => onInternalUnclassified(),
+            _ => otherwise(Value)
+        };
+
+    public void Match(Action onOutsideHorizon,
+        Action onResolved,
+        Action onProviderClosed,
+        Action onProviderExcluded,
+        Action onInvalidMarket,
+        Action onMissingToken,
+        Action onMissingStoredMarket,
+        Action onNotProviderLive,
+        Action onBoardSourceUnavailable,
+        Action onBoardDeadlineUnavailable,
+        Action onPrimarySlateCandidate,
+        Action onZeroIndexedHolderResearch,
+        Action onCapacityLimited,
+        Action onProviderUnavailable,
+        Action onHolderDeadlineUnavailable,
+        Action onHolderComputationUnavailable,
+        Action onHolderScanIncomplete,
+        Action onNoCurrentGradedHolder,
+        Action onSplitHolderPile,
+        Action onPriceUnavailable,
+        Action onWiderHolderEmitted,
+        Action onInPlayEmitted,
+        Action onInPlayStaleObserved,
+        Action onInPlayDirectionalUnavailable,
+        Action onInternalUnclassified,
+        Action<string> otherwise)
+    {
+        if (this == OutsideHorizon) onOutsideHorizon();
+        else if (this == Resolved) onResolved();
+        else if (this == ProviderClosed) onProviderClosed();
+        else if (this == ProviderExcluded) onProviderExcluded();
+        else if (this == InvalidMarket) onInvalidMarket();
+        else if (this == MissingToken) onMissingToken();
+        else if (this == MissingStoredMarket) onMissingStoredMarket();
+        else if (this == NotProviderLive) onNotProviderLive();
+        else if (this == BoardSourceUnavailable) onBoardSourceUnavailable();
+        else if (this == BoardDeadlineUnavailable) onBoardDeadlineUnavailable();
+        else if (this == PrimarySlateCandidate) onPrimarySlateCandidate();
+        else if (this == ZeroIndexedHolderResearch) onZeroIndexedHolderResearch();
+        else if (this == CapacityLimited) onCapacityLimited();
+        else if (this == ProviderUnavailable) onProviderUnavailable();
+        else if (this == HolderDeadlineUnavailable) onHolderDeadlineUnavailable();
+        else if (this == HolderComputationUnavailable) onHolderComputationUnavailable();
+        else if (this == HolderScanIncomplete) onHolderScanIncomplete();
+        else if (this == NoCurrentGradedHolder) onNoCurrentGradedHolder();
+        else if (this == SplitHolderPile) onSplitHolderPile();
+        else if (this == PriceUnavailable) onPriceUnavailable();
+        else if (this == WiderHolderEmitted) onWiderHolderEmitted();
+        else if (this == InPlayEmitted) onInPlayEmitted();
+        else if (this == InPlayStaleObserved) onInPlayStaleObserved();
+        else if (this == InPlayDirectionalUnavailable) onInPlayDirectionalUnavailable();
+        else if (this == InternalUnclassified) onInternalUnclassified();
+        else otherwise(Value);
+    }
+}

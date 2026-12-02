@@ -1,0 +1,32 @@
+using System;
+using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Models;
+
+namespace XinsiderCom0.Models;
+
+public record ExportJobExpiredRequest
+{
+    /// <summary>
+    /// Stable event id, identical across retries of the same logical event.
+    /// </summary>
+    [JsonPropertyName("id")]
+    public required string Id { get; init; }
+
+    [JsonPropertyName("type")]
+    public string Type { get; } = "export_job_expired";
+
+    /// <summary>
+    /// When the producer recorded the event; for a trade event, the fill time. Retries resend the same body, so it is not the time of the attempt.
+    /// </summary>
+    [JsonPropertyName("created_at")]
+    public required DateTimeOffset CreatedAt { get; init; }
+
+    /// <summary>
+    /// <c>export_job_expired</c> data: the owner's ready export passed retention.
+    /// </summary>
+    [JsonPropertyName("data")]
+    public required ExportJobExpiredData Data { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}
