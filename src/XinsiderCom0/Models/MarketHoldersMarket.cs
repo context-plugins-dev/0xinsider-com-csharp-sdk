@@ -11,10 +11,18 @@ public record MarketHoldersMarket
     /// <c>mkt_</c>-prefixed market id.
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("condition_id")]
-    public required string ConditionId { get; init; }
+    public required string ConditionId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("title")]
     public required string? Title { get; init; }
@@ -53,7 +61,11 @@ public record MarketHoldersMarket
     /// A settled market's roster is whatever the provider still lists as open; it empties as holders redeem.
     /// </summary>
     [JsonPropertyName("status")]
-    public required Status8 Status { get; init; }
+    public required StatusMarketHoldersMarket Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

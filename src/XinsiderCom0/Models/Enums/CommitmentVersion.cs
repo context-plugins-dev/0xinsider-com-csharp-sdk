@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Explicit proof provenance: 1 retains historic eight-field canonical JSON; 2 binds stable pick_id and version without pick_rank.
 /// </summary>
 [JsonConverter(typeof(IntEnumConverter<CommitmentVersion>))]
-public sealed record CommitmentVersion : OpenIntEnum<CommitmentVersion>
+public sealed class CommitmentVersion : OpenIntEnum<CommitmentVersion>
 {
     private CommitmentVersion(long value) : base(value)
     {

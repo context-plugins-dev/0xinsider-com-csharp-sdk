@@ -11,7 +11,11 @@ public record WebhookSecretRotation
     /// idle when no staged rotation exists, pending after prepare, and overlap after activate while both signing secrets are accepted.
     /// </summary>
     [JsonPropertyName("status")]
-    public required Status10XinsiderComWebhooksApi Status { get; init; }
+    public required StatusWebhookSecretRotation Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// When the previous signing secret stops being emitted and accepted. null outside the overlap phase.

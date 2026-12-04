@@ -79,6 +79,52 @@ public record PickOfTheDayCommitmentPayload
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(PickOfTheDayCommitmentPayload)} holds no value.");
     }
+
+    public virtual bool Equals(PickOfTheDayCommitmentPayload? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetPickOfTheDayCommitmentPayloadV1(out var value) => other.TryGetPickOfTheDayCommitmentPayloadV1(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetPickOfTheDayCommitmentPayloadV2(out var value) => other.TryGetPickOfTheDayCommitmentPayloadV2(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetPickOfTheDayCommitmentPayloadV1(out var pickOfTheDayCommitmentPayloadV1Value))
+        {
+            hash.Add(0);
+            hash.AddValue(pickOfTheDayCommitmentPayloadV1Value);
+        }
+        else if (TryGetPickOfTheDayCommitmentPayloadV2(out var pickOfTheDayCommitmentPayloadV2Value))
+        {
+            hash.Add(1);
+            hash.AddValue(pickOfTheDayCommitmentPayloadV2Value);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(2);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class PickOfTheDayCommitmentPayloadConverter : JsonConverter<PickOfTheDayCommitmentPayload>

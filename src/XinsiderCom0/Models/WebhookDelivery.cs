@@ -20,16 +20,28 @@ public record WebhookDelivery
     /// Stable event id for this delivery; identical across retries of the same logical event.
     /// </summary>
     [JsonPropertyName("event_id")]
-    public required string EventId { get; init; }
+    public required string EventId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("event_type")]
-    public required WebhookEventType EventType { get; init; }
+    public required WebhookEventType EventType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Delivery lifecycle state (e.g. pending, delivered, dead_letter).
     /// </summary>
     [JsonPropertyName("status")]
-    public required string Status { get; init; }
+    public required string Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Number of delivery attempts made so far.

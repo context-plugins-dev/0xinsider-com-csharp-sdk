@@ -34,14 +34,14 @@ public sealed class Games
     /// Get one game
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1GamesResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1GamesResponseGetGame"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetGameError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// The same game object GET /api/v1/games returns, for one event_slug, including soccer 1X2 home, draw and away market sides and draw_offered. The slug is the identity the live_sports_updated webhook pulse carries, so a receiver can read the full game straight from a pulse. A slug outside the published coverage returns 404, including a real Polymarket event in a sport this deployment does not serve; GET /api/v1/games names what is covered.
     /// </remarks>
-    public Task<ApiV1GamesResponse1> GetGame(GetGameRequest request,
+    public Task<ApiV1GamesResponseGetGame> GetGame(GetGameRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -54,7 +54,7 @@ public sealed class Games
             ],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiV1GamesResponse1>(),
+            JsonResponse.Create<ApiV1GamesResponseGetGame>(),
             GetGameError.Response,
             AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
             requestOptions,
@@ -64,7 +64,7 @@ public sealed class Games
     /// List covered games
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1GamesResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListGamesError"/> when the server returns an error response.</exception>

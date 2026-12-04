@@ -16,12 +16,12 @@ public sealed record GetMarketHoldersRequest
     /// <summary>
     /// Keep holders netting one side. <c>all</c> (default) lists both.
     /// </summary>
-    public Outcome2 Outcome { get; init; } = Outcome2.All;
+    public OutcomeGetMarketHolders Outcome { get; init; } = OutcomeGetMarketHolders.All;
 
     /// <summary>
     /// Narrow within the graded cohort: <c>S</c> keeps S, <c>A</c> keeps S and A, <c>B</c> (default) keeps S, A and B. <c>C</c>, <c>D</c> and <c>F</c> are rejected with 400: the route lists the S/A/B cohort only. The cohort is the wallet's current grade (<c>traders.latest_grade</c>), so no value here reaches a C, D, F or ungraded holder; those are counted only in <c>scan.wallet_count</c>. <c>min_grade=D</c> on GET /api/v1/positions does return C and D, which is one of the three reasons the two routes' counts differ for the same market.
     /// </summary>
-    public MinGrade3 MinGrade { get; init; } = MinGrade3.B;
+    public MinGradeVariantEjgovv MinGrade { get; init; } = MinGradeVariantEjgovv.B;
 
     /// <summary>
     /// Maximum holders per page. Out-of-range values are clamped to 1..100.

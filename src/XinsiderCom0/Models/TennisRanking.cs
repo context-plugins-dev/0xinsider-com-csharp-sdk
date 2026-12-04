@@ -22,7 +22,11 @@ public record TennisRanking
     /// The player ranking tour.
     /// </summary>
     [JsonPropertyName("tour")]
-    public required Tour1 Tour { get; init; }
+    public required TourTennisRanking Tour
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The standings provider.

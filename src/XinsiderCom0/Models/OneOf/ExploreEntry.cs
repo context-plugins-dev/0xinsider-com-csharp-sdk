@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 
 namespace XinsiderCom0.Models.OneOf;
@@ -65,6 +66,50 @@ public record ExploreEntry
         else if (TryGetExploreStandalone(out var exploreStandaloneValue)) onExploreStandalone(exploreStandaloneValue);
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(ExploreEntry)} holds no value.");
+    }
+
+    public virtual bool Equals(ExploreEntry? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetExploreGroup(out var value) => other.TryGetExploreGroup(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetExploreStandalone(out var value) => other.TryGetExploreStandalone(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetExploreGroup(out var exploreGroupValue))
+        {
+            hash.Add(0);
+            hash.AddValue(exploreGroupValue);
+        }
+        else if (TryGetExploreStandalone(out var exploreStandaloneValue))
+        {
+            hash.Add(1);
+            hash.AddValue(exploreStandaloneValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(2);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
     }
 }
 

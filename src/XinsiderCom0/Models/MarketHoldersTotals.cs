@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 
@@ -39,10 +40,18 @@ public record MarketHoldersTotals
     public required double NoUsd { get; init; }
 
     [JsonPropertyName("yes_grades")]
-    public required MarketHoldersSideGrades YesGrades { get; init; }
+    public required MarketHoldersSideGrades YesGrades
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("no_grades")]
-    public required MarketHoldersSideGrades NoGrades { get; init; }
+    public required MarketHoldersSideGrades NoGrades
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

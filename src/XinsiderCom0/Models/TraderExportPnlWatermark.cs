@@ -7,10 +7,18 @@ namespace XinsiderCom0.Models;
 public record TraderExportPnlWatermark
 {
     [JsonPropertyName("source")]
-    public required string Source { get; init; }
+    public required string Source
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("coverage")]
-    public required string Coverage { get; init; }
+    public required string Coverage
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("revision")]
     public required long? Revision { get; init; }

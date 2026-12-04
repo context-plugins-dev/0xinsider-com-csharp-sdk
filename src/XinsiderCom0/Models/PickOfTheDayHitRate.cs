@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
 
@@ -71,19 +73,31 @@ public record PickOfTheDayHitRate
     /// Pre-formatted net profit for display, e.g. "+$100" / "-$40". Whole dollars, signed, round-then-signed so a rounds-to-zero record reads "+$0" (never "-$0"). Convenience only; net_profit_usd is the source value.
     /// </summary>
     [JsonPropertyName("net_profit_display")]
-    public required string NetProfitDisplay { get; init; }
+    public required string NetProfitDisplay
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Pre-formatted ROI for display, e.g. "+8.3%" / "-20.0%". One decimal, signed, round-then-signed so a rounds-to-zero record reads "+0.0%" (never "-0.0%"). Convenience only; roi_pct is the source value.
     /// </summary>
     [JsonPropertyName("roi_display")]
-    public required string RoiDisplay { get; init; }
+    public required string RoiDisplay
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Pre-formatted win rate for display, e.g. "92.3%". One decimal, unsigned. Convenience only; pct is the source value.
     /// </summary>
     [JsonPropertyName("win_rate_display")]
-    public required string WinRateDisplay { get; init; }
+    public required string WinRateDisplay
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Cumulative net return in stake units over the same valued win/loss population as net_profit_usd.
@@ -115,7 +129,11 @@ public record PickOfTheDayHitRate
     /// Aggregate CLV state. Counts remain available for mixed measured/pending/unavailable populations.
     /// </summary>
     [JsonPropertyName("clv_state")]
-    public required ClvState ClvState { get; init; }
+    public required ClvState ClvState
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Visible resolved archive rows with valid basis-specific CLV entry evidence. Known-source bases require CLOB provenance; historical_provider_price_match instead requires source provenance to remain null and the latest provider p entry in the one-hour window at or before publication to match the stored display.
@@ -212,8 +230,98 @@ public record PickOfTheDayHitRate
     /// Cumulative track-record series, one point per decided (win/loss) pick in ascending pick_date order (pending and void picks add no point). A non-valued decided row carries cumulative profit forward while advancing hit rate. The last point's net_profit_usd and hit_rate_pct equal the headline net_profit_usd and pct by construction. Empty when nothing is decided.
     /// </summary>
     [JsonPropertyName("series")]
-    public required IReadOnlyList<Series> Series { get; init; }
+    public required IReadOnlyList<Series> Series
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PickOfTheDayHitRate? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Wins.ValueEquals(other.Wins)
+            && Losses.ValueEquals(other.Losses)
+            && Decided.ValueEquals(other.Decided)
+            && Pct.ValueEquals(other.Pct)
+            && Void.ValueEquals(other.Void)
+            && Pending.ValueEquals(other.Pending)
+            && StakeUsd.ValueEquals(other.StakeUsd)
+            && NetProfitUsd.ValueEquals(other.NetProfitUsd)
+            && StakedUsd.ValueEquals(other.StakedUsd)
+            && RoiPct.ValueEquals(other.RoiPct)
+            && NetProfitDisplay.ValueEquals(other.NetProfitDisplay)
+            && RoiDisplay.ValueEquals(other.RoiDisplay)
+            && WinRateDisplay.ValueEquals(other.WinRateDisplay)
+            && UnitScore.ValueEquals(other.UnitScore)
+            && UnitScoreDisplay.ValueEquals(other.UnitScoreDisplay)
+            && ClvPending.ValueEquals(other.ClvPending)
+            && ClvUnavailable.ValueEquals(other.ClvUnavailable)
+            && ClvState.ValueEquals(other.ClvState)
+            && ClvEligible.ValueEquals(other.ClvEligible)
+            && ClvTotal.ValueEquals(other.ClvTotal)
+            && ClvMeasured.ValueEquals(other.ClvMeasured)
+            && ClvApplicable.ValueEquals(other.ClvApplicable)
+            && ClvNotApplicable.ValueEquals(other.ClvNotApplicable)
+            && ClvCoveragePct.ValueEquals(other.ClvCoveragePct)
+            && ClvCoverageDisplay.ValueEquals(other.ClvCoverageDisplay)
+            && ClvCoverageExplanation.ValueEquals(other.ClvCoverageExplanation)
+            && ClvAvgPct.ValueEquals(other.ClvAvgPct)
+            && ClvAvgDisplay.ValueEquals(other.ClvAvgDisplay)
+            && ClvAvgPp.ValueEquals(other.ClvAvgPp)
+            && ClvAvgPpDisplay.ValueEquals(other.ClvAvgPpDisplay)
+            && ClvBeatsClose.ValueEquals(other.ClvBeatsClose)
+            && ClvTies.ValueEquals(other.ClvTies)
+            && Series.ValueEquals(other.Series)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Wins);
+        hash.AddValue(Losses);
+        hash.AddValue(Decided);
+        hash.AddValue(Pct);
+        hash.AddValue(Void);
+        hash.AddValue(Pending);
+        hash.AddValue(StakeUsd);
+        hash.AddValue(NetProfitUsd);
+        hash.AddValue(StakedUsd);
+        hash.AddValue(RoiPct);
+        hash.AddValue(NetProfitDisplay);
+        hash.AddValue(RoiDisplay);
+        hash.AddValue(WinRateDisplay);
+        hash.AddValue(UnitScore);
+        hash.AddValue(UnitScoreDisplay);
+        hash.AddValue(ClvPending);
+        hash.AddValue(ClvUnavailable);
+        hash.AddValue(ClvState);
+        hash.AddValue(ClvEligible);
+        hash.AddValue(ClvTotal);
+        hash.AddValue(ClvMeasured);
+        hash.AddValue(ClvApplicable);
+        hash.AddValue(ClvNotApplicable);
+        hash.AddValue(ClvCoveragePct);
+        hash.AddValue(ClvCoverageDisplay);
+        hash.AddValue(ClvCoverageExplanation);
+        hash.AddValue(ClvAvgPct);
+        hash.AddValue(ClvAvgDisplay);
+        hash.AddValue(ClvAvgPp);
+        hash.AddValue(ClvAvgPpDisplay);
+        hash.AddValue(ClvBeatsClose);
+        hash.AddValue(ClvTies);
+        hash.AddValue(Series);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

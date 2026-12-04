@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 
@@ -9,10 +10,18 @@ public record ApiErrorError
     public string Object { get; } = "error";
 
     [JsonPropertyName("error")]
-    public required Error Error { get; init; }
+    public required Error Error
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("meta")]
-    public required ResponseMeta Meta { get; init; }
+    public required ResponseMeta Meta
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

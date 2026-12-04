@@ -33,7 +33,7 @@ public sealed class Leaderboard
     /// Get trader leaderboard
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1LeaderboardResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListLeaderboardError"/> when the server returns an error response.</exception>
@@ -68,7 +68,7 @@ public sealed class Leaderboard
     /// List trending wallets
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1LeaderboardTrendingResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListTrendingWalletsError"/> when the server returns an error response.</exception>

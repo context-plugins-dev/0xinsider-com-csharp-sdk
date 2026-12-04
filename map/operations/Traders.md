@@ -140,7 +140,7 @@ Accessor: `client.Traders` · Source: `src/XinsiderCom0/Api/Traders.cs` · 18 op
 | --- | --- |
 | `GetTraderRequest` | `src/XinsiderCom0/Requests/Traders/GetTraderRequest.cs` |
 | `Expand0XinsiderComTradersApi` | `src/XinsiderCom0/Models/Enums/Expand0XinsiderComTradersApi.cs` |
-| `Expand10XinsiderComTradersApi` | `src/XinsiderCom0/Models/Enums/Expand10XinsiderComTradersApi.cs` |
+| `ExpandVariantKiupkc` | `src/XinsiderCom0/Models/Enums/ExpandVariantKiupkc.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
 | `ApiV1TraderResponse` | `src/XinsiderCom0/Models/ApiV1TraderResponse.cs` |
 | `GetTraderError` | `src/XinsiderCom0/Errors/GetTraderError.cs` |

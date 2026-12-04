@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
@@ -7,10 +8,18 @@ namespace XinsiderCom0.Models;
 public record TopPosition
 {
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("address")]
-    public required string Address { get; init; }
+    public required string Address
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("username")]
     public required string? Username { get; init; }
@@ -19,7 +28,11 @@ public record TopPosition
     public required string? Grade { get; init; }
 
     [JsonPropertyName("side")]
-    public required Side0XinsiderComMarketsApi Side { get; init; }
+    public required Side0XinsiderComMarketsApi Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The Polymarket CLOB token id (ERC1155 asset id, decimal string) for this outcome; null when unavailable (e.g. unsynced markets).

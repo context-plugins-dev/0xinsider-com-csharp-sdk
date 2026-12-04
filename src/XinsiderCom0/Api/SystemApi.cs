@@ -31,7 +31,7 @@ public sealed class SystemApi
     /// API discovery
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1Response"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetApiDiscoveryError"/> when the server returns an error response.</exception>
@@ -58,7 +58,7 @@ public sealed class SystemApi
     /// Which reads the API serves for Polymarket
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1CoverageResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetCoverageError"/> when the server returns an error response.</exception>
@@ -85,7 +85,7 @@ public sealed class SystemApi
     /// Health check
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1HealthResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHealthError"/> when the server returns an error response.</exception>
@@ -115,7 +115,7 @@ public sealed class SystemApi
     /// Get platform capability matrix
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1PlatformsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetPlatformsError"/> when the server returns an error response.</exception>
@@ -142,7 +142,7 @@ public sealed class SystemApi
     /// Redirect to the canonical OpenAPI spec
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RedirectApiOpenapiSpecError"/> when the server returns an error response.</exception>

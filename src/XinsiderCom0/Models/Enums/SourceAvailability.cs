@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Whether that half had a source body at all. not_applicable means the sport has no configured source for that half.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<SourceAvailability>))]
-public sealed record SourceAvailability : OpenStringEnum<SourceAvailability>
+public sealed class SourceAvailability : OpenStringEnum<SourceAvailability>
 {
     private SourceAvailability(string value) : base(value)
     {

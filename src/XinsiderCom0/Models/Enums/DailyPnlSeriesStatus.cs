@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// <c>ready</c> when daily_pnl_series is served; an all-zero one is a wallet with no sports or esports P&amp;L in the window. <c>pending</c> when the wallet's sports and esports record does not carry its daily series yet, or the wallet is not in the 0xinsider database: daily_pnl_series is empty and never means zero. Retry later.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<DailyPnlSeriesStatus>))]
-public sealed record DailyPnlSeriesStatus : OpenStringEnum<DailyPnlSeriesStatus>
+public sealed class DailyPnlSeriesStatus : OpenStringEnum<DailyPnlSeriesStatus>
 {
     private DailyPnlSeriesStatus(string value) : base(value)
     {

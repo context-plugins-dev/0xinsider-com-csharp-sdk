@@ -14,13 +14,21 @@ public record PickOfTheDayCommitmentPayloadV1
     /// Frozen pre-game price of the backed side, 0..1, as the plain decimal text of the stored NUMERIC at full stored precision, trailing zeros included. A string, never a number: a float round-trip would change the bytes and break the hash. Deliberately not normalized -- 0.545000 stays "0.545000".
     /// </summary>
     [JsonPropertyName("backed_price")]
-    public required string BackedPrice { get; init; }
+    public required string BackedPrice
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Provider condition id of the backed market.
     /// </summary>
     [JsonPropertyName("condition_id")]
-    public required string ConditionId { get; init; }
+    public required string ConditionId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Frozen provider kickoff, whole seconds, UTC, literal Z. Fixed precision, never a shortest-lossless rendering.
@@ -38,13 +46,21 @@ public record PickOfTheDayCommitmentPayloadV1
     /// Index of the backed outcome within the market.
     /// </summary>
     [JsonPropertyName("pick_outcome_index")]
-    public required PickOutcomeIndex PickOutcomeIndex { get; init; }
+    public required PickOutcomeIndex PickOutcomeIndex
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Frozen display label of the backed outcome.
     /// </summary>
     [JsonPropertyName("pick_outcome_label")]
-    public required string PickOutcomeLabel { get; init; }
+    public required string PickOutcomeLabel
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// 1-based daily slot.

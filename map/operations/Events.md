@@ -18,9 +18,9 @@ Accessor: `client.Events` · Source: `src/XinsiderCom0/Api/Events.cs` · 1 opera
 | Type | Source |
 | --- | --- |
 | `GetEventReplaySinceRequest` | `src/XinsiderCom0/Requests/Events/GetEventReplaySinceRequest.cs` |
-| `MinGrade1` | `src/XinsiderCom0/Models/Enums/MinGrade1.cs` |
+| `MinGradeGetEventReplaySince` | `src/XinsiderCom0/Models/Enums/MinGradeGetEventReplaySince.cs` |
 | `MinSize` | `src/XinsiderCom0/Models/AnyOf/MinSize.cs` |
-| `Expand1` | `src/XinsiderCom0/Models/Enums/Expand1.cs` |
+| `ExpandGetEventReplaySince` | `src/XinsiderCom0/Models/Enums/ExpandGetEventReplaySince.cs` |
 | `Expand` | `src/XinsiderCom0/Models/Enums/Expand.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
 | `ApiV1EventsFeedSinceResponse` | `src/XinsiderCom0/Models/ApiV1EventsFeedSinceResponse.cs` |

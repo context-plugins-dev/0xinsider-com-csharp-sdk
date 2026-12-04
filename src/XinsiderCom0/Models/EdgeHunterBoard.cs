@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Core.Validation.Attributes;
 using XinsiderCom0.Models.Enums;
@@ -34,13 +35,21 @@ public record EdgeHunterBoard
     /// live uses the current graded holder pile; db_only is a weaker stored-data fallback.
     /// </summary>
     [JsonPropertyName("ranking_source")]
-    public required RankingSource1 RankingSource { get; init; }
+    public required RankingSourceEdgeHunterBoard RankingSource
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// degraded means directional enrichment was unavailable.
     /// </summary>
     [JsonPropertyName("directional_source")]
-    public required DirectionalSource1 DirectionalSource { get; init; }
+    public required DirectionalSourceEdgeHunterBoard DirectionalSource
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("cached_age_seconds")]
     [Minimum(0)]
@@ -64,8 +73,52 @@ public record EdgeHunterBoard
 
     [JsonPropertyName("rows")]
     [MaxLength(30)]
-    public required IReadOnlyList<EdgeHunterRow> Rows { get; init; }
+    public required IReadOnlyList<EdgeHunterRow> Rows
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(EdgeHunterBoard? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return AsOf.ValueEquals(other.AsOf)
+            && HorizonHours.ValueEquals(other.HorizonHours)
+            && MinGrade.ValueEquals(other.MinGrade)
+            && RankingSource.ValueEquals(other.RankingSource)
+            && DirectionalSource.ValueEquals(other.DirectionalSource)
+            && CachedAgeSeconds.ValueEquals(other.CachedAgeSeconds)
+            && Viewer.ValueEquals(other.Viewer)
+            && FreeRank.ValueEquals(other.FreeRank)
+            && Total.ValueEquals(other.Total)
+            && Rows.ValueEquals(other.Rows)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(AsOf);
+        hash.AddValue(HorizonHours);
+        hash.AddValue(MinGrade);
+        hash.AddValue(RankingSource);
+        hash.AddValue(DirectionalSource);
+        hash.AddValue(CachedAgeSeconds);
+        hash.AddValue(Viewer);
+        hash.AddValue(FreeRank);
+        hash.AddValue(Total);
+        hash.AddValue(Rows);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

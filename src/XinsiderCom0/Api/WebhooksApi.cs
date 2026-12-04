@@ -34,7 +34,7 @@ public sealed class WebhooksApi
     /// Activate a staged builder webhook signing secret
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksRotateSecretActivateResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ActivateWebhookSecretError"/> when the server returns an error response.</exception>
@@ -61,14 +61,14 @@ public sealed class WebhooksApi
     /// Create a builder webhook destination
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksResponseWithoutHasMore"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateWebhookError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Creates a pending HTTPS webhook destination. The response includes one-time signing_secret and verification.token values. Deliveries are not sent until the endpoint is verified, and verification requires the destination to answer 2xx to a signed webhook.verification challenge (see POST /api/v1/webhooks/{id}/verify). The subscribable event_types and their data payload shapes are described by GET /api/v1/webhooks/events; the per-endpoint delivery log is GET /api/v1/webhooks/{id}/deliveries. Export lifecycle event types (export_job_ready, export_job_failed, export_job_expired, export_job_cancelled) are delivered only to the API-key account that created the export and contain no download URL; use the authorized export status and download routes. Four subscribable event types are Pro-only and only deliver to API keys on an active Pro subscription. whale_trades_inserted is one of them, gated by the same SubscriberScope::InsiderOnly mechanism as the other three (each type carries its own LiveEventContract entry; they share the scope value). The other three: wallet_grade_changed (data: wallet, trader_id, old_grade, new_grade, direction (upgrade|downgrade), skill_index, final_score, date) fires on a Pass-2 grade transition; insider_radar_flag_raised (data: trade_id, wallet, trader_id, condition_id, suspicion_score, track, side (yes|no), size, price) fires the first time a trade's suspicion score crosses the radar flag threshold; sharp_money_flow_detected (data: condition_id, net_flow_usd, abs_net_flow_usd, dominant_side (yes|no), grade_floor (S|A|B|C|D|F), whale_trade_count, window) fires when a scheduled scanner detects ranked-trader net flow crossing a threshold (up or down) on a market, and smart_money_flow_detected is its deprecated spelling of the same event. live_sports_updated (data: event_slug, game_id, league, version, changed, observed_at, published_at, status, period, clock, live, ended, scores, series_format, snapshot_url) is ungated and fires as a bounded per-game pulse when a live game's scores, status, period or live/ended state moves: at most one delivery per game per 20 seconds, with a live or ended transition exempt from that interval, and the game clock alone never firing one. version is a durable per-game ordinal, changed lists the material fields that moved since that game's previous delivered pulse, and snapshot_url is where to re-read the whole game after a gap. Delivery signing: each delivery request carries one or more HMAC-SHA256 signatures in the x-0xinsider-signature header as comma-separated v1= candidates. During staged rotation, the current and previous signing secrets are both signed for one hour; while 0xinsider rotates the key every signing secret is derived from, each also signs under the previous key, so the secret you hold keeps verifying. Up to four candidates; accept any valid candidate. Each candidate is HMAC-SHA256(signing_secret, "."). The signed is sent separately as x-0xinsider-timestamp (unix seconds). To verify a delivery: read x-0xinsider-timestamp, reject it if it differs from the current time by more than 300 seconds, recompute each candidate over "." with the active secrets, and compare using a constant-time comparison. Each delivery also carries x-0xinsider-event-id, x-0xinsider-event-type, x-0xinsider-delivery-id, and x-0xinsider-delivery-attempt headers. Retries and disabling: ordinary transient delivery failures use stable jitter between half and the existing 60, 120, 240, 480, 960, 1920 and 3600-second upper bounds (retry_policy.retry_horizon_seconds = 7380); on 408, 429, or 5xx, a valid Retry-After delta-seconds or HTTP-date replaces that one wait and is clamped to 60–3600 seconds, while missing, malformed, past, or non-retryable-response hints use the ordinary schedule. The delivery still has eight attempts (retry_policy.max_attempts), and an eighth failure becomes dead_letter.
     /// </remarks>
-    public Task<ApiV1WebhooksResponse1> CreateWebhook(CreateWebhookOperationRequest request,
+    public Task<ApiV1WebhooksResponseWithoutHasMore> CreateWebhook(CreateWebhookOperationRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -81,7 +81,7 @@ public sealed class WebhooksApi
             ],
             HttpMethod.Post,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<ApiV1WebhooksResponse1>(),
+            JsonResponse.Create<ApiV1WebhooksResponseWithoutHasMore>(),
             CreateWebhookError.Response,
             AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
             requestOptions,
@@ -91,7 +91,7 @@ public sealed class WebhooksApi
     /// Admit asynchronous webhook verification
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksVerificationAttemptsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateWebhookVerificationAttemptError"/> when the server returns an error response.</exception>
@@ -121,14 +121,14 @@ public sealed class WebhooksApi
     /// Disable a builder webhook destination
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksResponseWithoutHasMore"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteWebhookError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Soft-deletes a webhook destination owned by the authenticated API key user. Existing delivery audit rows remain retained.
     /// </remarks>
-    public Task<ApiV1WebhooksResponse1> DeleteWebhook(DeleteWebhookRequest request,
+    public Task<ApiV1WebhooksResponseWithoutHasMore> DeleteWebhook(DeleteWebhookRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -141,7 +141,7 @@ public sealed class WebhooksApi
             ],
             HttpMethod.Delete,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiV1WebhooksResponse1>(),
+            JsonResponse.Create<ApiV1WebhooksResponseWithoutHasMore>(),
             DeleteWebhookError.Response,
             AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
             requestOptions,
@@ -151,14 +151,14 @@ public sealed class WebhooksApi
     /// Get one builder webhook destination
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksResponseWithoutHasMore"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetWebhookError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns one webhook destination owned by the authenticated API key user.
     /// </remarks>
-    public Task<ApiV1WebhooksResponse1> GetWebhook(GetWebhookRequest request,
+    public Task<ApiV1WebhooksResponseWithoutHasMore> GetWebhook(GetWebhookRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -168,7 +168,7 @@ public sealed class WebhooksApi
             [new HeaderParam("X-Query-Validation", request.XQueryValidation)],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiV1WebhooksResponse1>(),
+            JsonResponse.Create<ApiV1WebhooksResponseWithoutHasMore>(),
             GetWebhookError.Response,
             AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
             requestOptions,
@@ -178,7 +178,7 @@ public sealed class WebhooksApi
     /// Read webhook verification attempt status
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksVerificationAttemptsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetWebhookVerificationAttemptError"/> when the server returns an error response.</exception>
@@ -205,7 +205,7 @@ public sealed class WebhooksApi
     /// List webhook delivery log
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksDeliveriesResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListWebhookDeliveriesError"/> when the server returns an error response.</exception>
@@ -232,7 +232,7 @@ public sealed class WebhooksApi
     /// List webhook event catalog
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksEventsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListWebhookEventsError"/> when the server returns an error response.</exception>
@@ -259,7 +259,7 @@ public sealed class WebhooksApi
     /// List builder webhook destinations
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListWebhooksError"/> when the server returns an error response.</exception>
@@ -286,7 +286,7 @@ public sealed class WebhooksApi
     /// Prepare a staged builder webhook signing secret
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksRotateSecretPrepareResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PrepareWebhookSecretError"/> when the server returns an error response.</exception>
@@ -313,7 +313,7 @@ public sealed class WebhooksApi
     /// Redeliver a dead-lettered webhook delivery
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksDeliveriesRedeliverResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RedeliverWebhookDeliveryError"/> when the server returns an error response.</exception>
@@ -343,7 +343,7 @@ public sealed class WebhooksApi
     /// Retire the previous builder webhook signing secret
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksRotateSecretRetireResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RetireWebhookSecretError"/> when the server returns an error response.</exception>
@@ -370,7 +370,7 @@ public sealed class WebhooksApi
     /// Rotate a builder webhook signing secret
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksRotateSecretResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RotateWebhookSecretError"/> when the server returns an error response.</exception>
@@ -400,14 +400,14 @@ public sealed class WebhooksApi
     /// Update a builder webhook destination
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksResponseWithoutHasMore"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateWebhookError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Updates name, HTTPS URL, event types, or enabled state. URL changes force pending_verification and return a new verification token; the new destination must answer 2xx to the signed webhook.verification challenge before deliveries resume. A URL change returns 409 with error.reason=webhook_delivery_in_progress while this destination has an active delivery; retry the same mutation after that request completes.
     /// </remarks>
-    public Task<ApiV1WebhooksResponse1> UpdateWebhook(UpdateWebhookOperationRequest request,
+    public Task<ApiV1WebhooksResponseWithoutHasMore> UpdateWebhook(UpdateWebhookOperationRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -420,7 +420,7 @@ public sealed class WebhooksApi
             ],
             new HttpMethod("PATCH"),
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<ApiV1WebhooksResponse1>(),
+            JsonResponse.Create<ApiV1WebhooksResponseWithoutHasMore>(),
             UpdateWebhookError.Response,
             AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
             requestOptions,
@@ -430,7 +430,7 @@ public sealed class WebhooksApi
     /// Verify a builder webhook destination
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WebhooksVerifyResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="VerifyWebhookError"/> when the server returns an error response.</exception>

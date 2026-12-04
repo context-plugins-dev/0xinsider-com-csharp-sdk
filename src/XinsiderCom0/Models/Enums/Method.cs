@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// MCP method to invoke.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Method>))]
-public sealed record Method : OpenStringEnum<Method>
+public sealed class Method : OpenStringEnum<Method>
 {
     private Method(string value) : base(value)
     {

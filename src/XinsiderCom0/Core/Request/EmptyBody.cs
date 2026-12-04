@@ -1,5 +1,4 @@
 using System.Net.Http;
-using XinsiderCom0.Core.Extensions;
 
 namespace XinsiderCom0.Core.Request;
 
@@ -9,7 +8,7 @@ internal sealed class EmptyBody : IRequest
 
     private EmptyBody() { }
 
-    public HttpContent Get() => HttpContent.None;
+    public HttpContent? Get() => null;
 
     public bool CanRetry => true;
 }

@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
 
@@ -13,7 +15,7 @@ public record EdgeHunterSelection
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("kind")]
-    public Kind1? Kind { get; init; }
+    public KindSports? Kind { get; init; }
 
     /// <summary>
     /// Resolved legacy canonical bucket or non_sport for an unmappable category.
@@ -78,4 +80,40 @@ public record EdgeHunterSelection
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(EdgeHunterSelection? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Kind.ValueEquals(other.Kind)
+            && Category.ValueEquals(other.Category)
+            && Sports.ValueEquals(other.Sports)
+            && Leagues.ValueEquals(other.Leagues)
+            && MarketTypes.ValueEquals(other.MarketTypes)
+            && ConditionIds.ValueEquals(other.ConditionIds)
+            && EventSlugs.ValueEquals(other.EventSlugs)
+            && SeriesSlugs.ValueEquals(other.SeriesSlugs)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Kind);
+        hash.AddValue(Category);
+        hash.AddValue(Sports);
+        hash.AddValue(Leagues);
+        hash.AddValue(MarketTypes);
+        hash.AddValue(ConditionIds);
+        hash.AddValue(EventSlugs);
+        hash.AddValue(SeriesSlugs);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

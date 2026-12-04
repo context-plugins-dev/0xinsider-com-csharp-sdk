@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
@@ -13,7 +14,11 @@ public record SharpMoneyFlowDetectedData
     /// Polymarket condition id of the market.
     /// </summary>
     [JsonPropertyName("condition_id")]
-    public required string ConditionId { get; init; }
+    public required string ConditionId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Signed ranked-trader net flow in USD over <c>window</c>: positive is net into YES, negative net into NO.
@@ -31,13 +36,21 @@ public record SharpMoneyFlowDetectedData
     /// <c>yes</c> when <c>net_flow_usd</c> is 0 or more, else <c>no</c>.
     /// </summary>
     [JsonPropertyName("dominant_side")]
-    public required DominantSide DominantSide { get; init; }
+    public required DominantSide DominantSide
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Minimum trader grade included in the flow.
     /// </summary>
     [JsonPropertyName("grade_floor")]
-    public required GradeFloor GradeFloor { get; init; }
+    public required GradeFloor GradeFloor
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Ranked-trader large fills that make up the flow.
@@ -49,7 +62,11 @@ public record SharpMoneyFlowDetectedData
     /// Window the flow was aggregated over, for example <c>24h</c>.
     /// </summary>
     [JsonPropertyName("window")]
-    public required string Window { get; init; }
+    public required string Window
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -15,13 +15,17 @@ public record AgentRegistration
     /// </summary>
     [JsonPropertyName("api_key")]
     [RegularExpression("^oxi_sk_test_[0-9a-f]{64}$")]
-    public required string ApiKey { get; init; }
+    public required string ApiKey
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Always false: this key never reaches live data.
     /// </summary>
     [JsonPropertyName("livemode")]
-    public string Livemode { get; } = "False";
+    public bool Livemode { get; } = false;
 
     [JsonPropertyName("environment")]
     public string Environment { get; } = "sandbox";
@@ -30,13 +34,21 @@ public record AgentRegistration
     public required DateTimeOffset CreatedAt { get; init; }
 
     [JsonPropertyName("sandbox")]
-    public required Sandbox Sandbox { get; init; }
+    public required Sandbox Sandbox
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// What live data needs, and where each credential comes from. Both need a person: an account with an active Pro subscription.
     /// </summary>
     [JsonPropertyName("live_access")]
-    public required LiveAccess LiveAccess { get; init; }
+    public required LiveAccess LiveAccess
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 
@@ -18,7 +19,11 @@ public record TraderSyncedData
     /// Proxy wallet address.
     /// </summary>
     [JsonPropertyName("wallet")]
-    public required string Wallet { get; init; }
+    public required string Wallet
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

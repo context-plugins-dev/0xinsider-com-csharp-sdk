@@ -32,13 +32,17 @@ public record PickOfTheDayLedgerUncommittedEntry
     /// Always true: this pick has no commitment and never will.
     /// </summary>
     [JsonPropertyName("pre_commitment")]
-    public string PreCommitment { get; } = "True";
+    public bool PreCommitment { get; } = true;
 
     /// <summary>
     /// How the pick settled, or pending.
     /// </summary>
     [JsonPropertyName("outcome")]
-    public required Outcome20XinsiderComPickOfTheDayApi Outcome { get; init; }
+    public required OutcomePickOfTheDayLedgerUncommittedEntry Outcome
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Omitted while the pick is pending; once it settles, why the site withdrew it from its track record, or null when the pick counts. provider_game_cancelled: Polymarket marked the game Cancelled while the pick was pending. published_after_kickoff: the pick was published at or after its game started, including a suspended match that resumed later, so it was never a pre-game pick; this can be set after the pick settled. A withdrawn pick stays here with its real outcome, but the site's record leaves it out of every count and money figure.
@@ -78,14 +82,22 @@ public record PickOfTheDayLedgerUncommittedEntry
     /// </summary>
     [JsonPropertyName("permalink")]
     [Format(FormatKind.Uri)]
-    public required string Permalink { get; init; }
+    public required string Permalink
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Stable pick row identity as decimal text. Never use a quality rank as identity.
     /// </summary>
     [JsonPropertyName("pick_id")]
     [RegularExpression("^[1-9][0-9]*$")]
-    public required string PickId { get; init; }
+    public required string PickId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Compatibility release slot. No quality claim; historic scheduling order is retained.

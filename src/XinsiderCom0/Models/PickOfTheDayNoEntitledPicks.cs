@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 
 namespace XinsiderCom0.Models;
@@ -28,7 +29,11 @@ public record PickOfTheDayNoEntitledPicks
     /// </summary>
     [JsonPropertyName("picks")]
     [MaxLength(0)]
-    public required IReadOnlyList<PickOfTheDay> Picks { get; init; }
+    public required IReadOnlyList<PickOfTheDay> Picks
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Zero entitled proof-readable picks.
@@ -41,13 +46,21 @@ public record PickOfTheDayNoEntitledPicks
     /// </summary>
     [JsonPropertyName("locked_picks")]
     [MinLength(1)]
-    public required IReadOnlyList<LockedPick> LockedPicks { get; init; }
+    public required IReadOnlyList<LockedPick> LockedPicks
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Actionable status, including Upgrade to Max when only locked ranks are published.
     /// </summary>
     [JsonPropertyName("message")]
-    public required string Message { get; init; }
+    public required string Message
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Rank-ordered entitled selections that have not released. Every row retains release_at and kickoff; unauthorized scheduled ranks appear only in identity-free locked_picks.
@@ -72,4 +85,42 @@ public record PickOfTheDayNoEntitledPicks
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PickOfTheDayNoEntitledPicks? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return State.ValueEquals(other.State)
+            && PickDate.ValueEquals(other.PickDate)
+            && Picks.ValueEquals(other.Picks)
+            && PickCount.ValueEquals(other.PickCount)
+            && LockedPicks.ValueEquals(other.LockedPicks)
+            && Message.ValueEquals(other.Message)
+            && ScheduledPicks.ValueEquals(other.ScheduledPicks)
+            && ProofPendingPicks.ValueEquals(other.ProofPendingPicks)
+            && SupersedesPickId.ValueEquals(other.SupersedesPickId)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(State);
+        hash.AddValue(PickDate);
+        hash.AddValue(Picks);
+        hash.AddValue(PickCount);
+        hash.AddValue(LockedPicks);
+        hash.AddValue(Message);
+        hash.AddValue(ScheduledPicks);
+        hash.AddValue(ProofPendingPicks);
+        hash.AddValue(SupersedesPickId);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

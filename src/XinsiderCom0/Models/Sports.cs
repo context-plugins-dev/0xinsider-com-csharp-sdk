@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
@@ -7,10 +8,18 @@ namespace XinsiderCom0.Models;
 public record Sports
 {
     [JsonPropertyName("status")]
-    public required Status12 Status { get; init; }
+    public required StatusSports Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("source")]
-    public required string Source { get; init; }
+    public required string Source
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("live_match_key")]

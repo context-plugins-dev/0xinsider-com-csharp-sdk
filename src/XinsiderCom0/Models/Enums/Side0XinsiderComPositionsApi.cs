@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Binary outcome side. Non-binary positions are not surfaced on V1.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Side0XinsiderComPositionsApi>))]
-public sealed record Side0XinsiderComPositionsApi : OpenStringEnum<Side0XinsiderComPositionsApi>
+public sealed class Side0XinsiderComPositionsApi : OpenStringEnum<Side0XinsiderComPositionsApi>
 {
     private Side0XinsiderComPositionsApi(string value) : base(value)
     {

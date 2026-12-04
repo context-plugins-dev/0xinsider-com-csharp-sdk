@@ -76,7 +76,11 @@ public record PickOfTheDayArchiveEntry
     /// Settlement outcome of the backed side; 'pending' until the market resolves.
     /// </summary>
     [JsonPropertyName("outcome")]
-    public required Outcome0XinsiderComPickOfTheDayApi Outcome { get; init; }
+    public required Outcome0XinsiderComPickOfTheDayApi Outcome
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Pre-formatted settlement status for display: "Win" / "Loss" / "Void" / "Pending" -- the outcome enum above as a label, from the same formatter the pick payload's outcome_display uses. Convenience only; outcome is the source value.
@@ -216,7 +220,11 @@ public record PickOfTheDayArchiveEntry
     /// </summary>
     [JsonPropertyName("pick_id")]
     [RegularExpression("^[1-9][0-9]*$")]
-    public required string PickId { get; init; }
+    public required string PickId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Compatibility release slot. No quality claim; historic scheduling order is retained.

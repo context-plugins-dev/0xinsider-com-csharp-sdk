@@ -33,12 +33,12 @@ public sealed record ListSmartMoneyFlowsRequest
     /// <summary>
     /// Filter by source platform. all is a request-side no-op.
     /// </summary>
-    public Platform Platform { get; init; } = Platform.All;
+    public PlatformAll Platform { get; init; } = PlatformAll.All;
 
     /// <summary>
     /// Minimum latest trader grade included in the flow. Default B means S/A/B only; unranked traders are excluded.
     /// </summary>
-    public MinGrade1 MinGrade { get; init; } = MinGrade1.B;
+    public MinGradeC MinGrade { get; init; } = MinGradeC.B;
 
     /// <summary>
     /// Optional post-aggregate flow direction filter.

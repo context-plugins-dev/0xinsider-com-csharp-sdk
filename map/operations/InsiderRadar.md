@@ -11,7 +11,7 @@ Accessor: `client.InsiderRadar` · Source: `src/XinsiderCom0/Api/InsiderRadar.cs
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `GetInsiderRadarFlag(GetInsiderRadarFlagRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `ApiV1InsiderRadarResponse1`
+- **Returns**: `ApiV1InsiderRadarResponseGetInsiderRadarFlag`
 - **Error**: `ApiException<GetInsiderRadarFlagError>` — **Case A (typed)**
 - **Error accessors**: `TryGetApiErrorModel([NotNullWhen(true)] out ApiErrorModel? value)` [400, 401, 402, 403, 404, 408, 423, 429, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -19,7 +19,7 @@ Accessor: `client.InsiderRadar` · Source: `src/XinsiderCom0/Api/InsiderRadar.cs
 | --- | --- |
 | `GetInsiderRadarFlagRequest` | `src/XinsiderCom0/Requests/InsiderRadar/GetInsiderRadarFlagRequest.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
-| `ApiV1InsiderRadarResponse1` | `src/XinsiderCom0/Models/ApiV1InsiderRadarResponse1.cs` |
+| `ApiV1InsiderRadarResponseGetInsiderRadarFlag` | `src/XinsiderCom0/Models/ApiV1InsiderRadarResponseGetInsiderRadarFlag.cs` |
 | `GetInsiderRadarFlagError` | `src/XinsiderCom0/Errors/GetInsiderRadarFlagError.cs` |
 | `ApiErrorModel` | `src/XinsiderCom0/Models/ApiErrorModel.cs` |
 

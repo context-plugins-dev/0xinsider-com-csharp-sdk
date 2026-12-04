@@ -12,7 +12,11 @@ namespace XinsiderCom0.Models;
 public record TrustFreshness
 {
     [JsonPropertyName("status")]
-    public required Status6 Status { get; init; }
+    public required StatusTrustFreshness Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("as_of")]

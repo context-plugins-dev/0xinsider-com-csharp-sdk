@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Directional evidence provenance for Edge Hunter signals collections. The default board carries this provenance in data.directional_source and omits this optional meta field.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<DirectionalSource>))]
-public sealed record DirectionalSource : OpenStringEnum<DirectionalSource>
+public sealed class DirectionalSource : OpenStringEnum<DirectionalSource>
 {
     private DirectionalSource(string value) : base(value)
     {

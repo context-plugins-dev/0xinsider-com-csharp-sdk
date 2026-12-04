@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Backend-computed staleness bucket derived from last_reconciled_at.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Freshness0XinsiderComPositionsApi>))]
-public sealed record Freshness0XinsiderComPositionsApi : OpenStringEnum<Freshness0XinsiderComPositionsApi>
+public sealed class Freshness0XinsiderComPositionsApi : OpenStringEnum<Freshness0XinsiderComPositionsApi>
 {
     private Freshness0XinsiderComPositionsApi(string value) : base(value)
     {

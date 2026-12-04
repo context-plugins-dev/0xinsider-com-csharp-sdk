@@ -22,31 +22,51 @@ public record ComboLifecycleStats
     /// Exact decimal string from the stored chain or SQL value; preserve precision until display.
     /// </summary>
     [JsonPropertyName("split_usdc")]
-    public required string SplitUsdc { get; init; }
+    public required string SplitUsdc
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Exact decimal string from the stored chain or SQL value; preserve precision until display.
     /// </summary>
     [JsonPropertyName("merge_usdc")]
-    public required string MergeUsdc { get; init; }
+    public required string MergeUsdc
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Exact decimal string from the stored chain or SQL value; preserve precision until display.
     /// </summary>
     [JsonPropertyName("redeemed_shares")]
-    public required string RedeemedShares { get; init; }
+    public required string RedeemedShares
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Exact decimal string from the stored chain or SQL value; preserve precision until display.
     /// </summary>
     [JsonPropertyName("redeemed_usdc")]
-    public required string RedeemedUsdc { get; init; }
+    public required string RedeemedUsdc
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Exact decimal string from the stored chain or SQL value; preserve precision until display.
     /// </summary>
     [JsonPropertyName("compressed_usdc")]
-    public required string CompressedUsdc { get; init; }
+    public required string CompressedUsdc
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("last_event_at")]
     public required DateTimeOffset LastEventAt { get; init; }

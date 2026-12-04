@@ -11,13 +11,25 @@ namespace XinsiderCom0.Models;
 public record CategorySkillModelReadiness
 {
     [JsonPropertyName("status")]
-    public required Status30XinsiderComTradersApi Status { get; init; }
+    public required StatusLive Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("model_version")]
-    public required string ModelVersion { get; init; }
+    public required string ModelVersion
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("taxonomy_version")]
-    public required string TaxonomyVersion { get; init; }
+    public required string TaxonomyVersion
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("observation_started_at")]
     public required DateTimeOffset ObservationStartedAt { get; init; }

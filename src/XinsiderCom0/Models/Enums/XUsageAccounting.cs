@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<XUsageAccounting>))]
-public sealed record XUsageAccounting : OpenStringEnum<XUsageAccounting>
+public sealed class XUsageAccounting : OpenStringEnum<XUsageAccounting>
 {
     private XUsageAccounting(string value) : base(value)
     {

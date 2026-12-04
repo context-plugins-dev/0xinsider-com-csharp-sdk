@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Stable schema identifier for the selected serialization.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<SchemaVersion>))]
-public sealed record SchemaVersion : OpenStringEnum<SchemaVersion>
+public sealed class SchemaVersion : OpenStringEnum<SchemaVersion>
 {
     private SchemaVersion(string value) : base(value)
     {

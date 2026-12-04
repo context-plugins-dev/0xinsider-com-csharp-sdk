@@ -41,7 +41,7 @@ public record Stats
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("exact")]
-    public TraderStatsExact2? Exact { get; init; }
+    public TraderStatsExactStats? Exact { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -131,7 +131,7 @@ internal sealed class OAuth2AuthorizationCodeStrategy
         if (pkce is not null)
         {
             queryParams.Add(new Param("code_challenge", pkce.Challenge));
-            queryParams.Add(new Param("code_challenge_method", pkce.Method.Value));
+            queryParams.Add(new Param("code_challenge_method", pkce.Method));
         }
         return queryParams;
     }
@@ -142,9 +142,12 @@ internal sealed class OAuth2AuthorizationCodeStrategy
         using var rng = RandomNumberGenerator.Create();
         rng.GetBytes(bytes);
         var verifier = Base64UrlEncode(bytes);
-        var challenge = method.Match(
-            onS256: () => Base64UrlEncode(Sha256Hash(Encoding.ASCII.GetBytes(verifier))),
-            onPlain: () => verifier);
+        var challenge = method switch
+        {
+            PkceMethod.S256 => Base64UrlEncode(Sha256Hash(Encoding.ASCII.GetBytes(verifier))),
+            PkceMethod.Plain => verifier,
+            _ => throw new ArgumentOutOfRangeException(nameof(method), method, $"{nameof(PkceMethod)} holds no known value."),
+        };
         return new PkceValues(verifier, challenge, method);
     }
 

@@ -12,7 +12,11 @@ public record LargeTrade
     /// Prefixed ID (wt_...).
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("traded_at")]
     public required DateTimeOffset TradedAt { get; init; }
@@ -21,7 +25,11 @@ public record LargeTrade
     public required double SizeUsd { get; init; }
 
     [JsonPropertyName("side")]
-    public required Side Side { get; init; }
+    public required Side Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Traded outcome label (e.g. "Yes"/"No"/team name), resolved provider-first from the trade's outcome_index against market_canonical (index 0 -&gt; yes, 1 -&gt; no). Distinct axis from side (BUY/SELL): side is the trade direction, outcome is which leg was traded. null for multi-outcome (outcome_index &gt;= 2) or unsynced markets, and for a Polymarket trade recorded before 2026-04-02T00:00:00Z unless its stored outcome_index was verified against the fill's own trade records (before that date the stored index was wrong for a large share of trades; an unverified side is unknown, not defaulted).
@@ -86,10 +94,18 @@ public record LargeTrade
     public double? MarketVolumeShare { get; init; }
 
     [JsonPropertyName("trader")]
-    public required Trader Trader { get; init; }
+    public required Trader Trader
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("market")]
-    public required Market Market { get; init; }
+    public required Market Market
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

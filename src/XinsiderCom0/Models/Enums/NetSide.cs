@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Aggregate recent flow direction on the market; null when unavailable.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<NetSide>))]
-public sealed record NetSide : OpenStringEnum<NetSide>
+public sealed class NetSide : OpenStringEnum<NetSide>
 {
     private NetSide(string value) : base(value)
     {

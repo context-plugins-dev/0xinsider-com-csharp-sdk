@@ -33,14 +33,14 @@ public sealed class InsiderRadar
     /// Get insider radar flag by ID
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1InsiderRadarResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1InsiderRadarResponseGetInsiderRadarFlag"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetInsiderRadarFlagError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Deprecated alias of GET /api/v1/suspicious-trades/{id} (2026-09-23), kept live until its sunset on 2027-02-01 (#29351); responses carry Deprecation, Sunset and a Link rel="successor-version" to it, and from that date the path answers 410 Gone with error.code endpoint_retired. The envelope keeps object: radar_flag, so an integration that branches on it keeps working here. Returns one suspicious-trading radar flag by raw whale_alerts.id or the rf_-prefixed id emitted by list responses. A flag on a market outside sports and esports returns 404 not_found with error.reason=market_out_of_scope (#27305); stop requesting it.
     /// </remarks>
-    public Task<ApiV1InsiderRadarResponse1> GetInsiderRadarFlag(GetInsiderRadarFlagRequest request,
+    public Task<ApiV1InsiderRadarResponseGetInsiderRadarFlag> GetInsiderRadarFlag(GetInsiderRadarFlagRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -53,7 +53,7 @@ public sealed class InsiderRadar
             ],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiV1InsiderRadarResponse1>(),
+            JsonResponse.Create<ApiV1InsiderRadarResponseGetInsiderRadarFlag>(),
             GetInsiderRadarFlagError.Response,
             AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
             requestOptions,
@@ -63,7 +63,7 @@ public sealed class InsiderRadar
     /// Get insider radar flags
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1InsiderRadarResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListInsiderRadarError"/> when the server returns an error response.</exception>

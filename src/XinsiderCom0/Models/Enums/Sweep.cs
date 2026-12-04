@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// win when every decided pick on the day won, loss when every one lost, over at least three decided (win or loss) picks with nothing pending. Omitted for every other day. A void is not a result: it neither lifts a day over the floor nor spoils a sweep.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Sweep>))]
-public sealed record Sweep : OpenStringEnum<Sweep>
+public sealed class Sweep : OpenStringEnum<Sweep>
 {
     private Sweep(string value) : base(value)
     {

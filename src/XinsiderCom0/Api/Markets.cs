@@ -35,7 +35,7 @@ public sealed class Markets
     /// Batch market flow
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1MarketsFlowBatchResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="BatchGetMarketFlowError"/> when the server returns an error response.</exception>
@@ -65,7 +65,7 @@ public sealed class Markets
     /// Batch market intelligence
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1MarketsIntelBatchResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="BatchGetMarketIntelError"/> when the server returns an error response.</exception>
@@ -95,7 +95,7 @@ public sealed class Markets
     /// Explore markets
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1MarketsExploreResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ExploreMarketsError"/> when the server returns an error response.</exception>
@@ -133,7 +133,7 @@ public sealed class Markets
     /// Get Edge Hunter
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1EdgeHunterResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetEdgeHunterError"/> when the server returns an error response.</exception>
@@ -179,7 +179,7 @@ public sealed class Markets
     /// Get market OHLC price candles
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1MarketCandlesResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetMarketCandlesError"/> when the server returns an error response.</exception>
@@ -209,7 +209,7 @@ public sealed class Markets
     /// Get market context (Markdown)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="string"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetMarketContextMarkdownError"/> when the server returns an error response.</exception>
@@ -236,7 +236,7 @@ public sealed class Markets
     /// Get a market's flow and top positions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1MarketFlowResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetMarketFlowError"/> when the server returns an error response.</exception>
@@ -266,7 +266,7 @@ public sealed class Markets
     /// List a market's graded holders
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1MarketHoldersResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetMarketHoldersError"/> when the server returns an error response.</exception>
@@ -301,7 +301,7 @@ public sealed class Markets
     /// Get market intelligence
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1MarketIntelResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetMarketIntelError"/> when the server returns an error response.</exception>
@@ -331,7 +331,7 @@ public sealed class Markets
     /// Get market live snapshot
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1MarketSnapshotResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetMarketSnapshotError"/> when the server returns an error response.</exception>
@@ -360,7 +360,7 @@ public sealed class Markets
     /// <summary>
     /// Retired sports edge endpoint
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListPreGameSideObservationsError"/> when the server returns an error response.</exception>
@@ -385,7 +385,7 @@ public sealed class Markets
     /// <summary>
     /// Retired sports edge endpoint
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListPreGameSidesError"/> when the server returns an error response.</exception>
@@ -411,7 +411,7 @@ public sealed class Markets
     /// List ranked sharp-money flows
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1MarketsSharpMoneyFlowsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListSharpMoneyFlowsError"/> when the server returns an error response.</exception>
@@ -449,7 +449,7 @@ public sealed class Markets
     /// List ranked sharp-money flows (deprecated alias)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1MarketsSmartMoneyFlowsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListSmartMoneyFlowsError"/> when the server returns an error response.</exception>
@@ -486,7 +486,7 @@ public sealed class Markets
     /// <summary>
     /// Retired sports edge endpoint
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListSportsEdgeObservationsError"/> when the server returns an error response.</exception>
@@ -511,7 +511,7 @@ public sealed class Markets
     /// <summary>
     /// Retired sports edge endpoint
     /// </summary>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListSportsEdgeSignalsError"/> when the server returns an error response.</exception>
@@ -537,7 +537,7 @@ public sealed class Markets
     /// Search markets
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1MarketsSearchResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SearchMarketsError"/> when the server returns an error response.</exception>

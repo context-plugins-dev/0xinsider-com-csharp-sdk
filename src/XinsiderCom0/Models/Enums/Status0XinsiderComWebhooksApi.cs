@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// active: the event has a firing producer callsite. dormant: advertised and subscribable, but does not yet enqueue any delivery.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Status0XinsiderComWebhooksApi>))]
-public sealed record Status0XinsiderComWebhooksApi : OpenStringEnum<Status0XinsiderComWebhooksApi>
+public sealed class Status0XinsiderComWebhooksApi : OpenStringEnum<Status0XinsiderComWebhooksApi>
 {
     private Status0XinsiderComWebhooksApi(string value) : base(value)
     {

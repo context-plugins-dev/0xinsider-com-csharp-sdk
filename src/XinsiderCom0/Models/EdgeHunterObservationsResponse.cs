@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Core.Validation.Attributes;
 using XinsiderCom0.Models.Enums;
@@ -20,7 +21,11 @@ public record EdgeHunterObservationsResponse
     public string View { get; } = "observations";
 
     [JsonPropertyName("data")]
-    public required IReadOnlyList<EdgeHunterObservation> Data { get; init; }
+    public required IReadOnlyList<EdgeHunterObservation> Data
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("has_more")]
     public required bool HasMore { get; init; }
@@ -48,29 +53,45 @@ public record EdgeHunterObservationsResponse
     /// </summary>
     [JsonPropertyName("degradation_reasons")]
     [UniqueItems]
-    public required IReadOnlyList<EdgeHunterObservationDegradationReason> DegradationReasons { get; init; }
+    public required IReadOnlyList<EdgeHunterObservationDegradationReason> DegradationReasons
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Measured coverage of the frozen canonical observation generation and this requested page. For sports and esports reads, the first four counts remain global through category, cohort and all selectors; with admission=most_held_48h they count that selection's generation, where every wider_holder candidate it did not take is capacity_limited. They are neither a census of all provider markets nor a count of successfully evaluated holders. Selected and returned counts describe the requested projection. An unmappable legacy category synthesizes a zero-work empty generation with all six counts zero and no degradation reasons; it does not read the all-sports cache.
     /// </summary>
     [JsonPropertyName("coverage")]
-    public required EdgeHunterObservationCoverage Coverage { get; init; }
+    public required EdgeHunterObservationCoverage Coverage
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Per-sport accountable funnel for the full observation snapshot, returned on every page.
     /// </summary>
     [JsonPropertyName("funnel")]
-    public required EdgeHunterFunnelReport Funnel { get; init; }
+    public required EdgeHunterFunnelReport Funnel
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("meta")]
-    public required ResponseMeta Meta { get; init; }
+    public required ResponseMeta Meta
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Normalized axes requested with a selector or category; omitted on an unselected default read.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("selection")]
-    public EdgeHunterSelection1? Selection { get; init; }
+    public EdgeHunterSelectionVariantKmgtju? Selection { get; init; }
 
     /// <summary>
     /// Echoes the opt-in admission rule a request named; omitted on a default read. When present, data, funnel, coverage, degraded and degradation_reasons describe that selection, not the default one.
@@ -96,4 +117,54 @@ public record EdgeHunterObservationsResponse
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(EdgeHunterObservationsResponse? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Object.ValueEquals(other.Object)
+            && View.ValueEquals(other.View)
+            && Data.ValueEquals(other.Data)
+            && HasMore.ValueEquals(other.HasMore)
+            && NextCursor.ValueEquals(other.NextCursor)
+            && SnapshotAsOf.ValueEquals(other.SnapshotAsOf)
+            && Degraded.ValueEquals(other.Degraded)
+            && DegradationReasons.ValueEquals(other.DegradationReasons)
+            && Coverage.ValueEquals(other.Coverage)
+            && Funnel.ValueEquals(other.Funnel)
+            && Meta.ValueEquals(other.Meta)
+            && Selection.ValueEquals(other.Selection)
+            && Admission.ValueEquals(other.Admission)
+            && Departures.ValueEquals(other.Departures)
+            && SignalsAsOf.ValueEquals(other.SignalsAsOf)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Object);
+        hash.AddValue(View);
+        hash.AddValue(Data);
+        hash.AddValue(HasMore);
+        hash.AddValue(NextCursor);
+        hash.AddValue(SnapshotAsOf);
+        hash.AddValue(Degraded);
+        hash.AddValue(DegradationReasons);
+        hash.AddValue(Coverage);
+        hash.AddValue(Funnel);
+        hash.AddValue(Meta);
+        hash.AddValue(Selection);
+        hash.AddValue(Admission);
+        hash.AddValue(Departures);
+        hash.AddValue(SignalsAsOf);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

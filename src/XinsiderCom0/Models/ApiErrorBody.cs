@@ -11,10 +11,18 @@ public record ApiErrorBody
     /// FROZEN: an existing value never changes meaning. request_timeout (408, #16146) was added the way insufficient_scope was: the handler did not answer inside the server's 30-second timeout. Retry-After and retry_at ride on it only for a safe method (GET, HEAD); a timed-out mutation may have completed, so check its state and reuse its Idempotency-Key.
     /// </summary>
     [JsonPropertyName("code")]
-    public required Code Code { get; init; }
+    public required Code Code
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("message")]
-    public required string Message { get; init; }
+    public required string Message
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("doc_url")]
@@ -40,7 +48,7 @@ public record ApiErrorBody
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("reason")]
-    public Reason10XinsiderComMarketsApi? Reason { get; init; }
+    public ReasonCursorExpired? Reason { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
 
@@ -15,7 +16,11 @@ public record TraderPnl
     /// Prefixed trader ID (<c>trd_...</c>).
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Representation parameters applied to this body. Present only when the request sent <c>from</c>, <c>to</c> or <c>sections</c>; omitted otherwise, which is what keeps a no-parameter response identical to the one this route served before the parameters existed.
@@ -34,7 +39,11 @@ public record TraderPnl
     /// <c>ready</c> when the series is served; an empty one is a wallet with no sports or esports day, or one that traded no sports or esports market (#30589, #30657) or trades only combos (#30637). <c>pending</c> when the wallet's sports and esports record does not carry the daily series yet: every section is empty, realized is null, and the empty sections never mean zero. Retry later.
     /// </summary>
     [JsonPropertyName("series_status")]
-    public required SeriesStatus SeriesStatus { get; init; }
+    public required SeriesStatus SeriesStatus
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// How the daily series adds up to the wallet's Sports P&amp;L, full precision: dated_pnl + undated_pnl = realized_pnl. null while series_status is pending, and for a wallet that traded no sports or esports market or trades only combos, which has no record (#30589, #30657, #30637).
@@ -54,7 +63,7 @@ public record TraderPnl
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("stats")]
-    public Stats1? Stats { get; init; }
+    public StatsTraderPnl? Stats { get; init; }
 
     /// <summary>
     /// Per-month P&amp;L aggregation. Present unless the request's <c>sections</c> excluded it. Whole months over the full stored history, never clipped to <c>from</c>/<c>to</c>, so a month is never a partial month.
@@ -79,4 +88,44 @@ public record TraderPnl
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(TraderPnl? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && View.ValueEquals(other.View)
+            && FreshnessAt.ValueEquals(other.FreshnessAt)
+            && SeriesStatus.ValueEquals(other.SeriesStatus)
+            && Realized.ValueEquals(other.Realized)
+            && Entries.ValueEquals(other.Entries)
+            && Stats.ValueEquals(other.Stats)
+            && Monthly.ValueEquals(other.Monthly)
+            && YearTotals.ValueEquals(other.YearTotals)
+            && Drawdown.ValueEquals(other.Drawdown)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(View);
+        hash.AddValue(FreshnessAt);
+        hash.AddValue(SeriesStatus);
+        hash.AddValue(Realized);
+        hash.AddValue(Entries);
+        hash.AddValue(Stats);
+        hash.AddValue(Monthly);
+        hash.AddValue(YearTotals);
+        hash.AddValue(Drawdown);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

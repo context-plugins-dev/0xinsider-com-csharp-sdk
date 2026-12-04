@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 
@@ -9,10 +10,18 @@ public record Usage
     public string Object { get; } = "usage";
 
     [JsonPropertyName("data")]
-    public required Data0XinsiderComUsageApi Data { get; init; }
+    public required Data0XinsiderComUsageApi Data
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("meta")]
-    public required ResponseMeta Meta { get; init; }
+    public required ResponseMeta Meta
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

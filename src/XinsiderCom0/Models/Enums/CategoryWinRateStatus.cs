@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Why <c>category_win_rate</c> is present or absent: <c>measured</c> (rate present), <c>not_enough_data</c> (under the floor of 5 decided markets in the category), or <c>unavailable</c> (the market has no canonical category, or the read failed; retry later). Always present on this route.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<CategoryWinRateStatus>))]
-public sealed record CategoryWinRateStatus : OpenStringEnum<CategoryWinRateStatus>
+public sealed class CategoryWinRateStatus : OpenStringEnum<CategoryWinRateStatus>
 {
     private CategoryWinRateStatus(string value) : base(value)
     {

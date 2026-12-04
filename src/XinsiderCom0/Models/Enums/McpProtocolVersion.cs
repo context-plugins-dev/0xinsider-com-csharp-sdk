@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<McpProtocolVersion>))]
-public sealed record McpProtocolVersion : OpenStringEnum<McpProtocolVersion>
+public sealed class McpProtocolVersion : OpenStringEnum<McpProtocolVersion>
 {
     private McpProtocolVersion(string value) : base(value)
     {

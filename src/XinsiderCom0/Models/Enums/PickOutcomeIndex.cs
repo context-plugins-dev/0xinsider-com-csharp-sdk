@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Index of the backed outcome within the market.
 /// </summary>
 [JsonConverter(typeof(IntEnumConverter<PickOutcomeIndex>))]
-public sealed record PickOutcomeIndex : OpenIntEnum<PickOutcomeIndex>
+public sealed class PickOutcomeIndex : OpenIntEnum<PickOutcomeIndex>
 {
     private PickOutcomeIndex(long value) : base(value)
     {

@@ -11,7 +11,11 @@ public record Position
     /// Composite prefixed ID <c>pos_&lt;wallet&gt;:&lt;condition_id&gt;:&lt;outcome_index&gt;</c>.
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Provider discriminator. Polymarket only.
@@ -23,13 +27,21 @@ public record Position
     /// Lowercased proxy wallet address.
     /// </summary>
     [JsonPropertyName("wallet")]
-    public required string Wallet { get; init; }
+    public required string Wallet
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Binary outcome side. Non-binary positions are not surfaced on V1.
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side0XinsiderComPositionsApi Side { get; init; }
+    public required Side0XinsiderComPositionsApi Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The Polymarket CLOB token id (ERC1155 asset id, decimal string) for this outcome; null when unavailable (e.g. unsynced markets).
@@ -79,7 +91,7 @@ public record Position
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("exact")]
-    public PositionExact2? Exact { get; init; }
+    public PositionExactPosition? Exact { get; init; }
 
     /// <summary>
     /// Max updated_at across mirror legs for this pair.
@@ -92,13 +104,25 @@ public record Position
     /// Backend-computed staleness bucket derived from last_reconciled_at.
     /// </summary>
     [JsonPropertyName("freshness")]
-    public required Freshness0XinsiderComPositionsApi Freshness { get; init; }
+    public required Freshness0XinsiderComPositionsApi Freshness
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("trader")]
-    public required Trader0XinsiderComPositionsApi Trader { get; init; }
+    public required Trader0XinsiderComPositionsApi Trader
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("market")]
-    public required Market0XinsiderComPositionsApi Market { get; init; }
+    public required Market0XinsiderComPositionsApi Market
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

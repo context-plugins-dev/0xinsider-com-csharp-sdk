@@ -13,13 +13,21 @@ public record ComboLegMarket
     /// Source of the leg facts.
     /// </summary>
     [JsonPropertyName("source")]
-    public required Source Source { get; init; }
+    public required Source Source
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Full binary CTF condition ID for this leg.
     /// </summary>
     [JsonPropertyName("condition_id")]
-    public required string ConditionId { get; init; }
+    public required string ConditionId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("title")]
     public required string? Title { get; init; }

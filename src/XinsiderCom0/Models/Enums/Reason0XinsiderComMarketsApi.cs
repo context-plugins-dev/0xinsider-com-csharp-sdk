@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Recorded producer cause. holder_scan_incomplete is retired and no longer emitted: the one-page holder read is an intentional bound, disclosed by each row's holder_scan_complete and by coverage.incomplete_holder_markets, and it does not degrade a generation. directional_unavailable can accompany an emitted wider_holder row; live_source_stale means provider live evidence exceeded its freshness bound. Other values identify reconciliation, applicable board-source or terminal failure evidence.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Reason0XinsiderComMarketsApi>))]
-public sealed record Reason0XinsiderComMarketsApi : OpenStringEnum<Reason0XinsiderComMarketsApi>
+public sealed class Reason0XinsiderComMarketsApi : OpenStringEnum<Reason0XinsiderComMarketsApi>
 {
     private Reason0XinsiderComMarketsApi(string value) : base(value)
     {

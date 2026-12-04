@@ -20,12 +20,9 @@ internal static class SseFrameReader
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
         using (context.Response)
+        using (cancellationToken.Register(context.Response.Dispose))
         {
-#if NET6_0_OR_GREATER
             var stream = await context.Response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
-#else
-            var stream = await context.Response.Content.ReadAsStreamAsync().ConfigureAwait(false);
-#endif
 
             var parser = SseParser.Create(stream, static (_, data) => data.ToArray());
 
@@ -40,15 +37,16 @@ internal static class SseFrameReader
                     bool hasNext;
                     try
                     {
-                        if (context.StreamReadTimeout is not { } idleWindow || moveNext.IsCompleted)
+                        if (context.StreamReadTimeout == Timeout.InfiniteTimeSpan || moveNext.IsCompleted)
                         {
                             hasNext = await moveNext.ConfigureAwait(false);
                         }
                         else
                         {
+                            var idleWindow = context.StreamReadTimeout;
                             var moveNextTask = moveNext.AsTask();
                             using var timerCts = new CancellationTokenSource();
-                            var idleDelay = context.Clock.Delay(idleWindow, timerCts.Token);
+                            var idleDelay = Task.Delay(idleWindow, context.Clock, timerCts.Token);
 
                             var winner = await Task.WhenAny(moveNextTask, idleDelay).ConfigureAwait(false);
                             if (winner == idleDelay && !moveNextTask.IsCompleted)
@@ -73,13 +71,14 @@ internal static class SseFrameReader
                             hasNext = await moveNextTask.ConfigureAwait(false);
                         }
                     }
+                    catch (Exception ex) when (ex is not OperationCanceledException && cancellationToken.IsCancellationRequested)
+                    {
+                        throw new OperationCanceledException(cancellationToken);
+                    }
                     catch (Exception ex) when (ex is HttpRequestException or IOException)
                     {
-                        throw new SdkConnectionException($"{context.Call} could not read the response body: {ex.Message}", ex)
-                        {
-                            Method = context.Call.Method,
-                            RequestUri = context.Call.RequestUri,
-                        };
+                        throw new SdkConnectionException(context.Call,
+                            $"{context.Call} could not read the response body: {ex.Message}", ex);
                     }
 
                     if (!hasNext)

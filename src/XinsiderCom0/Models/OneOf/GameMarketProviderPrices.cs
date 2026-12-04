@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 
 namespace XinsiderCom0.Models.OneOf;
@@ -89,6 +90,58 @@ public record GameMarketProviderPrices
             gameMarketPriceInvalidValue);
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(GameMarketProviderPrices)} holds no value.");
+    }
+
+    public virtual bool Equals(GameMarketProviderPrices? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetGameMarketPricePaired(out var value) => other.TryGetGameMarketPricePaired(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetGameMarketPriceIncomplete(out var value) => other.TryGetGameMarketPriceIncomplete(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetGameMarketPriceInvalid(out var value) => other.TryGetGameMarketPriceInvalid(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetGameMarketPricePaired(out var gameMarketPricePairedValue))
+        {
+            hash.Add(0);
+            hash.AddValue(gameMarketPricePairedValue);
+        }
+        else if (TryGetGameMarketPriceIncomplete(out var gameMarketPriceIncompleteValue))
+        {
+            hash.Add(1);
+            hash.AddValue(gameMarketPriceIncompleteValue);
+        }
+        else if (TryGetGameMarketPriceInvalid(out var gameMarketPriceInvalidValue))
+        {
+            hash.Add(2);
+            hash.AddValue(gameMarketPriceInvalidValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(3);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
     }
 }
 

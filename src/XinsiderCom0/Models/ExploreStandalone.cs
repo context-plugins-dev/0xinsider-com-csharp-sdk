@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 
@@ -9,7 +10,11 @@ public record ExploreStandalone
     public string Type { get; } = "standalone";
 
     [JsonPropertyName("market")]
-    public required ExploreMarket Market { get; init; }
+    public required ExploreMarket Market
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

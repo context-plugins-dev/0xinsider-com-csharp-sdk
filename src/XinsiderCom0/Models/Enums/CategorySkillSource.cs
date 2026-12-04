@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Whole filtered snapshot category-evidence status before pagination. Operational live always remains partial source coverage.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<CategorySkillSource>))]
-public sealed record CategorySkillSource : OpenStringEnum<CategorySkillSource>
+public sealed class CategorySkillSource : OpenStringEnum<CategorySkillSource>
 {
     private CategorySkillSource(string value) : base(value)
     {

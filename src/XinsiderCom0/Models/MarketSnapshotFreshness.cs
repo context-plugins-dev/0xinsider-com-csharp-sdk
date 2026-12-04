@@ -8,10 +8,18 @@ namespace XinsiderCom0.Models;
 public record MarketSnapshotFreshness
 {
     [JsonPropertyName("status")]
-    public required Status10XinsiderComMarketsApi Status { get; init; }
+    public required StatusMarketSnapshotFreshness Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("source")]
-    public required string Source { get; init; }
+    public required string Source
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("as_of")]

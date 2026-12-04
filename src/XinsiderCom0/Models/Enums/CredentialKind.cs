@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// The kind of credential that made the request: api_key is a full-access developer key, oauth_grant an OAuth access token, integration_key a named integration key with fixed scopes created on https://0xinsider.com/developers. Before integration_key was added, these keys reported oauth_grant.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<CredentialKind>))]
-public sealed record CredentialKind : OpenStringEnum<CredentialKind>
+public sealed class CredentialKind : OpenStringEnum<CredentialKind>
 {
     private CredentialKind(string value) : base(value)
     {

@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// The scoring track that raised the flag.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Track>))]
-public sealed record Track : OpenStringEnum<Track>
+public sealed class Track : OpenStringEnum<Track>
 {
     private Track(string value) : base(value)
     {

@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// <c>yes</c> when <c>net_flow_usd</c> is 0 or more, else <c>no</c>.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<DominantSide>))]
-public sealed record DominantSide : OpenStringEnum<DominantSide>
+public sealed class DominantSide : OpenStringEnum<DominantSide>
 {
     private DominantSide(string value) : base(value)
     {

@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Provider binary-column selector: 0 selects outcome_yes/token_id_yes; 1 selects outcome_no/token_id_no. It does not identify home/away or a participant. Use piled_side together with title/event context for display.
 /// </summary>
 [JsonConverter(typeof(IntEnumConverter<PiledOutcomeIndex>))]
-public sealed record PiledOutcomeIndex : OpenIntEnum<PiledOutcomeIndex>
+public sealed class PiledOutcomeIndex : OpenIntEnum<PiledOutcomeIndex>
 {
     private PiledOutcomeIndex(long value) : base(value)
     {

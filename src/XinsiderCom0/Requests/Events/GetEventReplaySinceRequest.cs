@@ -35,7 +35,7 @@ public sealed record GetEventReplaySinceRequest
     /// <summary>
     /// Only trades by wallets at this grade or better (S best), read from the wallet's newest ranking at request time; a wallet with no grade never passes. Bound to the cursor.
     /// </summary>
-    public MinGrade1? MinGrade { get; init; }
+    public MinGradeGetEventReplaySince? MinGrade { get; init; }
 
     /// <summary>
     /// Only trades of at least this USD amount. Decimal and scientific query spellings normalize exactly to cents, rounding half away from zero; maximum 1e15 USD. Pass the dataset continuation decimal string unchanged to preserve the bound. Bound to the cursor.
@@ -45,7 +45,7 @@ public sealed record GetEventReplaySinceRequest
     /// <summary>
     /// Backward-compatible alias for expand. Repeatable: trade.
     /// </summary>
-    public IReadOnlyList<Expand1>? Expand { get; init; }
+    public IReadOnlyList<ExpandGetEventReplaySince>? Expand { get; init; }
 
     /// <summary>
     /// Repeatable. trade adds the public trade read to every event (the object GET /api/v1/whale-trades/{id} returns for it), from one query per page, so a page of 100 events needs no per-event detail request. Not bound to the cursor: switch it on or off mid-walk.

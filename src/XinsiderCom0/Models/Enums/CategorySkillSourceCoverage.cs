@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<CategorySkillSourceCoverage>))]
-public sealed record CategorySkillSourceCoverage : OpenStringEnum<CategorySkillSourceCoverage>
+public sealed class CategorySkillSourceCoverage : OpenStringEnum<CategorySkillSourceCoverage>
 {
     private CategorySkillSourceCoverage(string value) : base(value)
     {

@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Section>))]
-public sealed record Section : OpenStringEnum<Section>
+public sealed class Section : OpenStringEnum<Section>
 {
     private Section(string value) : base(value)
     {

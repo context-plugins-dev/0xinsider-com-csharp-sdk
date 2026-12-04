@@ -14,7 +14,7 @@ public record Retention
     public required int RetainedEvents { get; init; }
 
     [JsonPropertyName("cursor_expired")]
-    public string CursorExpired { get; } = "False";
+    public bool CursorExpired { get; } = false;
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

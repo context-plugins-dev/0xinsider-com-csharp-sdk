@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -13,7 +14,7 @@ namespace XinsiderCom0.Models.AnyOf;
 [JsonConverter(typeof(Data0XinsiderComMcpApiConverter))]
 public record Data0XinsiderComMcpApi
 {
-    private readonly Optional<object> _anonymousObjectValue;
+    private readonly Optional<IReadOnlyDictionary<string, JsonElement>> _mapOfJsonElementValue;
 
     private readonly Optional<JsonElement> _jsonElementValue;
 
@@ -25,14 +26,14 @@ public record Data0XinsiderComMcpApi
 
     private readonly Optional<UnknownArm> _unknownValue;
 
-    private Data0XinsiderComMcpApi(Optional<object> anonymousObjectValue,
+    private Data0XinsiderComMcpApi(Optional<IReadOnlyDictionary<string, JsonElement>> mapOfJsonElementValue,
         Optional<JsonElement> jsonElementValue,
         Optional<string> stringValue,
         Optional<double> doubleValue,
         Optional<bool> boolValue,
         Optional<UnknownArm> unknownValue)
     {
-        _anonymousObjectValue = anonymousObjectValue;
+        _mapOfJsonElementValue = mapOfJsonElementValue;
         _jsonElementValue = jsonElementValue;
         _stringValue = stringValue;
         _doubleValue = doubleValue;
@@ -40,8 +41,14 @@ public record Data0XinsiderComMcpApi
         _unknownValue = unknownValue;
     }
 
-    public static Data0XinsiderComMcpApi AnonymousObject(object value) =>
-        new(Optional<object>.Some(value), default, default, default, default, default);
+    public static Data0XinsiderComMcpApi MapOfJsonElement(IReadOnlyDictionary<string, JsonElement> value) =>
+        new(
+            Optional<IReadOnlyDictionary<string, JsonElement>>.Some(value.ToOrdinalDictionary()),
+            default,
+            default,
+            default,
+            default,
+            default);
 
     public static Data0XinsiderComMcpApi JsonElement(JsonElement value) =>
         new(default, Optional<JsonElement>.Some(value), default, default, default, default);
@@ -58,8 +65,8 @@ public record Data0XinsiderComMcpApi
     internal static Data0XinsiderComMcpApi Unknown(JsonElement value) =>
         new(default, default, default, default, default, Optional<UnknownArm>.Some(new UnknownArm(value)));
 
-    public bool TryGetAnonymousObject([NotNullWhen(true)] out object? value) =>
-        _anonymousObjectValue.TryGetValue(out value);
+    public bool TryGetMapOfJsonElement([NotNullWhen(true)] out IReadOnlyDictionary<string, JsonElement>? value) =>
+        _mapOfJsonElementValue.TryGetValue(out value);
 
     public bool TryGetJsonElement(out JsonElement value) => _jsonElementValue.TryGetValue(out value);
 
@@ -77,7 +84,7 @@ public record Data0XinsiderComMcpApi
 
     public static implicit operator Data0XinsiderComMcpApi(bool value) => Bool(value);
 
-    public TResult Match<TResult>(Func<object, TResult> onAnonymousObject,
+    public TResult Match<TResult>(Func<IReadOnlyDictionary<string, JsonElement>, TResult> onMapOfJsonElement,
         Func<JsonElement, TResult> onJsonElement,
         Func<string, TResult> onString,
         Func<double, TResult> onDouble,
@@ -85,7 +92,7 @@ public record Data0XinsiderComMcpApi
         Func<JsonElement, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetAnonymousObject(out var anonymousObjectValue) => onAnonymousObject(anonymousObjectValue),
+            _ when TryGetMapOfJsonElement(out var mapOfJsonElementValue) => onMapOfJsonElement(mapOfJsonElementValue),
             _ when TryGetJsonElement(out var jsonElementValue) => onJsonElement(jsonElementValue),
             _ when TryGetString(out var stringValue) => onString(stringValue),
             _ when TryGetDouble(out var doubleValue) => onDouble(doubleValue),
@@ -94,20 +101,85 @@ public record Data0XinsiderComMcpApi
             _ => throw new InvalidOperationException($"{nameof(Data0XinsiderComMcpApi)} holds no value.")
         };
 
-    public void Match(Action<object> onAnonymousObject,
+    public void Match(Action<IReadOnlyDictionary<string, JsonElement>> onMapOfJsonElement,
         Action<JsonElement> onJsonElement,
         Action<string> onString,
         Action<double> onDouble,
         Action<bool> onBool,
         Action<JsonElement> otherwise)
     {
-        if (TryGetAnonymousObject(out var anonymousObjectValue)) onAnonymousObject(anonymousObjectValue);
+        if (TryGetMapOfJsonElement(out var mapOfJsonElementValue)) onMapOfJsonElement(mapOfJsonElementValue);
         else if (TryGetJsonElement(out var jsonElementValue)) onJsonElement(jsonElementValue);
         else if (TryGetString(out var stringValue)) onString(stringValue);
         else if (TryGetDouble(out var doubleValue)) onDouble(doubleValue);
         else if (TryGetBool(out var boolValue)) onBool(boolValue);
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(Data0XinsiderComMcpApi)} holds no value.");
+    }
+
+    public virtual bool Equals(Data0XinsiderComMcpApi? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetMapOfJsonElement(out var value) => other.TryGetMapOfJsonElement(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetJsonElement(out var value) => other.TryGetJsonElement(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetString(out var value) => other.TryGetString(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetDouble(out var value) => other.TryGetDouble(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetBool(out var value) => other.TryGetBool(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetMapOfJsonElement(out var mapOfJsonElementValue))
+        {
+            hash.Add(0);
+            hash.AddValue(mapOfJsonElementValue);
+        }
+        else if (TryGetJsonElement(out var jsonElementValue))
+        {
+            hash.Add(1);
+            hash.AddValue(jsonElementValue);
+        }
+        else if (TryGetString(out var stringValue))
+        {
+            hash.Add(2);
+            hash.AddValue(stringValue);
+        }
+        else if (TryGetDouble(out var doubleValue))
+        {
+            hash.Add(3);
+            hash.AddValue(doubleValue);
+        }
+        else if (TryGetBool(out var boolValue))
+        {
+            hash.Add(4);
+            hash.AddValue(boolValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(5);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
     }
 }
 
@@ -119,9 +191,12 @@ file sealed class Data0XinsiderComMcpApiConverter : JsonConverter<Data0XinsiderC
     {
         using var doc = JsonDocument.ParseValue(ref reader);
         var root = doc.RootElement;
-        if (JsonSerializer.TryDeserialize<object>(root, options, out var anonymousObjectValue))
+        if (JsonSerializer.TryDeserialize<IReadOnlyDictionary<string, JsonElement>>(
+            root,
+            options,
+            out var mapOfJsonElementValue))
         {
-            return Data0XinsiderComMcpApi.AnonymousObject(anonymousObjectValue);
+            return Data0XinsiderComMcpApi.MapOfJsonElement(mapOfJsonElementValue);
         }
         if (JsonSerializer.TryDeserialize<JsonElement>(root, options, out var jsonElementValue))
         {
@@ -145,9 +220,9 @@ file sealed class Data0XinsiderComMcpApiConverter : JsonConverter<Data0XinsiderC
 
     public override void Write(Utf8JsonWriter writer, Data0XinsiderComMcpApi value, JsonSerializerOptions options)
     {
-        if (value.TryGetAnonymousObject(out var anonymousObjectValue))
+        if (value.TryGetMapOfJsonElement(out var mapOfJsonElementValue))
         {
-            JsonSerializer.Serialize(writer, anonymousObjectValue, options);
+            JsonSerializer.Serialize(writer, mapOfJsonElementValue, options);
         }
         else if (value.TryGetJsonElement(out var jsonElementValue))
         {

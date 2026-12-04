@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
@@ -13,7 +14,11 @@ public record GameMarketPriceIncomplete
     public string State { get; } = "incomplete";
 
     [JsonPropertyName("reason")]
-    public required Reason0XinsiderComGamesApi Reason { get; init; }
+    public required Reason0XinsiderComGamesApi Reason
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Whether competitor A is the provider YES leg.

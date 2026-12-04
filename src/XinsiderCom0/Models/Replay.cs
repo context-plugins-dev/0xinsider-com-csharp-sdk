@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Core.Validation.Attributes;
 using XinsiderCom0.Models.Enums;
@@ -12,13 +14,21 @@ public record Replay
     /// The request cursor in canonical form (an id-only cursor is re-encoded), or the zero position when omitted.
     /// </summary>
     [JsonPropertyName("from_cursor")]
-    public required string FromCursor { get; init; }
+    public required string FromCursor
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Identical to next_cursor. After a full page, the cursor of the last event; after a page that is not full, the commit horizon itself, since every row below it, matching or not, has been examined. An empty page therefore still advances.
     /// </summary>
     [JsonPropertyName("to_cursor")]
-    public required string ToCursor { get; init; }
+    public required string ToCursor
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// whale_alerts.id component of the request cursor (0 when omitted).
@@ -57,8 +67,48 @@ public record Replay
     /// The expansions applied to every event on this page; empty when none.
     /// </summary>
     [JsonPropertyName("expand")]
-    public required IReadOnlyList<Expand> Expand { get; init; }
+    public required IReadOnlyList<Expand> Expand
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(Replay? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return FromCursor.ValueEquals(other.FromCursor)
+            && ToCursor.ValueEquals(other.ToCursor)
+            && FromSequence.ValueEquals(other.FromSequence)
+            && ToSequence.ValueEquals(other.ToSequence)
+            && Ordering.ValueEquals(other.Ordering)
+            && PendingBeyondHorizon.ValueEquals(other.PendingBeyondHorizon)
+            && Filters.ValueEquals(other.Filters)
+            && Expand.ValueEquals(other.Expand)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(FromCursor);
+        hash.AddValue(ToCursor);
+        hash.AddValue(FromSequence);
+        hash.AddValue(ToSequence);
+        hash.AddValue(Ordering);
+        hash.AddValue(PendingBeyondHorizon);
+        hash.AddValue(Filters);
+        hash.AddValue(Expand);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -9,7 +9,11 @@ namespace XinsiderCom0.Models;
 public record PickHolder
 {
     [JsonPropertyName("address")]
-    public required string Address { get; init; }
+    public required string Address
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("name")]
     public required string? Name { get; init; }

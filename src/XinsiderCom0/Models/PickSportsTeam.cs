@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Core.Validation.Attributes;
 using XinsiderCom0.Models.Enums;
@@ -117,4 +119,56 @@ public record PickSportsTeam
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PickSportsTeam? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Label.ValueEquals(other.Label)
+            && ShortLabel.ValueEquals(other.ShortLabel)
+            && FullName.ValueEquals(other.FullName)
+            && ProviderId.ValueEquals(other.ProviderId)
+            && Logo.ValueEquals(other.Logo)
+            && LogoMarkDark.ValueEquals(other.LogoMarkDark)
+            && Color.ValueEquals(other.Color)
+            && Record.ValueEquals(other.Record)
+            && Score.ValueEquals(other.Score)
+            && Headshot.ValueEquals(other.Headshot)
+            && Tour.ValueEquals(other.Tour)
+            && Sets.ValueEquals(other.Sets)
+            && Format.ValueEquals(other.Format)
+            && SetsWon.ValueEquals(other.SetsWon)
+            && HeadshotRevision.ValueEquals(other.HeadshotRevision)
+            && Ranking.ValueEquals(other.Ranking)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Label);
+        hash.AddValue(ShortLabel);
+        hash.AddValue(FullName);
+        hash.AddValue(ProviderId);
+        hash.AddValue(Logo);
+        hash.AddValue(LogoMarkDark);
+        hash.AddValue(Color);
+        hash.AddValue(Record);
+        hash.AddValue(Score);
+        hash.AddValue(Headshot);
+        hash.AddValue(Tour);
+        hash.AddValue(Sets);
+        hash.AddValue(Format);
+        hash.AddValue(SetsWon);
+        hash.AddValue(HeadshotRevision);
+        hash.AddValue(Ranking);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

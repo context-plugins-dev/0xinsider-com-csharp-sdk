@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Whether the provider holder page came from the shared cache or a live provider read.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ProviderReadSource>))]
-public sealed record ProviderReadSource : OpenStringEnum<ProviderReadSource>
+public sealed class ProviderReadSource : OpenStringEnum<ProviderReadSource>
 {
     private ProviderReadSource(string value) : base(value)
     {

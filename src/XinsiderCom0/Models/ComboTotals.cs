@@ -14,13 +14,21 @@ public record ComboTotals
     /// Exact decimal string from the stored chain or SQL value; preserve precision until display.
     /// </summary>
     [JsonPropertyName("volume_usdc")]
-    public required string VolumeUsdc { get; init; }
+    public required string VolumeUsdc
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Exact decimal string from the stored chain or SQL value; preserve precision until display.
     /// </summary>
     [JsonPropertyName("largest_fill_usdc")]
-    public required string LargestFillUsdc { get; init; }
+    public required string LargestFillUsdc
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("first_fill_at")]
     public required DateTimeOffset FirstFillAt { get; init; }
@@ -38,7 +46,11 @@ public record ComboTotals
     public required long LastFillOutcomeIndex { get; init; }
 
     [JsonPropertyName("last_fill_action")]
-    public required LastFillAction LastFillAction { get; init; }
+    public required LastFillAction LastFillAction
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

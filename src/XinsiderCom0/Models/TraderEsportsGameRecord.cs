@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
@@ -10,13 +11,21 @@ public record TraderEsportsGameRecord
     /// The game, by the same name every holder chip carries in category_win_rate_game: LoL, CS2, Dota 2, Valorant, Call of Duty, Honor of Kings, Mobile Legends: Bang Bang, Overwatch, Rainbow Six Siege, Rocket League or StarCraft II. Match a chip to this row by string equality.
     /// </summary>
     [JsonPropertyName("game")]
-    public required string Game { get; init; }
+    public required string Game
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The Polymarket series slug the record is keyed on: league-of-legends, counter-strike, dota-2, valorant, call-of-duty, honor-of-kings, mobile-legends-bang-bang, overwatch, rainbow-six-siege, rocket-league or starcraft-2. The stable key; game is the label.
     /// </summary>
     [JsonPropertyName("series_slug")]
-    public required string SeriesSlug { get; init; }
+    public required string SeriesSlug
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Markets in this game the wallet closed with a profit.
@@ -40,7 +49,11 @@ public record TraderEsportsGameRecord
     /// The same rule as the parent record: measured when decided cleared min_decided_for_win_rate, not_enough_data when the counts are real but the sample is under the floor. A chip on a market in this game shows this row's rate when it is measured and the Esports bucket's otherwise.
     /// </summary>
     [JsonPropertyName("status")]
-    public required Status5 Status { get; init; }
+    public required StatusTraderEsportsGameRecord Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

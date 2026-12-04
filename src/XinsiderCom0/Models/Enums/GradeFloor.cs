@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Minimum trader grade included in the flow.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<GradeFloor>))]
-public sealed record GradeFloor : OpenStringEnum<GradeFloor>
+public sealed class GradeFloor : OpenStringEnum<GradeFloor>
 {
     private GradeFloor(string value) : base(value)
     {

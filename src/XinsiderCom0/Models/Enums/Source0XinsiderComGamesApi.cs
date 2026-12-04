@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Which board half produced this game.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Source0XinsiderComGamesApi>))]
-public sealed record Source0XinsiderComGamesApi : OpenStringEnum<Source0XinsiderComGamesApi>
+public sealed class Source0XinsiderComGamesApi : OpenStringEnum<Source0XinsiderComGamesApi>
 {
     private Source0XinsiderComGamesApi(string value) : base(value)
     {

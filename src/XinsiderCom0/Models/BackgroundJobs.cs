@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Core.Validation.Attributes;
@@ -11,7 +12,11 @@ namespace XinsiderCom0.Models;
 public record BackgroundJobs
 {
     [JsonPropertyName("status")]
-    public required Status10XinsiderComSystemApi Status { get; init; }
+    public required StatusBackgroundJobs Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("checked")]
     public required bool Checked { get; init; }

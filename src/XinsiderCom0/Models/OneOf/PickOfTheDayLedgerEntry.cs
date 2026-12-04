@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 
 namespace XinsiderCom0.Models.OneOf;
@@ -98,6 +99,60 @@ public record PickOfTheDayLedgerEntry
             pickOfTheDayLedgerUncommittedEntryValue);
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(PickOfTheDayLedgerEntry)} holds no value.");
+    }
+
+    public virtual bool Equals(PickOfTheDayLedgerEntry? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetPickOfTheDayLedgerSealedEntry(out var value) => other.TryGetPickOfTheDayLedgerSealedEntry(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetPickOfTheDayLedgerOpenedEntry(out var value) => other.TryGetPickOfTheDayLedgerOpenedEntry(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetPickOfTheDayLedgerUncommittedEntry(
+                out var value) => other.TryGetPickOfTheDayLedgerUncommittedEntry(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetPickOfTheDayLedgerSealedEntry(out var pickOfTheDayLedgerSealedEntryValue))
+        {
+            hash.Add(0);
+            hash.AddValue(pickOfTheDayLedgerSealedEntryValue);
+        }
+        else if (TryGetPickOfTheDayLedgerOpenedEntry(out var pickOfTheDayLedgerOpenedEntryValue))
+        {
+            hash.Add(1);
+            hash.AddValue(pickOfTheDayLedgerOpenedEntryValue);
+        }
+        else if (TryGetPickOfTheDayLedgerUncommittedEntry(out var pickOfTheDayLedgerUncommittedEntryValue))
+        {
+            hash.Add(2);
+            hash.AddValue(pickOfTheDayLedgerUncommittedEntryValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(3);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
     }
 }
 

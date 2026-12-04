@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// provider_ids when every side carries a provider id, labels when only the provider's names identify them, unavailable when neither exists. Do not join on names when this reads labels.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Competitors>))]
-public sealed record Competitors : OpenStringEnum<Competitors>
+public sealed class Competitors : OpenStringEnum<Competitors>
 {
     private Competitors(string value) : base(value)
     {

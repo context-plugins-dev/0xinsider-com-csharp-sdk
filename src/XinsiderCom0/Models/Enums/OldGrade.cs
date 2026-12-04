@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// The grade before the move. Never equal to <c>new_grade</c>.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<OldGrade>))]
-public sealed record OldGrade : OpenStringEnum<OldGrade>
+public sealed class OldGrade : OpenStringEnum<OldGrade>
 {
     private OldGrade(string value) : base(value)
     {

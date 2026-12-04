@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// The serving player in live_score.scores display order. Omitted when API-Tennis does not identify the server.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ServingSide>))]
-public sealed record ServingSide : OpenStringEnum<ServingSide>
+public sealed class ServingSide : OpenStringEnum<ServingSide>
 {
     private ServingSide(string value) : base(value)
     {

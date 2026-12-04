@@ -15,7 +15,11 @@ public record EdgeHunterSignal
     public required string? PiledSide { get; init; }
 
     [JsonPropertyName("piled_outcome_index")]
-    public required PiledOutcomeIndex1 PiledOutcomeIndex { get; init; }
+    public required PiledOutcomeIndexEdgeHunterSignal PiledOutcomeIndex
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Fraction of graded money on the backed side, not a percentage from 0 to 100.
@@ -86,7 +90,11 @@ public record EdgeHunterSignal
     /// Existing aggregate category evidence copied from the same ranked snapshot. Read its status, coverage and own clocks; it never changes admission or ordering and is not a predicted return.
     /// </summary>
     [JsonPropertyName("category_skill")]
-    public required EdgeHunterCategorySkill2 CategorySkill { get; init; }
+    public required EdgeHunterCategorySkillEdgeHunterSignal CategorySkill
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

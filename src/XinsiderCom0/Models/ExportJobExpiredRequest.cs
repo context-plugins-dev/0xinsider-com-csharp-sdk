@@ -10,7 +10,11 @@ public record ExportJobExpiredRequest
     /// Stable event id, identical across retries of the same logical event.
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("type")]
     public string Type { get; } = "export_job_expired";
@@ -25,7 +29,11 @@ public record ExportJobExpiredRequest
     /// <c>export_job_expired</c> data: the owner's ready export passed retention.
     /// </summary>
     [JsonPropertyName("data")]
-    public required ExportJobExpiredData Data { get; init; }
+    public required ExportJobExpiredData Data
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -33,13 +33,21 @@ public record PickOfTheDayLedgerOpenedEntry
     /// sha256(canonical_json(payload) || nonce), lowercase hex, no 0x prefix. Publishable the moment the pick releases: without the nonce it is not invertible.
     /// </summary>
     [JsonPropertyName("commitment_hash")]
-    public required string CommitmentHash { get; init; }
+    public required string CommitmentHash
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The 32-byte nonce the hash was taken over, lowercase hex, no 0x prefix. Secret while the pick is live: a pick payload is low entropy, so a published nonce on a live pick would hand out the backed side.
     /// </summary>
     [JsonPropertyName("commitment_nonce")]
-    public required string CommitmentNonce { get; init; }
+    public required string CommitmentNonce
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The construction the hash was taken with, stated in the response so a verifier never has to guess the serialization.
@@ -69,45 +77,69 @@ public record PickOfTheDayLedgerOpenedEntry
     /// Select using the entry commitment_version, never implicit payload shape. All historic v1 hashes remain unchanged.
     /// </summary>
     [JsonPropertyName("payload")]
-    public required PickOfTheDayCommitmentPayload Payload { get; init; }
+    public required PickOfTheDayCommitmentPayload Payload
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// How the pick settled. Never pending: a pending pick is a sealed entry.
     /// </summary>
     [JsonPropertyName("outcome")]
-    public required Outcome3 Outcome { get; init; }
+    public required OutcomePickOfTheDayLedgerOpenedEntry Outcome
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Why the site withdrew this pick from its track record, or null when the pick counts. provider_game_cancelled: Polymarket marked the game Cancelled while the pick was pending. published_after_kickoff: the pick was published at or after its game started, including a suspended match that resumed later, so it was never a pre-game pick; this can be set after the pick settled. A withdrawn pick keeps its commitment and its real outcome here, but the site's record leaves it out of every count and money figure. Not part of the hashed payload, so it never moves commitment_hash.
     /// </summary>
     [JsonPropertyName("withdrawal_reason")]
-    public required WithdrawalReason1? WithdrawalReason { get; init; }
+    public required WithdrawalReasonPickOfTheDayLedgerOpenedEntry? WithdrawalReason { get; init; }
 
     /// <summary>
     /// Frozen matchup, for a reader.
     /// </summary>
     [JsonPropertyName("matchup")]
-    public required string Matchup { get; init; }
+    public required string Matchup
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Frozen canonical sport bucket (for example Basketball or MMA), not the exact public league identity; the archive owns that.
     /// </summary>
     [JsonPropertyName("category")]
-    public required string Category { get; init; }
+    public required string Category
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The pick's stable public page, <c>https://0xinsider.com/pick-of-the-day/picks/{pick_id}</c>.
     /// </summary>
     [JsonPropertyName("permalink")]
     [Format(FormatKind.Uri)]
-    public required string Permalink { get; init; }
+    public required string Permalink
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Stable pick row identity as decimal text. Never use a quality rank as identity.
     /// </summary>
     [JsonPropertyName("pick_id")]
     [RegularExpression("^[1-9][0-9]*$")]
-    public required string PickId { get; init; }
+    public required string PickId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Compatibility release slot. No quality claim; historic scheduling order is retained.
@@ -132,7 +164,11 @@ public record PickOfTheDayLedgerOpenedEntry
     /// Explicit proof provenance: 1 retains historic eight-field canonical JSON; 2 binds stable pick_id and version without pick_rank.
     /// </summary>
     [JsonPropertyName("commitment_version")]
-    public required CommitmentVersion CommitmentVersion { get; init; }
+    public required CommitmentVersion CommitmentVersion
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
@@ -10,13 +11,21 @@ namespace XinsiderCom0.Models;
 public record TrustSource
 {
     [JsonPropertyName("kind")]
-    public required Kind0XinsiderComMarketsApi Kind { get; init; }
+    public required Kind0XinsiderComMarketsApi Kind
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Provider, table/read-model, cache, or service that owns the value.
     /// </summary>
     [JsonPropertyName("owner")]
-    public required string Owner { get; init; }
+    public required string Owner
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Provider field, DB column, or computed field name when applicable.

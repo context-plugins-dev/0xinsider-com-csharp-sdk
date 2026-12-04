@@ -33,7 +33,7 @@ public sealed class Reports
     /// Daily report snapshot
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1ReportsDailyResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetDailyReportSnapshotError"/> when the server returns an error response.</exception>
@@ -60,7 +60,7 @@ public sealed class Reports
     /// Monthly report snapshot
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1ReportsMonthlyResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetMonthlyReportSnapshotError"/> when the server returns an error response.</exception>
@@ -87,7 +87,7 @@ public sealed class Reports
     /// Unified report snapshot (granularity selector)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1ReportsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetReportsError"/> when the server returns an error response.</exception>
@@ -114,7 +114,7 @@ public sealed class Reports
     /// Weekly report snapshot
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1ReportsWeeklyResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetWeeklyReportSnapshotError"/> when the server returns an error response.</exception>

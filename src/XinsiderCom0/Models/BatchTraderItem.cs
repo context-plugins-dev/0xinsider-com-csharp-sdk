@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
@@ -13,10 +14,18 @@ public record BatchTraderItem
     public required int Index { get; init; }
 
     [JsonPropertyName("input")]
-    public required string Input { get; init; }
+    public required string Input
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("status")]
-    public required Status110XinsiderComTradersApi Status { get; init; }
+    public required StatusBatchTraderItem Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("data")]

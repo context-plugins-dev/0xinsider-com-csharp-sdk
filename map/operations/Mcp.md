@@ -13,7 +13,7 @@ Accessor: `client.Mcp` · Source: `src/XinsiderCom0/Api/Mcp.cs` · 2 operations
   - required: `Body`
 - **Returns**: `ApiV1McpResponse`
 - **Error**: `ApiException<CreateMcpJsonRpcResponseError>` — **Case A (typed)**
-- **Error accessors**: `TryGetMcpJsonRpcError([NotNullWhen(true)] out McpJsonRpcError? value)` [400] · `TryGetApiErrorModel([NotNullWhen(true)] out ApiErrorModel? value)` [401, 402, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetMcpJsonRpcError([NotNullWhen(true)] out McpJsonRpcError? value)` [400] · `TryGetApiError0XinsiderComMcpApi([NotNullWhen(true)] out ApiError0XinsiderComMcpApi? value)` [401, 402, 403, 429, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -24,7 +24,7 @@ Accessor: `client.Mcp` · Source: `src/XinsiderCom0/Api/Mcp.cs` · 2 operations
 | `ApiV1McpResponse` | `src/XinsiderCom0/Models/ApiV1McpResponse.cs` |
 | `CreateMcpJsonRpcResponseError` | `src/XinsiderCom0/Errors/CreateMcpJsonRpcResponseError.cs` |
 | `McpJsonRpcError` | `src/XinsiderCom0/Models/McpJsonRpcError.cs` |
-| `ApiErrorModel` | `src/XinsiderCom0/Models/ApiErrorModel.cs` |
+| `ApiError0XinsiderComMcpApi` | `src/XinsiderCom0/Models/ApiError0XinsiderComMcpApi.cs` |
 
 ### OpenMcpEventStream
 
@@ -32,7 +32,7 @@ Accessor: `client.Mcp` · Source: `src/XinsiderCom0/Api/Mcp.cs` · 2 operations
 - **Signature**: `OpenMcpEventStream(OpenMcpEventStreamRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `void` (Task)
 - **Error**: `ApiException<OpenMcpEventStreamError>` — **Case A (typed)**
-- **Error accessors**: `TryGetApiErrorModel([NotNullWhen(true)] out ApiErrorModel? value)` [401, 403, 429, 500] · `TryGetMcpJsonRpcError([NotNullWhen(true)] out McpJsonRpcError? value)` [405] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
+- **Error accessors**: `TryGetApiError0XinsiderComMcpApi([NotNullWhen(true)] out ApiError0XinsiderComMcpApi? value)` [401, 403, 429, 500] · `TryGetMcpJsonRpcError([NotNullWhen(true)] out McpJsonRpcError? value)` [405] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
@@ -40,6 +40,6 @@ Accessor: `client.Mcp` · Source: `src/XinsiderCom0/Api/Mcp.cs` · 2 operations
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
 | `McpProtocolVersion` | `src/XinsiderCom0/Models/Enums/McpProtocolVersion.cs` |
 | `OpenMcpEventStreamError` | `src/XinsiderCom0/Errors/OpenMcpEventStreamError.cs` |
-| `ApiErrorModel` | `src/XinsiderCom0/Models/ApiErrorModel.cs` |
+| `ApiError0XinsiderComMcpApi` | `src/XinsiderCom0/Models/ApiError0XinsiderComMcpApi.cs` |
 | `McpJsonRpcError` | `src/XinsiderCom0/Models/McpJsonRpcError.cs` |
 

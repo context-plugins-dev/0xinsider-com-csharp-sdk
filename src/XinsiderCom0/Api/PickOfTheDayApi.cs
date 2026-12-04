@@ -33,7 +33,7 @@ public sealed class PickOfTheDayApi
     /// Get today's Pick of the Day
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1PickOfTheDayResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetPickOfTheDayError"/> when the server returns an error response.</exception>
@@ -81,7 +81,7 @@ public sealed class PickOfTheDayApi
     /// Get the Pick of the Day track record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1PickOfTheDayArchiveResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetPickOfTheDayArchiveError"/> when the server returns an error response.</exception>
@@ -120,7 +120,7 @@ public sealed class PickOfTheDayApi
     /// Get the Pick of the Day commitment ledger
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1PickOfTheDayLedgerResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetPickOfTheDayLedgerError"/> when the server returns an error response.</exception>
@@ -162,14 +162,14 @@ public sealed class PickOfTheDayApi
     /// Read a pick proof by stable id
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1PickOfTheDayLedgerResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetPickOfTheDayLedgerEntryError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Public read of one published pick by its stable decimal-string pick_id. Same proof gating, canonical bytes, ETag and integrity failures as the ledger. Invalid ids return 400; absent or unpublished picks return 404. Withdrawal from recommendations or the archive does not remove a published ledger entry.
     /// </remarks>
-    public Task<ApiV1PickOfTheDayLedgerResponse1> GetPickOfTheDayLedgerEntry(GetPickOfTheDayLedgerEntryRequest request,
+    public Task<ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry> GetPickOfTheDayLedgerEntry(GetPickOfTheDayLedgerEntryRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -182,7 +182,7 @@ public sealed class PickOfTheDayApi
             ],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiV1PickOfTheDayLedgerResponse1>(),
+            JsonResponse.Create<ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry>(),
             GetPickOfTheDayLedgerEntryError.Response,
             AuthScheme.None,
             requestOptions,

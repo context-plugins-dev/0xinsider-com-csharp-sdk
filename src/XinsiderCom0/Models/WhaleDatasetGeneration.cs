@@ -23,16 +23,28 @@ public record WhaleDatasetGeneration
     /// Normalized immutable request; [from, to), maximum 31 days; min_size rounded to cents like durable replay.
     /// </summary>
     [JsonPropertyName("filters")]
-    public required WhaleDatasetFilters Filters { get; init; }
+    public required WhaleDatasetFilters Filters
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// All snapshot rows have a writer xid strictly below this closed visibility horizon. Decimal string preserves integer precision.
     /// </summary>
     [JsonPropertyName("commit_horizon_xid")]
-    public required string CommitHorizonXid { get; init; }
+    public required string CommitHorizonXid
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("continuation")]
-    public required WhaleDatasetContinuation Continuation { get; init; }
+    public required WhaleDatasetContinuation Continuation
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("source")]
     public string Source { get; } = "whale_alerts";
@@ -41,7 +53,11 @@ public record WhaleDatasetGeneration
     /// Best-effort detected whale alerts only; not all provider fills. No trader or market enrichment.
     /// </summary>
     [JsonPropertyName("coverage")]
-    public required string Coverage { get; init; }
+    public required string Coverage
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("expires_at")]
     public required DateTimeOffset ExpiresAt { get; init; }

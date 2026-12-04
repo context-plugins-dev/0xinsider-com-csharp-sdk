@@ -8,10 +8,18 @@ namespace XinsiderCom0.Models;
 public record LeaderboardEntry
 {
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("address")]
-    public required string Address { get; init; }
+    public required string Address
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("username")]
@@ -26,7 +34,7 @@ public record LeaderboardEntry
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("streak_tier")]
-    public StreakTier1? StreakTier { get; init; }
+    public StreakTierLeaderboardEntry? StreakTier { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("score")]
@@ -51,7 +59,7 @@ public record LeaderboardEntry
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("pnl_correction")]
-    public PnlCorrection2? PnlCorrection { get; init; }
+    public PnlCorrectionLeaderboardEntry? PnlCorrection { get; init; }
 
     /// <summary>
     /// Deprecated since 2026-10-27 and never sent. It was full-history USD cash volume over every Polymarket market of the wallet, and wallet figures cover sports and esports markets only (#29971).
@@ -79,7 +87,7 @@ public record LeaderboardEntry
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("in_scope")]
-    public TraderPnlInScope1? InScope { get; init; }
+    public TraderPnlInScopeLeaderboardEntry? InScope { get; init; }
 
     /// <summary>
     /// Observed trading style identifier. New rows use two_sided, category_focused, high_activity, diversified, mixed, or unclassified, counted over the wallet's sports and esports markets only. Historical identifiers remain readable during normal reclassification; style does not predict skill or intent.

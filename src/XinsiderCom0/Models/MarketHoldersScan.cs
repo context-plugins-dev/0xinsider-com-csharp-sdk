@@ -11,7 +11,11 @@ public record MarketHoldersScan
     /// <c>cached</c>: the shared holder snapshot, at most 180 s old at compute time. <c>live</c>: the provider answered a fresh complete walk for this compute.
     /// </summary>
     [JsonPropertyName("source")]
-    public required Source0XinsiderComMarketsApi Source { get; init; }
+    public required Source0XinsiderComMarketsApi Source
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Always true on a served roster. An incomplete or unstable scan is a 503, never a partial list.

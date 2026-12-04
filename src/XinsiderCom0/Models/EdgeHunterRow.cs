@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Core.Validation.Attributes;
 using XinsiderCom0.Models.Enums;
@@ -21,10 +22,14 @@ public record EdgeHunterRow
     public string State { get; } = "full";
 
     [JsonPropertyName("free")]
-    public string Free { get; } = "False";
+    public bool Free { get; } = false;
 
     [JsonPropertyName("condition_id")]
-    public required string ConditionId { get; init; }
+    public required string ConditionId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("event_slug")]
     public required string? EventSlug { get; init; }
@@ -33,7 +38,7 @@ public record EdgeHunterRow
     public required string? Title { get; init; }
 
     [JsonPropertyName("category")]
-    public required Category1? Category { get; init; }
+    public required CategoryEdgeHunterRow? Category { get; init; }
 
     [JsonPropertyName("raw_category")]
     public required string? RawCategory { get; init; }
@@ -48,7 +53,11 @@ public record EdgeHunterRow
     public required double? Volume { get; init; }
 
     [JsonPropertyName("participants")]
-    public required IReadOnlyList<EdgeHunterParticipant> Participants { get; init; }
+    public required IReadOnlyList<EdgeHunterParticipant> Participants
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("image")]
     public required string? Image { get; init; }
@@ -56,7 +65,11 @@ public record EdgeHunterRow
     [JsonPropertyName("outcomes")]
     [MinLength(2)]
     [MaxLength(2)]
-    public required IReadOnlyList<EdgeHunterOutcome> Outcomes { get; init; }
+    public required IReadOnlyList<EdgeHunterOutcome> Outcomes
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("signal")]
     public required EdgeHunterSignal? Signal { get; init; }
@@ -69,4 +82,54 @@ public record EdgeHunterRow
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(EdgeHunterRow? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Rank.ValueEquals(other.Rank)
+            && State.ValueEquals(other.State)
+            && Free.ValueEquals(other.Free)
+            && ConditionId.ValueEquals(other.ConditionId)
+            && EventSlug.ValueEquals(other.EventSlug)
+            && Title.ValueEquals(other.Title)
+            && Category.ValueEquals(other.Category)
+            && RawCategory.ValueEquals(other.RawCategory)
+            && GameStartTime.ValueEquals(other.GameStartTime)
+            && Volume.ValueEquals(other.Volume)
+            && Participants.ValueEquals(other.Participants)
+            && Image.ValueEquals(other.Image)
+            && Outcomes.ValueEquals(other.Outcomes)
+            && Signal.ValueEquals(other.Signal)
+            && MarketContext.ValueEquals(other.MarketContext)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Rank);
+        hash.AddValue(State);
+        hash.AddValue(Free);
+        hash.AddValue(ConditionId);
+        hash.AddValue(EventSlug);
+        hash.AddValue(Title);
+        hash.AddValue(Category);
+        hash.AddValue(RawCategory);
+        hash.AddValue(GameStartTime);
+        hash.AddValue(Volume);
+        hash.AddValue(Participants);
+        hash.AddValue(Image);
+        hash.AddValue(Outcomes);
+        hash.AddValue(Signal);
+        hash.AddValue(MarketContext);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

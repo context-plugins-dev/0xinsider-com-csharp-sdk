@@ -11,7 +11,11 @@ public record PositionTimelineEvent
     /// Prefixed ID (pe_...).
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// ISO 8601 timestamp of the on-chain fill.
@@ -23,10 +27,18 @@ public record PositionTimelineEvent
     /// The wallet's own side of this fill: buy or sell.
     /// </summary>
     [JsonPropertyName("action")]
-    public required Action0XinsiderComTradersApi Action { get; init; }
+    public required Action0XinsiderComTradersApi Action
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("outcome_side")]
-    public required OutcomeSide OutcomeSide { get; init; }
+    public required OutcomeSide OutcomeSide
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The Polymarket CLOB token id (ERC1155 asset id, decimal string) for this outcome; null when unavailable (e.g. unsynced markets).
@@ -56,7 +68,11 @@ public record PositionTimelineEvent
     /// Polygon transaction hash of the fill.
     /// </summary>
     [JsonPropertyName("tx_hash")]
-    public required string TxHash { get; init; }
+    public required string TxHash
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Cumulative signed stored-fill amount for this outcome after this fill, including older pages. Stable across limits/cursors for unchanged source history. Excludes split, merge, redemption and neg-risk activity; not complete holdings. Incomplete fill history can also leave a negative amount.

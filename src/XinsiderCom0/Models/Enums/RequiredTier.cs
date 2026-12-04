@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// The account or paid tier needed to open this unresolved rank.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<RequiredTier>))]
-public sealed record RequiredTier : OpenStringEnum<RequiredTier>
+public sealed class RequiredTier : OpenStringEnum<RequiredTier>
 {
     private RequiredTier(string value) : base(value)
     {

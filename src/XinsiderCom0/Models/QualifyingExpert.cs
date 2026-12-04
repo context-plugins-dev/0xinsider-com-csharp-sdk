@@ -13,7 +13,11 @@ public record QualifyingExpert
     /// Trader wallet address.
     /// </summary>
     [JsonPropertyName("address")]
-    public required string Address { get; init; }
+    public required string Address
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Provider display name, or null for an unnamed wallet.
@@ -31,7 +35,11 @@ public record QualifyingExpert
     /// The canonical sport bucket the win rate was measured over (for example Basketball). Can be BROADER than the pick's display_category, which names an exact league such as NBA — label the rate with this field, never with display_category.
     /// </summary>
     [JsonPropertyName("canonical_category")]
-    public required string CanonicalCategory { get; init; }
+    public required string CanonicalCategory
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Share of the trader’s resolved markets in canonical_category with positive realized P&amp;L, as a 0..1 fraction. Null when not measured. This is a trader statistic, not the pick’s probability of winning.

@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(IntEnumConverter<IndexEnum>))]
-public sealed record IndexEnum : OpenIntEnum<IndexEnum>
+public sealed class IndexEnum : OpenIntEnum<IndexEnum>
 {
     private IndexEnum(long value) : base(value)
     {

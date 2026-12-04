@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// The wallet's grade when the event was published; <c>null</c> when it has none.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Grade0XinsiderComWebhooksApi>))]
-public sealed record Grade0XinsiderComWebhooksApi : OpenStringEnum<Grade0XinsiderComWebhooksApi>
+public sealed class Grade0XinsiderComWebhooksApi : OpenStringEnum<Grade0XinsiderComWebhooksApi>
 {
     private Grade0XinsiderComWebhooksApi(string value) : base(value)
     {

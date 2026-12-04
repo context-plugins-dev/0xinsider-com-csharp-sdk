@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Provider platform. Always polymarket.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Platform0XinsiderComPickOfTheDayApi>))]
-public sealed record Platform0XinsiderComPickOfTheDayApi : OpenStringEnum<Platform0XinsiderComPickOfTheDayApi>
+public sealed class Platform0XinsiderComPickOfTheDayApi : OpenStringEnum<Platform0XinsiderComPickOfTheDayApi>
 {
     private Platform0XinsiderComPickOfTheDayApi(string value) : base(value)
     {

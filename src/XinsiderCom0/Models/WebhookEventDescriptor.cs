@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
@@ -10,25 +11,41 @@ namespace XinsiderCom0.Models;
 public record WebhookEventDescriptor
 {
     [JsonPropertyName("id")]
-    public required WebhookEventType Id { get; init; }
+    public required WebhookEventType Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// One-line description of when the event fires.
     /// </summary>
     [JsonPropertyName("description")]
-    public required string Description { get; init; }
+    public required string Description
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Short description of the data payload object's shape.
     /// </summary>
     [JsonPropertyName("payload_shape")]
-    public required string PayloadShape { get; init; }
+    public required string PayloadShape
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// active: the event has a firing producer callsite. dormant: advertised and subscribable, but does not yet enqueue any delivery.
     /// </summary>
     [JsonPropertyName("status")]
-    public required Status0XinsiderComWebhooksApi Status { get; init; }
+    public required Status0XinsiderComWebhooksApi Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

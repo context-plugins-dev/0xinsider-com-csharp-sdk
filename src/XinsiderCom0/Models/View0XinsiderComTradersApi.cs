@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Models.Enums;
 
 namespace XinsiderCom0.Models;
@@ -26,7 +27,11 @@ public record View0XinsiderComTradersApi
     /// Sections this body carries, in the order the object publishes them, whatever order the query listed.
     /// </summary>
     [JsonPropertyName("sections")]
-    public required IReadOnlyList<Section> Sections { get; init; }
+    public required IReadOnlyList<Section> Sections
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Points in the full stored daily series, before the window. Compare with entries_in_window to tell a clipped chart from a wallet that really has that many days.
@@ -45,4 +50,34 @@ public record View0XinsiderComTradersApi
     /// </summary>
     [JsonPropertyName("anchor")]
     public required Anchor? Anchor { get; init; }
+
+    public virtual bool Equals(View0XinsiderComTradersApi? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return From.ValueEquals(other.From)
+            && To.ValueEquals(other.To)
+            && Sections.ValueEquals(other.Sections)
+            && EntriesTotal.ValueEquals(other.EntriesTotal)
+            && EntriesInWindow.ValueEquals(other.EntriesInWindow)
+            && Anchor.ValueEquals(other.Anchor);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(From);
+        hash.AddValue(To);
+        hash.AddValue(Sections);
+        hash.AddValue(EntriesTotal);
+        hash.AddValue(EntriesInWindow);
+        hash.AddValue(Anchor);
+
+        return hash.ToHashCode();
+    }
 }

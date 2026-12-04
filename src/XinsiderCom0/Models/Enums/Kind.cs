@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Editorial content kind.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Kind>))]
-public sealed record Kind : OpenStringEnum<Kind>
+public sealed class Kind : OpenStringEnum<Kind>
 {
     private Kind(string value) : base(value)
     {

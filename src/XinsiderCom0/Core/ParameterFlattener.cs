@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 
 namespace XinsiderCom0.Core;
@@ -65,7 +66,7 @@ internal static class ParameterFlattener
         };
 
     private static JsonElement ToElement(object? value) =>
-        value is JsonElement element ? element : JsonSerializer.SerializeToElement(value, JsonSerializerOptions.Web);
+        value is JsonElement element ? element : JsonSerializer.SerializeToElement(value, JsonSerializerOptions.WebWrite);
 
     private abstract record Value(string Text);
 

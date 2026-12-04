@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Aggregate CLV state. Counts remain available for mixed measured/pending/unavailable populations.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ClvState>))]
-public sealed record ClvState : OpenStringEnum<ClvState>
+public sealed class ClvState : OpenStringEnum<ClvState>
 {
     private ClvState(string value) : base(value)
     {

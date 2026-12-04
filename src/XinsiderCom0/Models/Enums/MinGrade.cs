@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<MinGrade>))]
-public sealed record MinGrade : OpenStringEnum<MinGrade>
+public sealed class MinGrade : OpenStringEnum<MinGrade>
 {
     private MinGrade(string value) : base(value)
     {

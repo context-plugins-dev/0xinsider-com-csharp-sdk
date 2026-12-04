@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// queued/running are pending consent. verified means the same endpoint revision answered 2xx and activated atomically. failed/cancelled/expired are terminal and do not restart on polling or replay.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<State0XinsiderComWebhooksApi>))]
-public sealed record State0XinsiderComWebhooksApi : OpenStringEnum<State0XinsiderComWebhooksApi>
+public sealed class State0XinsiderComWebhooksApi : OpenStringEnum<State0XinsiderComWebhooksApi>
 {
     private State0XinsiderComWebhooksApi(string value) : base(value)
     {

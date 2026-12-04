@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// <c>upgrade</c> when <c>new_grade</c> is better than <c>old_grade</c>, else <c>downgrade</c>.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Direction0XinsiderComWebhooksApi>))]
-public sealed record Direction0XinsiderComWebhooksApi : OpenStringEnum<Direction0XinsiderComWebhooksApi>
+public sealed class Direction0XinsiderComWebhooksApi : OpenStringEnum<Direction0XinsiderComWebhooksApi>
 {
     private Direction0XinsiderComWebhooksApi(string value) : base(value)
     {

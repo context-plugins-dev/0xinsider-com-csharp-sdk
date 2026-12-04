@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// The trader body's whole-response data-quality status. Only fresh can satisfy max_age_s.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<DataQualityStatus>))]
-public sealed record DataQualityStatus : OpenStringEnum<DataQualityStatus>
+public sealed class DataQualityStatus : OpenStringEnum<DataQualityStatus>
 {
     private DataQualityStatus(string value) : base(value)
     {

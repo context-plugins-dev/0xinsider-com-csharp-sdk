@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Models.Enums;
 
@@ -12,7 +13,11 @@ public record Realized
     /// The rule behind realized_pnl, the same basis as pnl.in_scope.basis on GET /api/v1/trader/{address}.
     /// </summary>
     [JsonPropertyName("basis")]
-    public required Basis0XinsiderComTradersApi Basis { get; init; }
+    public required Basis0XinsiderComTradersApi Basis
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The wallet's Sports P&amp;L: pnl.in_scope.realized_pnl on GET /api/v1/trader/{address}. null when the wallet has no published realized figure.

@@ -1,13 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.IO;
+using System.Net;
 using System.Net.Http;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
-using Polly;
-using Polly.Timeout;
 using XinsiderCom0.Core.Authentication;
 using XinsiderCom0.Core.ErrorResponse;
 using XinsiderCom0.Core.Exceptions;
@@ -24,30 +22,24 @@ namespace XinsiderCom0.Core;
 
 internal sealed class RawClient
 {
-    private delegate Task<ApiResult<TResponse, TError>> ApiCallHandler<TResponse, TError>(
-        ApiRequest request,
-        ApiResponse<TResponse, TError> response,
-        CancellationToken cancellationToken);
-
     private readonly HeadersFactory _headerFactory;
     private readonly HttpClient _httpClient;
-    private readonly HttpStatusPolicy _statusPolicy;
     private readonly UriFactory _uriFactory;
-    private readonly ResiliencePipelineFactory _resiliencePipelineFactory;
+    private readonly RetryPolicy _retryPolicy;
+    private readonly SendTimeout _sendTimeout;
     private readonly HttpLogger _httpLogger;
     private readonly IReadOnlyList<SdkHook> _hooks;
     private readonly ResponseContextFactory _responseContexts;
 
-    public RawClient(HttpClient httpClient, UriFactory uriFactory,
-        HttpStatusPolicy statusPolicy, HeadersFactory headerFactory,
-        ResiliencePipelineFactory resiliencePipelineFactory, HttpLogger httpLogger,
+    public RawClient(HttpClient httpClient, UriFactory uriFactory, HeadersFactory headerFactory,
+        RetryPolicy retryPolicy, SendTimeout sendTimeout, HttpLogger httpLogger,
         IReadOnlyList<SdkHook> hooks, ResponseContextFactory responseContexts)
     {
         _httpClient = httpClient;
         _uriFactory = uriFactory;
-        _statusPolicy = statusPolicy;
         _headerFactory = headerFactory;
-        _resiliencePipelineFactory = resiliencePipelineFactory;
+        _retryPolicy = retryPolicy;
+        _sendTimeout = sendTimeout;
         _httpLogger = httpLogger;
         _hooks = hooks;
         _responseContexts = responseContexts;
@@ -59,9 +51,9 @@ internal sealed class RawClient
         IReadOnlyCollection<Param> queryParameters,
         IReadOnlyCollection<HeaderParam> headerParameters,
         HttpMethod httpMethod,
-        IRequest request,
+        IRequest body,
         IResponse<TResponse> response,
-        IErrorResponse<TError> errorResponseDeserializer,
+        IErrorResponse<TError> errorResponse,
         IAuthScheme auth,
         RequestOptions? requestOptions,
         CancellationToken cancellationToken) =>
@@ -72,9 +64,9 @@ internal sealed class RawClient
                 queryParameters,
                 headerParameters,
                 httpMethod,
-                request,
+                body,
                 auth),
-            ApiResponse.Create(response, errorResponseDeserializer),
+            ResponseMappers.Create(response, errorResponse),
             requestOptions,
             cancellationToken);
 
@@ -84,9 +76,9 @@ internal sealed class RawClient
         IReadOnlyCollection<Param> queryParameters,
         IReadOnlyCollection<HeaderParam> headerParameters,
         HttpMethod httpMethod,
-        IRequest request,
+        IRequest body,
         IResponse<TResponse> response,
-        IErrorResponse<TError> errorResponseDeserializer,
+        IErrorResponse<TError> errorResponse,
         IAuthScheme auth,
         RequestOptions? requestOptions,
         CancellationToken cancellationToken) =>
@@ -96,9 +88,9 @@ internal sealed class RawClient
             queryParameters,
             headerParameters,
             httpMethod,
-            request,
+            body,
             response,
-            errorResponseDeserializer,
+            errorResponse,
             auth,
             requestOptions,
             cancellationToken).ConfigureAwait(false)).GetResponseOrThrow();
@@ -107,12 +99,12 @@ internal sealed class RawClient
         TState initialState,
         Func<TState, ApiRequest> requestFactory,
         Func<TResponse, IReadOnlyList<TItem>?> itemsSelector,
-        ApiResponse<TResponse, TError> response,
+        ResponseMappers<TResponse, TError> mappers,
         RequestOptions? requestOptions,
         CancellationToken cancellationToken)
         where TState : IPageState<TResponse, TState>
     {
-        var pages = ExecutePagedResult(initialState, requestFactory, itemsSelector, response,
+        var pages = ExecutePagedResult(initialState, requestFactory, itemsSelector, mappers,
             requestOptions, cancellationToken);
         return new Pageable<TResponse, TItem>(ThrowOnError(pages.AsPages(cancellationToken), cancellationToken), itemsSelector);
 
@@ -129,13 +121,13 @@ internal sealed class RawClient
         TState initialState,
         Func<TState, ApiRequest> requestFactory,
         Func<TResponse, IReadOnlyList<TItem>?> itemsSelector,
-        ApiResponse<TResponse, TError> response,
+        ResponseMappers<TResponse, TError> mappers,
         RequestOptions? requestOptions,
         CancellationToken cancellationToken)
         where TState : IPageState<TResponse, TState>
     {
-        var pages = Paginate(initialState, requestFactory, itemsSelector, response,
-            (req, resp, ct) => ExecuteResult(req, resp, requestOptions, ct), cancellationToken);
+        var pages = Paginate(initialState, requestFactory, itemsSelector,
+            (request, ct) => ExecuteResult(request, mappers, requestOptions, ct), cancellationToken);
 
         return new Pageable<ApiResult<TResponse, TError>, TItem>(pages, apiResult =>
             apiResult.TryGetResponse(out var page) ? itemsSelector(page) : null);
@@ -144,15 +136,14 @@ internal sealed class RawClient
             TState initialState,
             Func<TState, ApiRequest> requestFactory,
             Func<TResponse, IReadOnlyList<TItem>?> itemsSelector,
-            ApiResponse<TResponse, TError> response,
-            ApiCallHandler<TResponse, TError> execute,
+            Func<ApiRequest, CancellationToken, Task<ApiResult<TResponse, TError>>> execute,
             [EnumeratorCancellation] CancellationToken cancellationToken)
         {
             var state = initialState;
 
             while (true)
             {
-                var result = await execute(requestFactory(state), response, cancellationToken)
+                var result = await execute(requestFactory(state), cancellationToken)
                     .ConfigureAwait(false);
 
                 yield return result;
@@ -171,7 +162,7 @@ internal sealed class RawClient
 
     private async Task<ApiResult<TResponse, TError>> ExecuteResult<TResponse, TError>(
         ApiRequest request,
-        ApiResponse<TResponse, TError> response,
+        ResponseMappers<TResponse, TError> mappers,
         RequestOptions? requestOptions,
         CancellationToken cancellationToken)
     {
@@ -179,12 +170,6 @@ internal sealed class RawClient
         var headers = _headerFactory.Create(request.HeaderParameters, requestOptions?.Headers ?? []);
 
         var log = _httpLogger.Begin(request.HttpMethod, uri, requestOptions);
-        var pipeline = _resiliencePipelineFactory.Create(request.Request);
-
-        var context = ResilienceContextPool.Shared.Get(cancellationToken);
-        context.Properties.Set(ResiliencePipelineFactory.AuthKey, request.Auth);
-        context.Properties.Set(ResiliencePipelineFactory.LogScopeKey, log);
-        context.Properties.Set(ResiliencePipelineFactory.MethodKey, request.HttpMethod);
 
         var hooks = requestOptions?.Hooks is { Count: > 0 } perCallHooks
             ? [.. _hooks, .. perCallHooks]
@@ -192,136 +177,140 @@ internal sealed class RawClient
         var hookContext = new HookContext { Method = request.HttpMethod, Uri = uri, RequestOptions = requestOptions };
         var callContext = CallContext.For(request.HttpMethod, uri);
 
-        // The response is not disposed of here: on success its lifetime is owned by IResponse.Map
-        // (buffered responses dispose it immediately, streaming ones hand it to their iterator);
-        // the error path below owns disposal explicitly.
-        HttpResponseMessage httpResponseMessage;
         try
         {
-            httpResponseMessage = await pipeline.ExecuteAsync(async ctx =>
+            var timeout = _sendTimeout.For(requestOptions);
+
+            // The response is not disposed of here: on success its lifetime is owned by IResponse.Map
+            // (buffered responses dispose it immediately, streaming ones hand it to their iterator);
+            // the error path below owns disposal explicitly.
+            var httpResponse = await _retryPolicy.Execute(request, log, requestOptions, async () =>
             {
-                // Dispose only the content: HttpRequestMessage.Dispose does nothing more.
-                var httpRequest = new HttpRequestMessage(request.HttpMethod, uri);
+                using var httpRequest = new HttpRequestMessage(request.HttpMethod, uri);
+                httpRequest.Content = request.Body.Get();
+                httpRequest.Headers.AddRange(headers);
+                AuthOutcome outcome;
                 try
                 {
-                    httpRequest.Content = request.Request.Get();
-                    httpRequest.Headers.AddRange(headers);
-                    AuthOutcome outcome;
-                    try
-                    {
-                        outcome = await request.Auth.Apply(httpRequest, ctx.CancellationToken).ConfigureAwait(false);
-                    }
-                    catch (OperationCanceledException) when (ctx.CancellationToken.IsCancellationRequested)
-                    {
-                        throw;
-                    }
-                    catch (Exception ex) when (ex is not AuthSchemeException)
-                    {
-                        throw AuthSchemeException.Faulted(callContext, ex);
-                    }
-
-                    if (outcome.TryGetUnsatisfied(out var unsatisfied))
-                        throw AuthSchemeException.Unsatisfied(callContext, unsatisfied);
-
-                    await hooks.BeforeRequest(httpRequest, hookContext, ctx.CancellationToken).ConfigureAwait(false);
-
-                    await log.RequestSending(httpRequest).ConfigureAwait(false);
-
-                    HttpResponseMessage httpResponse;
-                    try
-                    {
-                        httpResponse = await _httpClient
-                            .SendAsync(httpRequest, HttpCompletionOption.ResponseHeadersRead, ctx.CancellationToken)
-                            .ConfigureAwait(false);
-                    }
-                    catch (TaskCanceledException ex) when (!ctx.CancellationToken.IsCancellationRequested && _httpClient.Timeout != Timeout.InfiniteTimeSpan)
-                    {
-                        throw SdkTimeoutException.For(callContext, _httpClient.Timeout,
-                            $"{callContext} received no response within {_httpClient.Timeout.TotalSeconds.ToString(CultureInfo.InvariantCulture)} s.", ex);
-                    }
-
-                    try
-                    {
-                        log.ResponseReceived(httpResponse, _statusPolicy.IsSuccess(httpResponse.StatusCode));
-                        if (_statusPolicy.IsUnauthorized(httpResponse.StatusCode) && request.Auth is IRevocableAuthScheme revocable)
-                            await revocable.Invalidate(httpRequest, ctx.CancellationToken).ConfigureAwait(false);
-
-                        await hooks.AfterResponse(httpResponse, hookContext, ctx.CancellationToken).ConfigureAwait(false);
-
-                        return httpResponse;
-                    }
-                    catch
-                    {
-                        httpResponse.Dispose();
-                        throw;
-                    }
+                    outcome = await request.Auth.Apply(httpRequest, cancellationToken).ConfigureAwait(false);
                 }
-                finally
+                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
                 {
-                    httpRequest.Content?.Dispose();
+                    throw;
                 }
-            }, context).ConfigureAwait(false);
+                catch (Exception ex) when (ex is not AuthSchemeException)
+                {
+                    throw AuthSchemeException.Faulted(callContext, ex);
+                }
+
+                if (outcome.TryGetUnsatisfied(out var unsatisfied))
+                    throw AuthSchemeException.Unsatisfied(callContext, unsatisfied);
+
+                await hooks.BeforeRequest(httpRequest, hookContext, cancellationToken).ConfigureAwait(false);
+
+                HttpResponseMessage httpResponse;
+                using (var window = timeout.Start(cancellationToken))
+                {
+                    try
+                    {
+                        await log.RequestSending(httpRequest).ConfigureAwait(false);
+
+                        httpResponse = await _httpClient
+                            .SendAsync(httpRequest, mappers.Success.Completion, window.Token)
+                            .ConfigureAwait(false);
+#if !NET
+                        httpResponse.Content ??= new ByteArrayContent([]);
+#endif
+
+                        if (!httpResponse.IsSuccessStatusCode)
+                            await httpResponse.LoadIntoBuffer(window.Token).ConfigureAwait(false);
+                    }
+                    catch (OperationCanceledException ex) when (window.TryGetElapsed(out var limit))
+                    {
+                        return SendOutcome.Failed(SdkTimeoutException.For(callContext, limit,
+                            $"{callContext} received no response within {limit.TotalSeconds.ToString(CultureInfo.InvariantCulture)} s.", ex));
+                    }
+                    catch (TaskCanceledException ex) when (ex.InnerException is TimeoutException timedOut
+                        && !cancellationToken.IsCancellationRequested)
+                    {
+                        return SendOutcome.Failed(_httpClient.Timeout == Timeout.InfiniteTimeSpan
+                            ? new SdkConnectionException(callContext, $"{callContext} received no response: {timedOut.Message}", ex)
+                            : SdkTimeoutException.For(callContext, _httpClient.Timeout,
+                                $"{callContext} received no response within {_httpClient.Timeout.TotalSeconds.ToString(CultureInfo.InvariantCulture)} s.", ex));
+                    }
+                    catch (HttpRequestException ex)
+                    {
+                        return SendOutcome.Failed(
+                            new SdkConnectionException(callContext, $"{callContext} received no response: {ex.Message}", ex));
+                    }
+                }
+
+                try
+                {
+                    log.ResponseReceived(httpResponse, httpResponse.IsSuccessStatusCode);
+                    if (httpResponse.StatusCode == HttpStatusCode.Unauthorized && request.Auth is IRevocableAuthScheme revocable)
+                        await revocable.Invalidate(httpRequest, cancellationToken).ConfigureAwait(false);
+
+                    await hooks.AfterResponse(httpResponse, hookContext, cancellationToken).ConfigureAwait(false);
+
+                    return SendOutcome.Responded(httpResponse);
+                }
+                catch
+                {
+                    httpResponse.Dispose();
+                    throw;
+                }
+            }, cancellationToken).ConfigureAwait(false);
+
+            // Capture before IResponse.Map runs — buffered responses dispose the message inside Map.
+            var statusCode = httpResponse.StatusCode;
+            var responseHeaders = httpResponse.Headers;
+            var contentType = httpResponse.Content.Headers.ContentType;
+            var responseContext = _responseContexts.Create(httpResponse, callContext);
+
+            if (httpResponse.IsSuccessStatusCode)
+            {
+                var value = await mappers.Success.Map(responseContext, cancellationToken).ConfigureAwait(false);
+                return ApiResult<TResponse, TError>.Success(callContext, value, statusCode, responseHeaders, contentType);
+            }
+
+            using (httpResponse)
+            {
+                var error = await mappers.Error.Map(responseContext, cancellationToken).ConfigureAwait(false);
+                return ApiResult<TResponse, TError>.Failure(callContext, error, statusCode, responseHeaders, contentType);
+            }
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {
             throw;
         }
-        catch (TimeoutRejectedException ex)
-        {
-            log.Failed(ex);
-            throw SdkTimeoutException.For(callContext, ex.Timeout,
-                $"{callContext} received no response within {ex.Timeout.TotalSeconds.ToString(CultureInfo.InvariantCulture)} s.", ex);
-        }
-        catch (HttpRequestException ex)
-        {
-            log.Failed(ex);
-            throw new SdkConnectionException($"{callContext} could not be sent: {ex.Message}", ex)
-            {
-                Method = callContext.Method,
-                RequestUri = callContext.RequestUri,
-            };
-        }
         catch (Exception ex)
         {
-            log.Failed(ex is SdkException { InnerException: { } cause } ? cause : ex);
+            log.Failed(ex);
             throw;
         }
-        finally
-        {
-            ResilienceContextPool.Shared.Return(context);
-        }
+    }
+}
 
-        // Capture before IResponse.Map runs — buffered responses dispose the message inside Map.
-        var statusCode = httpResponseMessage.StatusCode;
-        var responseHeaders = httpResponseMessage.Headers;
-        var contentType = httpResponseMessage.Content?.Headers.ContentType;
-        var responseContext = _responseContexts.Create(httpResponseMessage, callContext);
-
-        try
+file static class HttpResponseMessageExtensions
+{
+    extension(HttpResponseMessage response)
+    {
+        public async Task LoadIntoBuffer(CancellationToken cancellationToken)
         {
-            if (_statusPolicy.IsSuccess(statusCode))
+            try
             {
-                var successResponse =
-                    await response.Response.Map(responseContext, cancellationToken).ConfigureAwait(false);
-                return ApiResult<TResponse, TError>.Success(callContext, successResponse, statusCode, responseHeaders, contentType);
+                using (cancellationToken.Register(response.Dispose))
+                    await response.Content.LoadIntoBufferAsync(cancellationToken).ConfigureAwait(false);
+
+                cancellationToken.ThrowIfCancellationRequested();
             }
-
-            using (httpResponseMessage)
+            catch
             {
-                var errorResponse = await response.ErrorResponseDeserializer.Map(responseContext, cancellationToken)
-                    .ConfigureAwait(false);
-
-                return ApiResult<TResponse, TError>.Failure(callContext, errorResponse, statusCode, responseHeaders, contentType);
+                response.Dispose();
+                cancellationToken.ThrowIfCancellationRequested();
+                throw;
             }
-        }
-        catch (Exception ex) when (ex is HttpRequestException or IOException)
-        {
-            log.Failed(ex);
-            throw new SdkConnectionException($"{callContext} could not read the response body: {ex.Message}", ex)
-            {
-                Method = callContext.Method,
-                RequestUri = callContext.RequestUri,
-            };
         }
     }
 }

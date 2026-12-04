@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Net.Http;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
@@ -19,6 +20,8 @@ internal sealed class PlainTextSseResponse<TResponse> : IResponse<IAsyncEnumerab
         _map = map;
         _sentinelBytes = sentinel is null ? null : Encoding.UTF8.GetBytes(sentinel);
     }
+
+    public HttpCompletionOption Completion => HttpCompletionOption.ResponseHeadersRead;
 
     public ValueTask<IAsyncEnumerable<TResponse>> Map(
         ResponseContext context,

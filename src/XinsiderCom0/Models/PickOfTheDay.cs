@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Core.Validation.Attributes;
 using XinsiderCom0.Models.Enums;
@@ -410,7 +411,7 @@ public record PickOfTheDay
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("entry_authorization")]
-    public PotdEntryAuthorization2? EntryAuthorization { get; init; }
+    public PotdEntryAuthorizationPickOfTheDay? EntryAuthorization { get; init; }
 
     /// <summary>
     /// Unauthorized unresolved published or scheduled ranks. Contains no game, provider identity, price, or identifying clock. Pro may upgrade to Max to open these ranks.
@@ -460,8 +461,156 @@ public record PickOfTheDay
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("lead_backer")]
-    public PickLeadBacker1? LeadBacker { get; init; }
+    public PickLeadBackerPickOfTheDay? LeadBacker { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PickOfTheDay? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return State.ValueEquals(other.State)
+            && PickDate.ValueEquals(other.PickDate)
+            && PickRank.ValueEquals(other.PickRank)
+            && Picks.ValueEquals(other.Picks)
+            && PickCount.ValueEquals(other.PickCount)
+            && ScheduledPicks.ValueEquals(other.ScheduledPicks)
+            && Matchup.ValueEquals(other.Matchup)
+            && Category.ValueEquals(other.Category)
+            && DisplayCategory.ValueEquals(other.DisplayCategory)
+            && Platform.ValueEquals(other.Platform)
+            && ReleaseAt.ValueEquals(other.ReleaseAt)
+            && IsLocked.ValueEquals(other.IsLocked)
+            && GameStarted.ValueEquals(other.GameStarted)
+            && GameEnded.ValueEquals(other.GameEnded)
+            && Outcome.ValueEquals(other.Outcome)
+            && OutcomeDisplay.ValueEquals(other.OutcomeDisplay)
+            && PickOutcomeLabel.ValueEquals(other.PickOutcomeLabel)
+            && TokenId.ValueEquals(other.TokenId)
+            && Position.ValueEquals(other.Position)
+            && SideSummary.ValueEquals(other.SideSummary)
+            && SharpWalletCount.ValueEquals(other.SharpWalletCount)
+            && SmartWalletCount.ValueEquals(other.SmartWalletCount)
+            && TopGrade.ValueEquals(other.TopGrade)
+            && SharpUsd.ValueEquals(other.SharpUsd)
+            && SmartUsd.ValueEquals(other.SmartUsd)
+            && BackedPrice.ValueEquals(other.BackedPrice)
+            && EntryPriceNote.ValueEquals(other.EntryPriceNote)
+            && OddsDisplay.ValueEquals(other.OddsDisplay)
+            && StakeUsd.ValueEquals(other.StakeUsd)
+            && ReturnUsd.ValueEquals(other.ReturnUsd)
+            && ReturnPer100.ValueEquals(other.ReturnPer100)
+            && PayoutDisplay.ValueEquals(other.PayoutDisplay)
+            && ProfitDisplay.ValueEquals(other.ProfitDisplay)
+            && ClvStatus.ValueEquals(other.ClvStatus)
+            && ClvBasis.ValueEquals(other.ClvBasis)
+            && ClvPct.ValueEquals(other.ClvPct)
+            && ClvDisplay.ValueEquals(other.ClvDisplay)
+            && ClvExplanation.ValueEquals(other.ClvExplanation)
+            && UnitScore.ValueEquals(other.UnitScore)
+            && UnitScoreDisplay.ValueEquals(other.UnitScoreDisplay)
+            && SharpPct.ValueEquals(other.SharpPct)
+            && MarketPct.ValueEquals(other.MarketPct)
+            && QualifyingExpert.ValueEquals(other.QualifyingExpert)
+            && Traders.ValueEquals(other.Traders)
+            && BackedSharpUsd.ValueEquals(other.BackedSharpUsd)
+            && Holders.ValueEquals(other.Holders)
+            && DisplayHolders.ValueEquals(other.DisplayHolders)
+            && HolderCount.ValueEquals(other.HolderCount)
+            && Thesis.ValueEquals(other.Thesis)
+            && MarketUrl.ValueEquals(other.MarketUrl)
+            && PolymarketUrl.ValueEquals(other.PolymarketUrl)
+            && EventSlug.ValueEquals(other.EventSlug)
+            && EventLinkSlug.ValueEquals(other.EventLinkSlug)
+            && SportsContext.ValueEquals(other.SportsContext)
+            && Disclaimer.ValueEquals(other.Disclaimer)
+            && ProofPendingPicks.ValueEquals(other.ProofPendingPicks)
+            && EntryAuthorization.ValueEquals(other.EntryAuthorization)
+            && LockedPicks.ValueEquals(other.LockedPicks)
+            && Message.ValueEquals(other.Message)
+            && PickId.ValueEquals(other.PickId)
+            && PublicationOrder.ValueEquals(other.PublicationOrder)
+            && IsFreeSelection.ValueEquals(other.IsFreeSelection)
+            && SupersedesPickId.ValueEquals(other.SupersedesPickId)
+            && LeadBacker.ValueEquals(other.LeadBacker)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(State);
+        hash.AddValue(PickDate);
+        hash.AddValue(PickRank);
+        hash.AddValue(Picks);
+        hash.AddValue(PickCount);
+        hash.AddValue(ScheduledPicks);
+        hash.AddValue(Matchup);
+        hash.AddValue(Category);
+        hash.AddValue(DisplayCategory);
+        hash.AddValue(Platform);
+        hash.AddValue(ReleaseAt);
+        hash.AddValue(IsLocked);
+        hash.AddValue(GameStarted);
+        hash.AddValue(GameEnded);
+        hash.AddValue(Outcome);
+        hash.AddValue(OutcomeDisplay);
+        hash.AddValue(PickOutcomeLabel);
+        hash.AddValue(TokenId);
+        hash.AddValue(Position);
+        hash.AddValue(SideSummary);
+        hash.AddValue(SharpWalletCount);
+        hash.AddValue(SmartWalletCount);
+        hash.AddValue(TopGrade);
+        hash.AddValue(SharpUsd);
+        hash.AddValue(SmartUsd);
+        hash.AddValue(BackedPrice);
+        hash.AddValue(EntryPriceNote);
+        hash.AddValue(OddsDisplay);
+        hash.AddValue(StakeUsd);
+        hash.AddValue(ReturnUsd);
+        hash.AddValue(ReturnPer100);
+        hash.AddValue(PayoutDisplay);
+        hash.AddValue(ProfitDisplay);
+        hash.AddValue(ClvStatus);
+        hash.AddValue(ClvBasis);
+        hash.AddValue(ClvPct);
+        hash.AddValue(ClvDisplay);
+        hash.AddValue(ClvExplanation);
+        hash.AddValue(UnitScore);
+        hash.AddValue(UnitScoreDisplay);
+        hash.AddValue(SharpPct);
+        hash.AddValue(MarketPct);
+        hash.AddValue(QualifyingExpert);
+        hash.AddValue(Traders);
+        hash.AddValue(BackedSharpUsd);
+        hash.AddValue(Holders);
+        hash.AddValue(DisplayHolders);
+        hash.AddValue(HolderCount);
+        hash.AddValue(Thesis);
+        hash.AddValue(MarketUrl);
+        hash.AddValue(PolymarketUrl);
+        hash.AddValue(EventSlug);
+        hash.AddValue(EventLinkSlug);
+        hash.AddValue(SportsContext);
+        hash.AddValue(Disclaimer);
+        hash.AddValue(ProofPendingPicks);
+        hash.AddValue(EntryAuthorization);
+        hash.AddValue(LockedPicks);
+        hash.AddValue(Message);
+        hash.AddValue(PickId);
+        hash.AddValue(PublicationOrder);
+        hash.AddValue(IsFreeSelection);
+        hash.AddValue(SupersedesPickId);
+        hash.AddValue(LeadBacker);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Source of the leg facts.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Source>))]
-public sealed record Source : OpenStringEnum<Source>
+public sealed class Source : OpenStringEnum<Source>
 {
     private Source(string value) : base(value)
     {

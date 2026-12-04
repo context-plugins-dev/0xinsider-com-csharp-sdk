@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.AnyOf;
@@ -13,7 +14,11 @@ public record McpJsonRpcErrorError
     public required Id? Id { get; init; }
 
     [JsonPropertyName("error")]
-    public required Error0XinsiderComMcpApi Error { get; init; }
+    public required Error0XinsiderComMcpApi Error
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
+using XinsiderCom0.Core.Extensions;
 
 namespace XinsiderCom0.Core.Models;
 
@@ -34,14 +35,11 @@ internal readonly struct UnknownArm(JsonElement value) : IEquatable<UnknownArm>
 {
     public JsonElement Value { get; } = value.Clone();
 
-    public bool Equals(UnknownArm other) =>
-        Value.ValueKind is JsonValueKind.Undefined || other.Value.ValueKind is JsonValueKind.Undefined
-            ? Value.ValueKind == other.Value.ValueKind
-            : JsonElement.DeepEquals(Value, other.Value);
+    public bool Equals(UnknownArm other) => Value.ValueEquals(other.Value);
 
     public override bool Equals(object? obj) => obj is UnknownArm other && Equals(other);
 
-    public override int GetHashCode() => (int)Value.ValueKind;
+    public override int GetHashCode() => Value.GetDeepHashCode();
 
     public override string ToString() => Value.ToString();
 }

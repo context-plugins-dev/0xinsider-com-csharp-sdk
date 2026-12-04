@@ -57,7 +57,7 @@ Accessor: `client.PickOfTheDayApi` · Source: `src/XinsiderCom0/Api/PickOfTheDay
 
 - **Signature**: `GetPickOfTheDayLedgerEntry(GetPickOfTheDayLedgerEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PickId`
-- **Returns**: `ApiV1PickOfTheDayLedgerResponse1`
+- **Returns**: `ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry`
 - **Error**: `ApiException<GetPickOfTheDayLedgerEntryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetApiErrorModel([NotNullWhen(true)] out ApiErrorModel? value)` [400, 404, 408, 429, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -65,7 +65,7 @@ Accessor: `client.PickOfTheDayApi` · Source: `src/XinsiderCom0/Api/PickOfTheDay
 | --- | --- |
 | `GetPickOfTheDayLedgerEntryRequest` | `src/XinsiderCom0/Requests/PickOfTheDayApi/GetPickOfTheDayLedgerEntryRequest.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
-| `ApiV1PickOfTheDayLedgerResponse1` | `src/XinsiderCom0/Models/ApiV1PickOfTheDayLedgerResponse1.cs` |
+| `ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry` | `src/XinsiderCom0/Models/ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry.cs` |
 | `GetPickOfTheDayLedgerEntryError` | `src/XinsiderCom0/Errors/GetPickOfTheDayLedgerEntryError.cs` |
 | `ApiErrorModel` | `src/XinsiderCom0/Models/ApiErrorModel.cs` |
 

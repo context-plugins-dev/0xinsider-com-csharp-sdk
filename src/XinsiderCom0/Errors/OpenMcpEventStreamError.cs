@@ -9,20 +9,20 @@ namespace XinsiderCom0.Errors;
 
 public sealed class OpenMcpEventStreamError : ApiError
 {
-    private readonly Optional<ApiErrorModel> _apiErrorModelValue;
+    private readonly Optional<ApiError0XinsiderComMcpApi> _apiError0XinsiderComMcpApiValue;
 
     private readonly Optional<McpJsonRpcError> _mcpJsonRpcErrorValue;
 
-    private OpenMcpEventStreamError(Optional<ApiErrorModel> apiErrorModelValue,
+    private OpenMcpEventStreamError(Optional<ApiError0XinsiderComMcpApi> apiError0XinsiderComMcpApiValue,
         Optional<McpJsonRpcError> mcpJsonRpcErrorValue,
         Optional<RawError> fallback) : base(fallback)
     {
-        _apiErrorModelValue = apiErrorModelValue;
+        _apiError0XinsiderComMcpApiValue = apiError0XinsiderComMcpApiValue;
         _mcpJsonRpcErrorValue = mcpJsonRpcErrorValue;
     }
 
-    private static OpenMcpEventStreamError AsApiErrorModel(ApiErrorModel value) =>
-        new(Optional<ApiErrorModel>.Some(value), default, default);
+    private static OpenMcpEventStreamError AsApiError0XinsiderComMcpApi(ApiError0XinsiderComMcpApi value) =>
+        new(Optional<ApiError0XinsiderComMcpApi>.Some(value), default, default);
 
     private static OpenMcpEventStreamError AsMcpJsonRpcError(McpJsonRpcError value) =>
         new(default, Optional<McpJsonRpcError>.Some(value), default);
@@ -30,28 +30,31 @@ public sealed class OpenMcpEventStreamError : ApiError
     private static OpenMcpEventStreamError AsFallback(RawError value) =>
         new(default, default, Optional<RawError>.Some(value));
 
-    public bool TryGetApiErrorModel([NotNullWhen(true)] out ApiErrorModel? value) =>
-        _apiErrorModelValue.TryGetValue(out value);
+    public bool TryGetApiError0XinsiderComMcpApi([NotNullWhen(true)] out ApiError0XinsiderComMcpApi? value) =>
+        _apiError0XinsiderComMcpApiValue.TryGetValue(out value);
 
     public bool TryGetMcpJsonRpcError([NotNullWhen(true)] out McpJsonRpcError? value) =>
         _mcpJsonRpcErrorValue.TryGetValue(out value);
 
-    public TResult Match<TResult>(Func<ApiErrorModel, TResult> onApiErrorModel,
+    public TResult Match<TResult>(Func<ApiError0XinsiderComMcpApi, TResult> onApiError0XinsiderComMcpApi,
         Func<McpJsonRpcError, TResult> onMcpJsonRpcError,
         Func<RawError, TResult> otherwise) =>
         this switch
         {
-            _ when TryGetApiErrorModel(out var apiErrorModelValue) => onApiErrorModel(apiErrorModelValue),
+            _ when TryGetApiError0XinsiderComMcpApi(
+                out var apiError0XinsiderComMcpApiValue) => onApiError0XinsiderComMcpApi(
+                apiError0XinsiderComMcpApiValue),
             _ when TryGetMcpJsonRpcError(out var mcpJsonRpcErrorValue) => onMcpJsonRpcError(mcpJsonRpcErrorValue),
             _ when TryGetRawError(out var fallback) => otherwise(fallback),
             _ => throw new InvalidOperationException($"{nameof(OpenMcpEventStreamError)} holds no value.")
         };
 
-    public void Match(Action<ApiErrorModel> onApiErrorModel,
+    public void Match(Action<ApiError0XinsiderComMcpApi> onApiError0XinsiderComMcpApi,
         Action<McpJsonRpcError> onMcpJsonRpcError,
         Action<RawError> otherwise)
     {
-        if (TryGetApiErrorModel(out var apiErrorModelValue)) onApiErrorModel(apiErrorModelValue);
+        if (TryGetApiError0XinsiderComMcpApi(out var apiError0XinsiderComMcpApiValue)) onApiError0XinsiderComMcpApi(
+            apiError0XinsiderComMcpApiValue);
         else if (TryGetMcpJsonRpcError(out var mcpJsonRpcErrorValue)) onMcpJsonRpcError(mcpJsonRpcErrorValue);
         else if (TryGetRawError(out var fallback)) otherwise(fallback);
         else throw new InvalidOperationException($"{nameof(OpenMcpEventStreamError)} holds no value.");
@@ -60,7 +63,7 @@ public sealed class OpenMcpEventStreamError : ApiError
     private static Task<OpenMcpEventStreamError> Create(FailedResponse response) =>
         response.StatusCode switch
         {
-            401 or 403 or 429 or 500 => response.Json<ApiErrorModel>().As(AsApiErrorModel),
+            401 or 403 or 429 or 500 => response.Json<ApiError0XinsiderComMcpApi>().As(AsApiError0XinsiderComMcpApi),
             405 => response.Json<McpJsonRpcError>().As(AsMcpJsonRpcError),
             _ => response.RawBody().As(AsFallback)
         };

@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Why <c>category_win_rate</c> is present or absent on a <c>display_holders</c> entry: <c>measured</c> (rate present), <c>not_enough_data</c> (the wallet is below the resolved-market floor of 5 in the category), or <c>unavailable</c> (the annotation read failed; retry later). Absent entirely on <c>holders</c> entries, legacy rows, and payloads predating the field -- absence means the roster was never annotated, not a small sample.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<CategoryWinRateStatus0XinsiderComPickOfTheDayApi>))]
-public sealed record CategoryWinRateStatus0XinsiderComPickOfTheDayApi : OpenStringEnum<CategoryWinRateStatus0XinsiderComPickOfTheDayApi>
+public sealed class CategoryWinRateStatus0XinsiderComPickOfTheDayApi : OpenStringEnum<CategoryWinRateStatus0XinsiderComPickOfTheDayApi>
 {
     private CategoryWinRateStatus0XinsiderComPickOfTheDayApi(string value) : base(value)
     {

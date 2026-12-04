@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<BoardUpcomingUnavailableScope>))]
-public sealed record BoardUpcomingUnavailableScope : OpenStringEnum<BoardUpcomingUnavailableScope>
+public sealed class BoardUpcomingUnavailableScope : OpenStringEnum<BoardUpcomingUnavailableScope>
 {
     private BoardUpcomingUnavailableScope(string value) : base(value)
     {

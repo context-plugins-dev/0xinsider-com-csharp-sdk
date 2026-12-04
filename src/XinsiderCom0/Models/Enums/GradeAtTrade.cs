@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// The grade the trader held when the trade happened, from recorded grade history (recorded from 2026-09-19T23:00Z). Null unless grade_at_trade_status is graded. Never today's grade projected backward.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<GradeAtTrade>))]
-public sealed record GradeAtTrade : OpenStringEnum<GradeAtTrade>
+public sealed class GradeAtTrade : OpenStringEnum<GradeAtTrade>
 {
     private GradeAtTrade(string value) : base(value)
     {

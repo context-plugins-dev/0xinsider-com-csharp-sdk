@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Core.Validation.Attributes;
@@ -21,7 +22,11 @@ public record GameMarketPriceCompetitor
     /// The provider competitor label.
     /// </summary>
     [JsonPropertyName("label")]
-    public required string Label { get; init; }
+    public required string Label
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Unrounded provider price in [0, 1].
@@ -35,7 +40,11 @@ public record GameMarketPriceCompetitor
     /// Which provider price observation supplies this leg.
     /// </summary>
     [JsonPropertyName("price_provenance")]
-    public required PriceProvenance PriceProvenance { get; init; }
+    public required PriceProvenance PriceProvenance
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

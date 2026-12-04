@@ -12,19 +12,31 @@ public record MarketHolder
     /// Composite <c>pos_&lt;wallet&gt;:&lt;condition_id&gt;:&lt;outcome_index&gt;</c>, the same id <c>GET /api/v1/positions</c> gives this leg.
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// <c>trd_</c>-prefixed trader id, accepted by <c>GET /api/v1/trader/{address}</c>.
     /// </summary>
     [JsonPropertyName("trader_id")]
-    public required string TraderId { get; init; }
+    public required string TraderId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Lowercased proxy wallet.
     /// </summary>
     [JsonPropertyName("address")]
-    public required string Address { get; init; }
+    public required string Address
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Polymarket's public display name from the same holder snapshot; null for a private wallet, which the provider redacts at the source.
@@ -36,7 +48,11 @@ public record MarketHolder
     /// The outcome this wallet nets to. A wallet holding both outcomes is listed once, on its net side; see <c>other_outcome_shares</c>.
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side3 Side { get; init; }
+    public required SideMarketHolder Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Polymarket CLOB token id (ERC1155 asset id, decimal string) for <c>side</c>; null when the market has no stored token id.
@@ -111,7 +127,11 @@ public record MarketHolder
     /// Why <c>category_win_rate</c> is present or absent: <c>measured</c> (rate present), <c>not_enough_data</c> (under the floor of 5 decided markets in the category), or <c>unavailable</c> (the market has no canonical category, or the read failed; retry later). Always present on this route.
     /// </summary>
     [JsonPropertyName("category_win_rate_status")]
-    public required CategoryWinRateStatus CategoryWinRateStatus { get; init; }
+    public required CategoryWinRateStatus CategoryWinRateStatus
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Current category evidence, independent of the global grade. Pick of the Day stamps only the served display roster; frozen entry snapshots remain unchanged.

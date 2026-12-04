@@ -11,7 +11,7 @@ Accessor: `client.LargeTrades` · Source: `src/XinsiderCom0/Api/LargeTrades.cs` 
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `GetLargeTrade(GetLargeTradeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `ApiV1LargeTradesResponse1`
+- **Returns**: `ApiV1LargeTradesResponseGetLargeTrade`
 - **Error**: `ApiException<GetLargeTradeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetApiErrorModel([NotNullWhen(true)] out ApiErrorModel? value)` [400, 401, 402, 403, 404, 408, 423, 429, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -19,7 +19,7 @@ Accessor: `client.LargeTrades` · Source: `src/XinsiderCom0/Api/LargeTrades.cs` 
 | --- | --- |
 | `GetLargeTradeRequest` | `src/XinsiderCom0/Requests/LargeTrades/GetLargeTradeRequest.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
-| `ApiV1LargeTradesResponse1` | `src/XinsiderCom0/Models/ApiV1LargeTradesResponse1.cs` |
+| `ApiV1LargeTradesResponseGetLargeTrade` | `src/XinsiderCom0/Models/ApiV1LargeTradesResponseGetLargeTrade.cs` |
 | `GetLargeTradeError` | `src/XinsiderCom0/Errors/GetLargeTradeError.cs` |
 | `ApiErrorModel` | `src/XinsiderCom0/Models/ApiErrorModel.cs` |
 
@@ -28,14 +28,14 @@ Accessor: `client.LargeTrades` · Source: `src/XinsiderCom0/Api/LargeTrades.cs` 
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `GetWhaleTrade(GetWhaleTradeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `ApiV1WhaleTradesResponse1`
+- **Returns**: `ApiV1WhaleTradesResponseGetWhaleTrade`
 - **Error**: `ApiException<GetWhaleTradeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetApiErrorModel([NotNullWhen(true)] out ApiErrorModel? value)` [400, 401, 402, 403, 404, 408, 423, 429, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
 | Type | Source |
 | --- | --- |
 | `GetWhaleTradeRequest` | `src/XinsiderCom0/Requests/LargeTrades/GetWhaleTradeRequest.cs` |
-| `ApiV1WhaleTradesResponse1` | `src/XinsiderCom0/Models/ApiV1WhaleTradesResponse1.cs` |
+| `ApiV1WhaleTradesResponseGetWhaleTrade` | `src/XinsiderCom0/Models/ApiV1WhaleTradesResponseGetWhaleTrade.cs` |
 | `GetWhaleTradeError` | `src/XinsiderCom0/Errors/GetWhaleTradeError.cs` |
 | `ApiErrorModel` | `src/XinsiderCom0/Models/ApiErrorModel.cs` |
 

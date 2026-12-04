@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Identifier for the policy recorded with this authorization. It does not replace the returned max_entry_price or expires_at. Existing grants retain their recorded values.
 /// </summary>
 [JsonConverter(typeof(IntEnumConverter<PolicyVersion>))]
-public sealed record PolicyVersion : OpenIntEnum<PolicyVersion>
+public sealed class PolicyVersion : OpenIntEnum<PolicyVersion>
 {
     private PolicyVersion(long value) : base(value)
     {

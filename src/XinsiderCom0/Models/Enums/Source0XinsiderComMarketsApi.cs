@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// <c>cached</c>: the shared holder snapshot, at most 180 s old at compute time. <c>live</c>: the provider answered a fresh complete walk for this compute.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Source0XinsiderComMarketsApi>))]
-public sealed record Source0XinsiderComMarketsApi : OpenStringEnum<Source0XinsiderComMarketsApi>
+public sealed class Source0XinsiderComMarketsApi : OpenStringEnum<Source0XinsiderComMarketsApi>
 {
     private Source0XinsiderComMarketsApi(string value) : base(value)
     {

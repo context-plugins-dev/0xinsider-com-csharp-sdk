@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// How the existing sports-board writer bound prices to competitors.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<GameMarketPriceBindingProvenance>))]
-public sealed record GameMarketPriceBindingProvenance : OpenStringEnum<GameMarketPriceBindingProvenance>
+public sealed class GameMarketPriceBindingProvenance : OpenStringEnum<GameMarketPriceBindingProvenance>
 {
     private GameMarketPriceBindingProvenance(string value) : base(value)
     {

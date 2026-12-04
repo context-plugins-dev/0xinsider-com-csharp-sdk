@@ -36,19 +36,31 @@ public record EdgeHunterObservation
     /// Raw Polymarket condition id.
     /// </summary>
     [JsonPropertyName("condition_id")]
-    public required string ConditionId { get; init; }
+    public required string ConditionId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Provider-backed Polymarket CLOB token id for the piled outcome. Rows without a verified token terminate before emission.
     /// </summary>
     [JsonPropertyName("token_id")]
-    public required string TokenId { get; init; }
+    public required string TokenId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Canonical sport bucket.
     /// </summary>
     [JsonPropertyName("category")]
-    public required Category Category { get; init; }
+    public required Category Category
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Raw provider category as stored.
@@ -60,7 +72,11 @@ public record EdgeHunterObservation
     /// Provider-backed market title.
     /// </summary>
     [JsonPropertyName("title")]
-    public required string Title { get; init; }
+    public required string Title
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("event_slug")]
     public required string? EventSlug { get; init; }
@@ -93,19 +109,27 @@ public record EdgeHunterObservation
     /// Source cohort or additive projection view. emerging_pile is projected from wider_holder after source computation, overlaps its funnel denominator, and uses the source row's directional evidence.
     /// </summary>
     [JsonPropertyName("cohort")]
-    public required Cohort Cohort { get; init; }
+    public required Cohort Cohort
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Which evaluation place in its sport the row took this refresh. most_held: a wider_holder place for up to 8 markets per sport kicking off within 24 hours, most graded holders first, kept until kickoff while the holder page still shows a card or could not be read; also every in_play row, whose places go most graded holders first. soonest_kickoff: a wider_holder place among the sport's 8 soonest kickoffs, which is not kept. emerging_pile rows carry their source wider_holder row's value. Filter on most_held to keep the most-held selection. most_held_48h: every row of an admission=most_held_48h response, which is that opt-in selection (up to 8 markets per sport within 48 hours, most graded holders first, recomputed every refresh), including a market a default place also evaluates; it never appears on a default response.
     /// </summary>
     [JsonPropertyName("admitted_by")]
-    public required AdmittedBy AdmittedBy { get; init; }
+    public required AdmittedBy AdmittedBy
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Always true. This row must not be routed to an order executor.
     /// </summary>
     [JsonPropertyName("observation_only")]
-    public string ObservationOnly { get; } = "True";
+    public bool ObservationOnly { get; } = true;
 
     /// <summary>
     /// Nullable provider-backed piled-outcome display label. When provider group context is unavailable, it may remain a bare Yes/No/Over/Under; do not use it alone as participant identity. Deprecated (#16310): <c>side</c> is the canonical spelling and carries the same value; this key stays on the wire.
@@ -117,7 +141,11 @@ public record EdgeHunterObservation
     /// Provider binary-column selector: 0 selects outcome_yes/token_id_yes; 1 selects outcome_no/token_id_no. It does not identify home/away or a participant. Use piled_side together with title/event context for display.
     /// </summary>
     [JsonPropertyName("piled_outcome_index")]
-    public required PiledOutcomeIndex PiledOutcomeIndex { get; init; }
+    public required PiledOutcomeIndex PiledOutcomeIndex
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Aggregate piled-side market midpoint recorded at observed_at. This is an observation price mark, not a wallet entry cost.
@@ -162,7 +190,11 @@ public record EdgeHunterObservation
     public required int GradedHolders { get; init; }
 
     [JsonPropertyName("top_grade")]
-    public required TopGrade TopGrade { get; init; }
+    public required TopGrade TopGrade
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Canonical signed holder-pile score. Deprecated (#16310): <c>side_share</c> is the canonical spelling and carries the same value; this key stays on the wire.
@@ -190,7 +222,11 @@ public record EdgeHunterObservation
     /// Whether the provider holder page came from the shared cache or a live provider read.
     /// </summary>
     [JsonPropertyName("provider_read_source")]
-    public required ProviderReadSource ProviderReadSource { get; init; }
+    public required ProviderReadSource ProviderReadSource
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// True only when the provider page read for each outcome token listed every holder of that token. Observation collection reads one 100-row page per token; a token with more holders stays incomplete. False means holder counts and dollar totals measure the observed positive-holder subset. sharp_pct describes that observed subset and is not a lower bound on the full-population percentage. Incomplete scans cannot satisfy a future capital-promotion gate.
@@ -208,7 +244,11 @@ public record EdgeHunterObservation
     /// Truthful state of the directional read, which classifies each graded holder by its fresh synced legs across the game's markets and, when holder_scan_complete is true, by Polymarket's currentValue on both outcomes of this market. A wider_holder row can remain emitted with unavailable and terminal wider_holder_emitted; in_play fails closed instead and terminates as in_play_directional_unavailable.
     /// </summary>
     [JsonPropertyName("directional_status")]
-    public required DirectionalStatus DirectionalStatus { get; init; }
+    public required DirectionalStatus DirectionalStatus
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("one_way_holder_count")]
     [Minimum(0)]

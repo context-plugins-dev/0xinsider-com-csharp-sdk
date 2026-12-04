@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 
@@ -15,7 +16,11 @@ public record Subsystems
     /// Public-safe aggregate status for expected background job successful-completion heartbeats. Does not expose Redis keys, job names, raw errors, provider payloads, wallet addresses, or condition IDs.
     /// </summary>
     [JsonPropertyName("background_jobs")]
-    public required BackgroundJobs BackgroundJobs { get; init; }
+    public required BackgroundJobs BackgroundJobs
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

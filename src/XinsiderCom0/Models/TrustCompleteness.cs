@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
@@ -10,7 +11,11 @@ namespace XinsiderCom0.Models;
 public record TrustCompleteness
 {
     [JsonPropertyName("status")]
-    public required Status0XinsiderComMarketsApi Status { get; init; }
+    public required Status0XinsiderComMarketsApi Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("detail")]

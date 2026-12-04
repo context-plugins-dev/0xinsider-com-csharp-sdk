@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
@@ -19,7 +20,11 @@ public record SuspiciousTradeFlaggedData
     /// Address of the wallet that made the trade.
     /// </summary>
     [JsonPropertyName("wallet")]
-    public required string Wallet { get; init; }
+    public required string Wallet
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// 0xinsider's numeric id for the wallet.
@@ -31,7 +36,11 @@ public record SuspiciousTradeFlaggedData
     /// Polymarket condition id of the market.
     /// </summary>
     [JsonPropertyName("condition_id")]
-    public required string ConditionId { get; init; }
+    public required string ConditionId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The suspicion score, 0 to 100, that crossed the threshold.
@@ -43,13 +52,21 @@ public record SuspiciousTradeFlaggedData
     /// The scoring track that raised the flag.
     /// </summary>
     [JsonPropertyName("track")]
-    public required Track Track { get; init; }
+    public required Track Track
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Outcome side the flagged fill took.
     /// </summary>
     [JsonPropertyName("side")]
-    public required Side1 Side { get; init; }
+    public required SideSuspiciousTradeFlaggedData Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Share count of the flagged fill.

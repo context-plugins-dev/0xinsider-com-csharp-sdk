@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.OneOf;
 
@@ -14,7 +16,11 @@ public record PickOfTheDayLedger
     /// One entry per published (pick_date, pick_rank), ascending by pick_date then pick_rank.
     /// </summary>
     [JsonPropertyName("entries")]
-    public required IReadOnlyList<PickOfTheDayLedgerEntry> Entries { get; init; }
+    public required IReadOnlyList<PickOfTheDayLedgerEntry> Entries
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Number of entries, all states included.
@@ -42,4 +48,34 @@ public record PickOfTheDayLedger
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PickOfTheDayLedger? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Entries.ValueEquals(other.Entries)
+            && EntryCount.ValueEquals(other.EntryCount)
+            && SealedCount.ValueEquals(other.SealedCount)
+            && OpenedCount.ValueEquals(other.OpenedCount)
+            && UncommittedCount.ValueEquals(other.UncommittedCount)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Entries);
+        hash.AddValue(EntryCount);
+        hash.AddValue(SealedCount);
+        hash.AddValue(OpenedCount);
+        hash.AddValue(UncommittedCount);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

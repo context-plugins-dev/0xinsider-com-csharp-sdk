@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Closed 25-value terminal-reason vocabulary for the accountable Edge Hunter observation funnel. capacity_limited is intentional bounded provider-work admission and does not itself set the snapshot degraded. board_source_unavailable is a completed board-source failure; board_deadline_unavailable means live-board work missed either an internal configured-scope deadline or the outer fair-wave deadline; both classify only already-started rows, so for the upcoming source read funnel.sports[].board_upcoming_status instead; provider_unavailable is reserved for a holder read sent to the provider that failed, with no reusable holder page; holder_deadline_unavailable is holder cache/provider absolute-deadline exhaustion or a holder read local capacity never sent, with no reusable holder page.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<EdgeHunterObservationTerminalReason>))]
-public sealed record EdgeHunterObservationTerminalReason : OpenStringEnum<EdgeHunterObservationTerminalReason>
+public sealed class EdgeHunterObservationTerminalReason : OpenStringEnum<EdgeHunterObservationTerminalReason>
 {
     private EdgeHunterObservationTerminalReason(string value) : base(value)
     {

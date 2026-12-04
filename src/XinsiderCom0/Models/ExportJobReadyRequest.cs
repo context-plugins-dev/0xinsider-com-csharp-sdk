@@ -10,7 +10,11 @@ public record ExportJobReadyRequest
     /// Stable event id, identical across retries of the same logical event.
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("type")]
     public string Type { get; } = "export_job_ready";
@@ -25,7 +29,11 @@ public record ExportJobReadyRequest
     /// <c>export_job_ready</c> data: the owner's asynchronous export can be downloaded. Download authorization stays on the status and download routes.
     /// </summary>
     [JsonPropertyName("data")]
-    public required ExportJobReadyData Data { get; init; }
+    public required ExportJobReadyData Data
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

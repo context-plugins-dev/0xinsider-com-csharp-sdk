@@ -35,7 +35,7 @@ public sealed class Traders
     /// Batch traders
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1TradersBatchResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="BatchGetTradersError"/> when the server returns an error response.</exception>
@@ -65,7 +65,7 @@ public sealed class Traders
     /// Cancel a trader export job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="TraderExportJob"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CancelTraderExportError"/> when the server returns an error response.</exception>
@@ -95,7 +95,7 @@ public sealed class Traders
     /// Cancel a whale dataset job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WhaleDatasetJob"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CancelWhaleDatasetError"/> when the server returns an error response.</exception>
@@ -122,7 +122,7 @@ public sealed class Traders
     /// Download a finished trader export
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DownloadTraderExportError"/> when the server returns an error response.</exception>
@@ -149,7 +149,7 @@ public sealed class Traders
     /// Download an immutable whale dataset
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DownloadWhaleDatasetError"/> when the server returns an error response.</exception>
@@ -176,7 +176,7 @@ public sealed class Traders
     /// Get a trader's position timeline for one market
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1TraderPositionTimelineResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetPositionTimelineError"/> when the server returns an error response.</exception>
@@ -210,7 +210,7 @@ public sealed class Traders
     /// Get a trader's position timeline (unified identity resolver)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1TradersPositionTimelineResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetPositionTimelineByIdError"/> when the server returns an error response.</exception>
@@ -244,7 +244,7 @@ public sealed class Traders
     /// Get trader
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1TraderResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetTraderError"/> when the server returns an error response.</exception>
@@ -278,7 +278,7 @@ public sealed class Traders
     /// Get trader category win records
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1TraderCategoriesResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetTraderCategoryRecordsError"/> when the server returns an error response.</exception>
@@ -308,7 +308,7 @@ public sealed class Traders
     /// Get trader context (JSON)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1TraderContextResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetTraderContextError"/> when the server returns an error response.</exception>
@@ -338,7 +338,7 @@ public sealed class Traders
     /// Get trader context (Markdown)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="string"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetTraderContextMarkdownError"/> when the server returns an error response.</exception>
@@ -365,7 +365,7 @@ public sealed class Traders
     /// Trader export snapshot metadata
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1TraderExportResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetTraderExportSnapshotError"/> when the server returns an error response.</exception>
@@ -392,7 +392,7 @@ public sealed class Traders
     /// Poll a trader export job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="TraderExportJob"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetTraderExportStatusError"/> when the server returns an error response.</exception>
@@ -419,7 +419,7 @@ public sealed class Traders
     /// Get a trader grade proven visible at a past instant
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1TraderGradeAtResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetTraderGradeAtError"/> when the server returns an error response.</exception>
@@ -449,7 +449,7 @@ public sealed class Traders
     /// Get trader P&amp;L time series
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1TraderPnlResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetTraderPnlError"/> when the server returns an error response.</exception>
@@ -481,7 +481,7 @@ public sealed class Traders
     /// Read a whale dataset job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WhaleDatasetJob"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetWhaleDatasetStatusError"/> when the server returns an error response.</exception>
@@ -508,7 +508,7 @@ public sealed class Traders
     /// Submit a trader dataset export job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="TraderExportJob"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SubmitTraderExportError"/> when the server returns an error response.</exception>
@@ -538,7 +538,7 @@ public sealed class Traders
     /// Create an immutable whale dataset
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="WhaleDatasetJob"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="SubmitWhaleDatasetError"/> when the server returns an error response.</exception>

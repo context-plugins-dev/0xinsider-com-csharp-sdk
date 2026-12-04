@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Canonical side label.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Outcome>))]
-public sealed record Outcome : OpenStringEnum<Outcome>
+public sealed class Outcome : OpenStringEnum<Outcome>
 {
     private Outcome(string value) : base(value)
     {

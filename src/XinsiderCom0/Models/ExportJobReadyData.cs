@@ -16,7 +16,11 @@ public record ExportJobReadyData
     public string Status { get; } = "ready";
 
     [JsonPropertyName("format")]
-    public required string Format { get; init; }
+    public required string Format
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("next_action")]
     public string NextAction { get; } = "download";

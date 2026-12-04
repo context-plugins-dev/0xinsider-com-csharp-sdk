@@ -12,7 +12,11 @@ namespace XinsiderCom0.Models;
 public record GameMarketPrices
 {
     [JsonPropertyName("provider")]
-    public required GameMarketProviderPrices Provider { get; init; }
+    public required GameMarketProviderPrices Provider
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Board cache vintage for Gamma or the older CLOB leg clock. Null when no reliable clock is available; never a Gamma-authored timestamp.
@@ -24,7 +28,11 @@ public record GameMarketPrices
     /// The clock used for observed_at. board_snapshot is this service’s cache observation, not a provider source timestamp.
     /// </summary>
     [JsonPropertyName("observation_source")]
-    public required ObservationSource ObservationSource { get; init; }
+    public required ObservationSource ObservationSource
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

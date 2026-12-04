@@ -38,7 +38,11 @@ public record EdgeHunterRankedSignal
     /// Polymarket condition id.
     /// </summary>
     [JsonPropertyName("condition_id")]
-    public required string ConditionId { get; init; }
+    public required string ConditionId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// UTC time at which the immutable signal snapshot was computed. Every row from one snapshot shares this value; it is not provider market creation time and is not rewritten at request time. Deprecated (#16310): <c>ranked_at</c> is the canonical spelling and carries the same value; this key stays on the wire.
@@ -56,7 +60,7 @@ public record EdgeHunterRankedSignal
     /// Canonical sport bucket (e.g. Basketball, Tennis); null when the raw category has no canonical mapping.
     /// </summary>
     [JsonPropertyName("category")]
-    public required Category2? Category { get; init; }
+    public required CategoryEdgeHunterRankedSignal? Category { get; init; }
 
     /// <summary>
     /// Raw provider category as stored (e.g. NBA, EPL).
@@ -128,7 +132,7 @@ public record EdgeHunterRankedSignal
     /// Best grade present on the piled side; null when none.
     /// </summary>
     [JsonPropertyName("top_grade")]
-    public required TopGrade2? TopGrade { get; init; }
+    public required TopGradeEdgeHunterRankedSignal? TopGrade { get; init; }
 
     /// <summary>
     /// Canonical sharp-money score (yes_usd - no_usd)/(yes_usd + no_usd) in [-1, 1] (piled-yes positive, piled-no negative). Deprecated (#16310): <c>side_share</c> is the canonical spelling and carries the same value; this key stays on the wire.
@@ -188,7 +192,11 @@ public record EdgeHunterRankedSignal
     /// Category evidence over the full uncapped piled-side S/A/B holder allocation. It never changes signal membership, ordering, routing, or sizing.
     /// </summary>
     [JsonPropertyName("category_skill")]
-    public required EdgeHunterCategorySkill CategorySkill { get; init; }
+    public required EdgeHunterCategorySkill CategorySkill
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// 1-based rank within the (min_grade-filtered) ranked result.

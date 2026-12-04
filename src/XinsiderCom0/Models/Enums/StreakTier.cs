@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Hot-streak tier (trailing-7d cross-sectional percentile). Omitted when there is no recent activity.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<StreakTier>))]
-public sealed record StreakTier : OpenStringEnum<StreakTier>
+public sealed class StreakTier : OpenStringEnum<StreakTier>
 {
     private StreakTier(string value) : base(value)
     {

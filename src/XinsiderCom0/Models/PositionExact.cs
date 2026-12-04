@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 
@@ -12,7 +13,11 @@ public record PositionExact
     /// A lossless decimal atom rendered from the canonical NUMERIC or provider value. The value is a decimal string and must be parsed with a decimal library; it is never a display string and must not be converted through a binary float. <c>scale</c> is the source decimal scale. The field is omitted when its source is unavailable.
     /// </summary>
     [JsonPropertyName("shares")]
-    public required ExactDecimal Shares { get; init; }
+    public required ExactDecimal Shares
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// A lossless decimal atom rendered from the canonical NUMERIC or provider value. The value is a decimal string and must be parsed with a decimal library; it is never a display string and must not be converted through a binary float. <c>scale</c> is the source decimal scale. The field is omitted when its source is unavailable.
@@ -26,13 +31,17 @@ public record PositionExact
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("avg_price")]
-    public ExactDecimal1? AvgPrice { get; init; }
+    public ExactDecimalPositionExact? AvgPrice { get; init; }
 
     /// <summary>
     /// A lossless decimal atom rendered from the canonical NUMERIC or provider value. The value is a decimal string and must be parsed with a decimal library; it is never a display string and must not be converted through a binary float. <c>scale</c> is the source decimal scale. The field is omitted when its source is unavailable.
     /// </summary>
     [JsonPropertyName("current_value_usd")]
-    public required ExactDecimal CurrentValueUsd { get; init; }
+    public required ExactDecimal CurrentValueUsd
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// A lossless decimal atom rendered from the canonical NUMERIC or provider value. The value is a decimal string and must be parsed with a decimal library; it is never a display string and must not be converted through a binary float. <c>scale</c> is the source decimal scale. The field is omitted when its source is unavailable.

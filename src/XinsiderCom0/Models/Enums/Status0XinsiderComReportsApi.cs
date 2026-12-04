@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// complete only on a final body (snapshot.status final). partial for a live range and for a closed range whose body was read before final_after; reason says which. empty when the range has no whale activity.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Status0XinsiderComReportsApi>))]
-public sealed record Status0XinsiderComReportsApi : OpenStringEnum<Status0XinsiderComReportsApi>
+public sealed class Status0XinsiderComReportsApi : OpenStringEnum<Status0XinsiderComReportsApi>
 {
     private Status0XinsiderComReportsApi(string value) : base(value)
     {

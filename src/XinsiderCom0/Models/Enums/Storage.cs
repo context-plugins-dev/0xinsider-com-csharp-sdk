@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// durable for canonical daily, ISO-week, and monthly snapshot identities; ephemeral for explicit weekly from/to ranges, which are recomputed within a bounded 31-day window and never persisted.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Storage>))]
-public sealed record Storage : OpenStringEnum<Storage>
+public sealed class Storage : OpenStringEnum<Storage>
 {
     private Storage(string value) : base(value)
     {

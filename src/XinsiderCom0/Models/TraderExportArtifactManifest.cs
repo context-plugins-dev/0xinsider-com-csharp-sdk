@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
@@ -11,28 +12,48 @@ public record TraderExportArtifactManifest
     /// Version of the artifact manifest contract.
     /// </summary>
     [JsonPropertyName("manifest_version")]
-    public required string ManifestVersion { get; init; }
+    public required string ManifestVersion
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Serialization used for the decompressed content.
     /// </summary>
     [JsonPropertyName("format")]
-    public required Format1 Format { get; init; }
+    public required FormatTraderExportArtifactManifest Format
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Stable schema identifier for the selected serialization.
     /// </summary>
     [JsonPropertyName("schema_version")]
-    public required SchemaVersion SchemaVersion { get; init; }
+    public required SchemaVersion SchemaVersion
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Sections represented by the artifact. JSON and NDJSON carry the full envelope and trades; CSV carries trade rows only.
     /// </summary>
     [JsonPropertyName("coverage")]
-    public required Coverage Coverage { get; init; }
+    public required Coverage Coverage
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("generation")]
-    public required TraderExportGeneration Generation { get; init; }
+    public required TraderExportGeneration Generation
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Number of trade rows written.
@@ -51,7 +72,11 @@ public record TraderExportArtifactManifest
     /// </summary>
     [JsonPropertyName("content_sha256")]
     [RegularExpression("^[0-9a-f]{64}$")]
-    public required string ContentSha256 { get; init; }
+    public required string ContentSha256
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Exact byte count of the gzip-compressed bytes stored by the object provider.
@@ -64,7 +89,11 @@ public record TraderExportArtifactManifest
     /// </summary>
     [JsonPropertyName("compressed_sha256")]
     [RegularExpression("^[0-9a-f]{64}$")]
-    public required string CompressedSha256 { get; init; }
+    public required string CompressedSha256
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

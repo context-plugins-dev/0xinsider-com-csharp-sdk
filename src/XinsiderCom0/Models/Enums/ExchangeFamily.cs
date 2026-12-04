@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Polymarket exchange contract that emitted the execution: <c>ctf_v2</c> the CTF Exchange v2, <c>neg_risk_ctf_v2</c> the Neg Risk CTF Exchange v2, <c>exchange_v3</c> ExchangeV3, which settles Polymarket Protocol V2 binary and neg-risk markets. Treat an unknown value as another exchange.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ExchangeFamily>))]
-public sealed record ExchangeFamily : OpenStringEnum<ExchangeFamily>
+public sealed class ExchangeFamily : OpenStringEnum<ExchangeFamily>
 {
     private ExchangeFamily(string value) : base(value)
     {

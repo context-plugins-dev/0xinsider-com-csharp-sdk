@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Whether CLV applies. A visible resolved pick published after kickoff is not_applicable.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ClvApplicability>))]
-public sealed record ClvApplicability : OpenStringEnum<ClvApplicability>
+public sealed class ClvApplicability : OpenStringEnum<ClvApplicability>
 {
     private ClvApplicability(string value) : base(value)
     {

@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Which side of the game this market's YES leg pays. Soccer 1X2 legs are explicitly classified as home, draw or away by the provider projection. draw is a real value, not a competitor. Omitted when the provider projection cannot classify the leg, which is not the same as other.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Side0XinsiderComGamesApi>))]
-public sealed record Side0XinsiderComGamesApi : OpenStringEnum<Side0XinsiderComGamesApi>
+public sealed class Side0XinsiderComGamesApi : OpenStringEnum<Side0XinsiderComGamesApi>
 {
     private Side0XinsiderComGamesApi(string value) : base(value)
     {

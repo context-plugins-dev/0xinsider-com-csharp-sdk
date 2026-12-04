@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Net.Http;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
@@ -19,8 +20,10 @@ internal sealed class JsonSseResponse<TResponse> : IResponse<IAsyncEnumerable<TR
     public JsonSseResponse(string? sentinel, JsonConverter? jsonConverter)
     {
         _sentinelBytes = sentinel is null ? null : Encoding.UTF8.GetBytes(sentinel);
-        _options = jsonConverter.ToWebOptions();
+        _options = jsonConverter.ToWebReadOptions();
     }
+
+    public HttpCompletionOption Completion => HttpCompletionOption.ResponseHeadersRead;
 
     public ValueTask<IAsyncEnumerable<TResponse>> Map(
         ResponseContext context,

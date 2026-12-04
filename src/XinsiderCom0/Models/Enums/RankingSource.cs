@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Ranking evidence provenance for Edge Hunter signals collections. The default board carries this clock/provenance in data.ranking_source and omits this optional meta field.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<RankingSource>))]
-public sealed record RankingSource : OpenStringEnum<RankingSource>
+public sealed class RankingSource : OpenStringEnum<RankingSource>
 {
     private RankingSource(string value) : base(value)
     {

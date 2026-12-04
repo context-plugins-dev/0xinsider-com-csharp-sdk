@@ -10,7 +10,11 @@ public record LiveSportsUpdatedRequest
     /// Stable event id, identical across retries of the same logical event.
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("type")]
     public string Type { get; } = "live_sports_updated";
@@ -25,7 +29,11 @@ public record LiveSportsUpdatedRequest
     /// <c>live_sports_updated</c> data: one bounded pulse for one live game. A pulse fires when a material field moved since this game's previous delivered pulse (<c>scores</c>, <c>status</c>, <c>period</c>, <c>live</c>, <c>ended</c>), at most once per game per 20 seconds. A <c>live</c> or <c>ended</c> transition is exempt from that interval, and the game clock alone never fires a pulse. Suppressed frames are folded into the next pulse's <c>changed</c>, and its body carries the current state.
     /// </summary>
     [JsonPropertyName("data")]
-    public required LiveSportsUpdatedData Data { get; init; }
+    public required LiveSportsUpdatedData Data
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

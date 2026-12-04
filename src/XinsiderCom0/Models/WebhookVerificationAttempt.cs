@@ -20,7 +20,11 @@ public record WebhookVerificationAttempt
     /// queued/running are pending consent. verified means the same endpoint revision answered 2xx and activated atomically. failed/cancelled/expired are terminal and do not restart on polling or replay.
     /// </summary>
     [JsonPropertyName("state")]
-    public required State0XinsiderComWebhooksApi State { get; init; }
+    public required State0XinsiderComWebhooksApi State
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Sanitized last observation. Null before an observation; queued retries may retain their previous failure outcome.
@@ -72,5 +76,9 @@ public record WebhookVerificationAttempt
     /// Relative authorized API path for this attempt. Uses the same bearer credential as admission.
     /// </summary>
     [JsonPropertyName("status_url")]
-    public required string StatusUrl { get; init; }
+    public required string StatusUrl
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 }

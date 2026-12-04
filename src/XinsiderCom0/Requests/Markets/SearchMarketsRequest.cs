@@ -30,7 +30,7 @@ public sealed record SearchMarketsRequest
     /// <summary>
     /// Filter by market status. A market is closed once Polymarket has closed trading or it has resolved, and active otherwise; all returns both.
     /// </summary>
-    public Status14 Status { get; init; } = Status14.All;
+    public StatusActiveAll Status { get; init; } = StatusActiveAll.All;
 
     /// <summary>
     /// Filter by category. Sports and esports only (#27411): a category outside them returns 400 bad_request with param category and names the accepted buckets.

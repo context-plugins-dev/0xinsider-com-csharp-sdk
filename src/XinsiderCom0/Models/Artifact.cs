@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
@@ -13,7 +14,11 @@ public record Artifact
     /// Stable identity for this completed export artifact; unchanged when a temporary download URL is renewed.
     /// </summary>
     [JsonPropertyName("artifact_id")]
-    public required string ArtifactId { get; init; }
+    public required string ArtifactId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The storage ETag of the object.
@@ -28,7 +33,11 @@ public record Artifact
     public required long? CompressedSizeBytes { get; init; }
 
     [JsonPropertyName("content_type")]
-    public required ContentType ContentType { get; init; }
+    public required ContentType ContentType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("content_encoding")]
     public string ContentEncoding { get; } = "gzip";

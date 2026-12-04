@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<XQueryValidation>))]
-public sealed record XQueryValidation : OpenStringEnum<XQueryValidation>
+public sealed class XQueryValidation : OpenStringEnum<XQueryValidation>
 {
     private XQueryValidation(string value) : base(value)
     {

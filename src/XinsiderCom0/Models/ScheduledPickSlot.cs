@@ -36,7 +36,11 @@ public record ScheduledPickSlot
     /// </summary>
     [JsonPropertyName("pick_id")]
     [RegularExpression("^[1-9][0-9]*$")]
-    public required string PickId { get; init; }
+    public required string PickId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Compatibility release slot. No quality claim; historic scheduling order is retained.

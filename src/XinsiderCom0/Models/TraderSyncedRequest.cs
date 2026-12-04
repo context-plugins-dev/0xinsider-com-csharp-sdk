@@ -10,7 +10,11 @@ public record TraderSyncedRequest
     /// Stable event id, identical across retries of the same logical event.
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("type")]
     public string Type { get; } = "trader_synced";
@@ -25,7 +29,11 @@ public record TraderSyncedRequest
     /// <c>trader_synced</c> data: a tracked wallet finished a sync pass and has a fresh grade. The deprecated spelling <c>whale_trader_synced</c> delivers the same object until its sunset on 2027-02-01 (#29352).
     /// </summary>
     [JsonPropertyName("data")]
-    public required TraderSyncedData Data { get; init; }
+    public required TraderSyncedData Data
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

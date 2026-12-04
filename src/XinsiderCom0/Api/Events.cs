@@ -33,7 +33,7 @@ public sealed class Events
     /// Replay public large-trade events
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1EventsFeedSinceResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetEventReplaySinceError"/> when the server returns an error response.</exception>

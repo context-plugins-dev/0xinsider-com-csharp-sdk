@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Echoes the opt-in admission rule a request named; omitted on a default read. When present, data, funnel, coverage, degraded and degradation_reasons describe that selection, not the default one.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Admission>))]
-public sealed record Admission : OpenStringEnum<Admission>
+public sealed class Admission : OpenStringEnum<Admission>
 {
     private Admission(string value) : base(value)
     {

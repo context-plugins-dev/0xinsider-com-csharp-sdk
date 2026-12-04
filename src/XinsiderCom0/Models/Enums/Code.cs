@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// FROZEN: an existing value never changes meaning. request_timeout (408, #16146) was added the way insufficient_scope was: the handler did not answer inside the server's 30-second timeout. Retry-After and retry_at ride on it only for a safe method (GET, HEAD); a timed-out mutation may have completed, so check its state and reuse its Idempotency-Key.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Code>))]
-public sealed record Code : OpenStringEnum<Code>
+public sealed class Code : OpenStringEnum<Code>
 {
     private Code(string value) : base(value)
     {

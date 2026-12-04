@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// graded: grade_at_trade holds the recorded grade. ungraded: the trader was recorded without a grade at that moment. unknown: no record covers the moment, which is every trade before 2026-09-19T23:00Z and a trade that fell between a grade change and its confirmation. unknown never means ungraded.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<GradeAtTradeStatus>))]
-public sealed record GradeAtTradeStatus : OpenStringEnum<GradeAtTradeStatus>
+public sealed class GradeAtTradeStatus : OpenStringEnum<GradeAtTradeStatus>
 {
     private GradeAtTradeStatus(string value) : base(value)
     {

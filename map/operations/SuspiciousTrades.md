@@ -11,7 +11,7 @@ Accessor: `client.SuspiciousTrades` · Source: `src/XinsiderCom0/Api/SuspiciousT
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `GetSuspiciousTrade(GetSuspiciousTradeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `ApiV1SuspiciousTradesResponse1`
+- **Returns**: `ApiV1SuspiciousTradesResponseGetSuspiciousTrade`
 - **Error**: `ApiException<GetSuspiciousTradeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetApiErrorModel([NotNullWhen(true)] out ApiErrorModel? value)` [400, 401, 402, 403, 404, 408, 423, 429, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -19,7 +19,7 @@ Accessor: `client.SuspiciousTrades` · Source: `src/XinsiderCom0/Api/SuspiciousT
 | --- | --- |
 | `GetSuspiciousTradeRequest` | `src/XinsiderCom0/Requests/SuspiciousTrades/GetSuspiciousTradeRequest.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
-| `ApiV1SuspiciousTradesResponse1` | `src/XinsiderCom0/Models/ApiV1SuspiciousTradesResponse1.cs` |
+| `ApiV1SuspiciousTradesResponseGetSuspiciousTrade` | `src/XinsiderCom0/Models/ApiV1SuspiciousTradesResponseGetSuspiciousTrade.cs` |
 | `GetSuspiciousTradeError` | `src/XinsiderCom0/Errors/GetSuspiciousTradeError.cs` |
 | `ApiErrorModel` | `src/XinsiderCom0/Models/ApiErrorModel.cs` |
 

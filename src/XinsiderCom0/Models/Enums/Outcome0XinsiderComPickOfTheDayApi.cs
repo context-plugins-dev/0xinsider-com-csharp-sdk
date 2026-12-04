@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Settlement outcome of the backed side; 'pending' until the market resolves.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Outcome0XinsiderComPickOfTheDayApi>))]
-public sealed record Outcome0XinsiderComPickOfTheDayApi : OpenStringEnum<Outcome0XinsiderComPickOfTheDayApi>
+public sealed class Outcome0XinsiderComPickOfTheDayApi : OpenStringEnum<Outcome0XinsiderComPickOfTheDayApi>
 {
     private Outcome0XinsiderComPickOfTheDayApi(string value) : base(value)
     {

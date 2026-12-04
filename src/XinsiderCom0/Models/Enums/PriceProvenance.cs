@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Which provider price observation supplies this leg.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<PriceProvenance>))]
-public sealed record PriceProvenance : OpenStringEnum<PriceProvenance>
+public sealed class PriceProvenance : OpenStringEnum<PriceProvenance>
 {
     private PriceProvenance(string value) : base(value)
     {

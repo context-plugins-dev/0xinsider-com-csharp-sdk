@@ -54,7 +54,7 @@ Accessor: `client.Markets` · Source: `src/XinsiderCom0/Api/Markets.cs` · 17 op
 | Type | Source |
 | --- | --- |
 | `ExploreMarketsRequest` | `src/XinsiderCom0/Requests/Markets/ExploreMarketsRequest.cs` |
-| `Status14` | `src/XinsiderCom0/Models/Enums/Status14.cs` |
+| `StatusActiveAll` | `src/XinsiderCom0/Models/Enums/StatusActiveAll.cs` |
 | `Platform0XinsiderComMarketsApi` | `src/XinsiderCom0/Models/Enums/Platform0XinsiderComMarketsApi.cs` |
 | `Sort0XinsiderComMarketsApi` | `src/XinsiderCom0/Models/Enums/Sort0XinsiderComMarketsApi.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
@@ -75,10 +75,10 @@ Accessor: `client.Markets` · Source: `src/XinsiderCom0/Api/Markets.cs` · 17 op
 | --- | --- |
 | `GetEdgeHunterRequest` | `src/XinsiderCom0/Requests/Markets/GetEdgeHunterRequest.cs` |
 | `View` | `src/XinsiderCom0/Models/Enums/View.cs` |
-| `Cohort1` | `src/XinsiderCom0/Models/Enums/Cohort1.cs` |
-| `Admission1` | `src/XinsiderCom0/Models/Enums/Admission1.cs` |
-| `MinGrade3` | `src/XinsiderCom0/Models/Enums/MinGrade3.cs` |
-| `Kind1` | `src/XinsiderCom0/Models/Enums/Kind1.cs` |
+| `CohortGetEdgeHunter` | `src/XinsiderCom0/Models/Enums/CohortGetEdgeHunter.cs` |
+| `AdmissionGetEdgeHunter` | `src/XinsiderCom0/Models/Enums/AdmissionGetEdgeHunter.cs` |
+| `MinGradeVariantEjgovv` | `src/XinsiderCom0/Models/Enums/MinGradeVariantEjgovv.cs` |
+| `KindSports` | `src/XinsiderCom0/Models/Enums/KindSports.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
 | `ApiV1EdgeHunterResponse` | `src/XinsiderCom0/Models/AnyOf/ApiV1EdgeHunterResponse.cs` |
 | `GetEdgeHunterError` | `src/XinsiderCom0/Errors/GetEdgeHunterError.cs` |
@@ -97,7 +97,7 @@ Accessor: `client.Markets` · Source: `src/XinsiderCom0/Api/Markets.cs` · 17 op
 | Type | Source |
 | --- | --- |
 | `GetMarketCandlesRequest` | `src/XinsiderCom0/Requests/Markets/GetMarketCandlesRequest.cs` |
-| `Resolution1` | `src/XinsiderCom0/Models/Enums/Resolution1.cs` |
+| `ResolutionGetMarketCandles` | `src/XinsiderCom0/Models/Enums/ResolutionGetMarketCandles.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
 | `ApiV1MarketCandlesResponse` | `src/XinsiderCom0/Models/ApiV1MarketCandlesResponse.cs` |
 | `GetMarketCandlesError` | `src/XinsiderCom0/Errors/GetMarketCandlesError.cs` |
@@ -151,8 +151,8 @@ Accessor: `client.Markets` · Source: `src/XinsiderCom0/Api/Markets.cs` · 17 op
 | Type | Source |
 | --- | --- |
 | `GetMarketHoldersRequest` | `src/XinsiderCom0/Requests/Markets/GetMarketHoldersRequest.cs` |
-| `Outcome2` | `src/XinsiderCom0/Models/Enums/Outcome2.cs` |
-| `MinGrade3` | `src/XinsiderCom0/Models/Enums/MinGrade3.cs` |
+| `OutcomeGetMarketHolders` | `src/XinsiderCom0/Models/Enums/OutcomeGetMarketHolders.cs` |
+| `MinGradeVariantEjgovv` | `src/XinsiderCom0/Models/Enums/MinGradeVariantEjgovv.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
 | `ApiV1MarketHoldersResponse` | `src/XinsiderCom0/Models/ApiV1MarketHoldersResponse.cs` |
 | `GetMarketHoldersError` | `src/XinsiderCom0/Errors/GetMarketHoldersError.cs` |
@@ -191,7 +191,7 @@ Accessor: `client.Markets` · Source: `src/XinsiderCom0/Api/Markets.cs` · 17 op
 | --- | --- |
 | `GetMarketSnapshotRequest` | `src/XinsiderCom0/Requests/Markets/GetMarketSnapshotRequest.cs` |
 | `Expand0XinsiderComMarketsApi` | `src/XinsiderCom0/Models/Enums/Expand0XinsiderComMarketsApi.cs` |
-| `Expand10XinsiderComMarketsApi` | `src/XinsiderCom0/Models/Enums/Expand10XinsiderComMarketsApi.cs` |
+| `ExpandGetMarketSnapshot` | `src/XinsiderCom0/Models/Enums/ExpandGetMarketSnapshot.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
 | `ApiV1MarketSnapshotResponse` | `src/XinsiderCom0/Models/ApiV1MarketSnapshotResponse.cs` |
 | `GetMarketSnapshotError` | `src/XinsiderCom0/Errors/GetMarketSnapshotError.cs` |
@@ -236,8 +236,8 @@ Accessor: `client.Markets` · Source: `src/XinsiderCom0/Api/Markets.cs` · 17 op
 | --- | --- |
 | `ListSharpMoneyFlowsRequest` | `src/XinsiderCom0/Requests/Markets/ListSharpMoneyFlowsRequest.cs` |
 | `Timeframe` | `src/XinsiderCom0/Models/Enums/Timeframe.cs` |
-| `Platform` | `src/XinsiderCom0/Models/Enums/Platform.cs` |
-| `MinGrade1` | `src/XinsiderCom0/Models/Enums/MinGrade1.cs` |
+| `PlatformAll` | `src/XinsiderCom0/Models/Enums/PlatformAll.cs` |
+| `MinGradeC` | `src/XinsiderCom0/Models/Enums/MinGradeC.cs` |
 | `Direction` | `src/XinsiderCom0/Models/Enums/Direction.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
 | `ApiV1MarketsSharpMoneyFlowsResponse` | `src/XinsiderCom0/Models/ApiV1MarketsSharpMoneyFlowsResponse.cs` |
@@ -257,8 +257,8 @@ Accessor: `client.Markets` · Source: `src/XinsiderCom0/Api/Markets.cs` · 17 op
 | --- | --- |
 | `ListSmartMoneyFlowsRequest` | `src/XinsiderCom0/Requests/Markets/ListSmartMoneyFlowsRequest.cs` |
 | `Timeframe` | `src/XinsiderCom0/Models/Enums/Timeframe.cs` |
-| `Platform` | `src/XinsiderCom0/Models/Enums/Platform.cs` |
-| `MinGrade1` | `src/XinsiderCom0/Models/Enums/MinGrade1.cs` |
+| `PlatformAll` | `src/XinsiderCom0/Models/Enums/PlatformAll.cs` |
+| `MinGradeC` | `src/XinsiderCom0/Models/Enums/MinGradeC.cs` |
 | `Direction` | `src/XinsiderCom0/Models/Enums/Direction.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
 | `ApiV1MarketsSmartMoneyFlowsResponse` | `src/XinsiderCom0/Models/ApiV1MarketsSmartMoneyFlowsResponse.cs` |
@@ -304,7 +304,7 @@ Accessor: `client.Markets` · Source: `src/XinsiderCom0/Api/Markets.cs` · 17 op
 | Type | Source |
 | --- | --- |
 | `SearchMarketsRequest` | `src/XinsiderCom0/Requests/Markets/SearchMarketsRequest.cs` |
-| `Status14` | `src/XinsiderCom0/Models/Enums/Status14.cs` |
+| `StatusActiveAll` | `src/XinsiderCom0/Models/Enums/StatusActiveAll.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
 | `ApiV1MarketsSearchResponse` | `src/XinsiderCom0/Models/ApiV1MarketsSearchResponse.cs` |
 | `SearchMarketsError` | `src/XinsiderCom0/Errors/SearchMarketsError.cs` |

@@ -34,7 +34,11 @@ public record FreshnessFailure
     /// The trader body's whole-response data-quality status. Only fresh can satisfy max_age_s.
     /// </summary>
     [JsonPropertyName("data_quality_status")]
-    public required DataQualityStatus DataQualityStatus { get; init; }
+    public required DataQualityStatus DataQualityStatus
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

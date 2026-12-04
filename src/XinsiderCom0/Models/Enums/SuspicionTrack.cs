@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Persisted scorer track. Null when a legacy row has no stored track label.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<SuspicionTrack>))]
-public sealed record SuspicionTrack : OpenStringEnum<SuspicionTrack>
+public sealed class SuspicionTrack : OpenStringEnum<SuspicionTrack>
 {
     private SuspicionTrack(string value) : base(value)
     {

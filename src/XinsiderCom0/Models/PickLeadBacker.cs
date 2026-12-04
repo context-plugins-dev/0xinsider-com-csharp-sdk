@@ -14,7 +14,11 @@ public record PickLeadBacker
     /// Lead trader wallet address.
     /// </summary>
     [JsonPropertyName("address")]
-    public required string Address { get; init; }
+    public required string Address
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Recorded provider display name.
@@ -26,13 +30,21 @@ public record PickLeadBacker
     /// Trader grade recorded at publication.
     /// </summary>
     [JsonPropertyName("grade")]
-    public required string Grade { get; init; }
+    public required string Grade
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Canonical sport of the recorded directional history.
     /// </summary>
     [JsonPropertyName("category")]
-    public required string Category { get; init; }
+    public required string Category
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Provider-reported position value on the backed outcome at publication, in USD. It is the gross value on that outcome and does not subtract shares the wallet held on the other outcome; see net_position_usd. It is not the entry cost or a live balance.

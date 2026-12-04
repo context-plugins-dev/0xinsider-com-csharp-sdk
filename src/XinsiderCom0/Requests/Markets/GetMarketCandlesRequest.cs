@@ -15,7 +15,7 @@ public sealed record GetMarketCandlesRequest
     /// <summary>
     /// Bucketing granularity. 1d aggregates by UTC calendar day, 1w by ISO week (Monday 00:00 UTC start). Defaults to 1d.
     /// </summary>
-    public Resolution1 Resolution { get; init; } = Resolution1._1D;
+    public ResolutionGetMarketCandles Resolution { get; init; } = ResolutionGetMarketCandles._1D;
 
     /// <summary>
     /// Exclusive lower bound as a URL-decoded unix timestamp in seconds; points at or before this timestamp are omitted (the underlying daily snapshot read filters bucket_start &gt; from). If to is also present, from must be less than or equal to to. Note: for resolution=1w a surviving mid-week point can yield a weekly candle whose t (Monday 00:00 UTC) precedes from.

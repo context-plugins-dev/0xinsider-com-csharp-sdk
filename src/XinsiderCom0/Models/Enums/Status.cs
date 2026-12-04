@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Result of the YES conjunction, independent of the wallet side or its P&amp;L.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Status>))]
-public sealed record Status : OpenStringEnum<Status>
+public sealed class Status : OpenStringEnum<Status>
 {
     private Status(string value) : base(value)
     {

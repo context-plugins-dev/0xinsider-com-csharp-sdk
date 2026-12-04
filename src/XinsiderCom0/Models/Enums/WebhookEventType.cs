@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<WebhookEventType>))]
-public sealed record WebhookEventType : OpenStringEnum<WebhookEventType>
+public sealed class WebhookEventType : OpenStringEnum<WebhookEventType>
 {
     private WebhookEventType(string value) : base(value)
     {

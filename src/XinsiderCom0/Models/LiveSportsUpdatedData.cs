@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
 
@@ -15,7 +16,11 @@ public record LiveSportsUpdatedData
     /// The Polymarket event slug this game trades under.
     /// </summary>
     [JsonPropertyName("event_slug")]
-    public required string EventSlug { get; init; }
+    public required string EventSlug
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Provider game id, or <c>null</c> when the frame carried none.
@@ -39,7 +44,11 @@ public record LiveSportsUpdatedData
     /// Material fields that moved since this game's previous delivered pulse.
     /// </summary>
     [JsonPropertyName("changed")]
-    public required IReadOnlyList<Changed> Changed { get; init; }
+    public required IReadOnlyList<Changed> Changed
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Provider frame time, or <c>null</c> when the frame carried none. Never replaced with a local clock.
@@ -87,7 +96,11 @@ public record LiveSportsUpdatedData
     /// Per-side scores, one line per team.
     /// </summary>
     [JsonPropertyName("scores")]
-    public required IReadOnlyList<LiveSportsScoreEntry> Scores { get; init; }
+    public required IReadOnlyList<LiveSportsScoreEntry> Scores
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Esports <c>BoN</c> series token, or <c>null</c> on every other sport.
@@ -99,8 +112,62 @@ public record LiveSportsUpdatedData
     /// Public game page. Re-read it after a gap instead of replaying pulses.
     /// </summary>
     [JsonPropertyName("snapshot_url")]
-    public required string SnapshotUrl { get; init; }
+    public required string SnapshotUrl
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(LiveSportsUpdatedData? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return EventSlug.ValueEquals(other.EventSlug)
+            && GameId.ValueEquals(other.GameId)
+            && League.ValueEquals(other.League)
+            && Version.ValueEquals(other.Version)
+            && Changed.ValueEquals(other.Changed)
+            && ObservedAt.ValueEquals(other.ObservedAt)
+            && PublishedAt.ValueEquals(other.PublishedAt)
+            && Status.ValueEquals(other.Status)
+            && Period.ValueEquals(other.Period)
+            && Clock.ValueEquals(other.Clock)
+            && Live.ValueEquals(other.Live)
+            && Ended.ValueEquals(other.Ended)
+            && Scores.ValueEquals(other.Scores)
+            && SeriesFormat.ValueEquals(other.SeriesFormat)
+            && SnapshotUrl.ValueEquals(other.SnapshotUrl)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(EventSlug);
+        hash.AddValue(GameId);
+        hash.AddValue(League);
+        hash.AddValue(Version);
+        hash.AddValue(Changed);
+        hash.AddValue(ObservedAt);
+        hash.AddValue(PublishedAt);
+        hash.AddValue(Status);
+        hash.AddValue(Period);
+        hash.AddValue(Clock);
+        hash.AddValue(Live);
+        hash.AddValue(Ended);
+        hash.AddValue(Scores);
+        hash.AddValue(SeriesFormat);
+        hash.AddValue(SnapshotUrl);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

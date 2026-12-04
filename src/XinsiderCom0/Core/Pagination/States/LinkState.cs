@@ -65,12 +65,6 @@ file static class LinkPaginationExtensions
         }
     }
 
-    private static Uri BuildBaseUri(UrlTemplate template)
-    {
-        var url = $"{template.BaseUrl.TrimEnd('/')}/{template.Path.TrimStart('/')}";
-        foreach (var (key, value) in template.Variables)
-            url = url.Replace($"{{{key}}}", value?.ToString() ?? string.Empty);
-
-        return new Uri(url, UriKind.Absolute);
-    }
+    private static Uri BuildBaseUri(UrlTemplate template) =>
+        new($"{template.ResolveBaseUrl()}/{template.Path.TrimStart('/')}", UriKind.Absolute);
 }

@@ -11,16 +11,18 @@ namespace XinsiderCom0;
 public class XinsiderCom0ClientOptions
 {
     public ServerEnvironment Environment { get; set; } = ServerEnvironment.Default();
-    public RetryOptions Retry { get; set; } = RetryOptions.Default();
+    public RetryOptions Retry { get; set; } = new();
     public LoggingOptions Logging { get; set; } = new();
     public TimeProvider TimeProvider { get; set; } = TimeProvider.System;
     public ServerOptions Server { get; set; } = new();
+    public TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(100);
     /// <summary>
     /// Maximum time to wait for the next frame of a streaming (SSE) response before the stream is
     /// torn down with a timeout. Bounds only the wait for the server between frames, never the
-    /// caller's own processing time. Set to null to wait indefinitely.
+    /// caller's own processing time. Set to <c>System.Threading.Timeout.InfiniteTimeSpan</c> to wait
+    /// indefinitely.
     /// </summary>
-    public TimeSpan? StreamReadTimeout { get; set; } = TimeSpan.FromSeconds(60);
+    public TimeSpan StreamReadTimeout { get; set; } = TimeSpan.FromSeconds(60);
     public IReadOnlyList<SdkHook> Hooks { get; set; } = [];
     /// <summary>
     /// Legacy default or named integration API key, or OAuth 2.1 access token, in the Authorization header as <c>Bearer oxi_sk_live_...</c> or <c>Bearer oxi_at_...</c>. Default keys retain full access; integration keys are limited to their approved read, webhooks, export and usage scopes and expire within 90 days. All credentials share the owner's account limits. Data calls require an active Pro subscription and return live data. A 401 carries WWW-Authenticate: Bearer resource_metadata="https://api.0xinsider.com/.well-known/oauth-protected-resource" (RFC 6750 section 3, RFC 9728).

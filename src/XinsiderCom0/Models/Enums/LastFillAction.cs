@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<LastFillAction>))]
-public sealed record LastFillAction : OpenStringEnum<LastFillAction>
+public sealed class LastFillAction : OpenStringEnum<LastFillAction>
 {
     private LastFillAction(string value) : base(value)
     {

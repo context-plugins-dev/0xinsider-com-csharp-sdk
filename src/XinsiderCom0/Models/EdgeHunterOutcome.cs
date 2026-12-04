@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
@@ -10,7 +11,11 @@ namespace XinsiderCom0.Models;
 public record EdgeHunterOutcome
 {
     [JsonPropertyName("index")]
-    public required IndexEnum Index { get; init; }
+    public required IndexEnum Index
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("label")]
     public required string? Label { get; init; }

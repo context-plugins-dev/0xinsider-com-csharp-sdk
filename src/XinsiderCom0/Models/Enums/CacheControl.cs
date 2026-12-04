@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<CacheControl>))]
-public sealed record CacheControl : OpenStringEnum<CacheControl>
+public sealed class CacheControl : OpenStringEnum<CacheControl>
 {
     private CacheControl(string value) : base(value)
     {

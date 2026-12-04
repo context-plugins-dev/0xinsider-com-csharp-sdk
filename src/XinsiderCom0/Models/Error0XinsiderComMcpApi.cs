@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.AnyOf;
@@ -10,7 +11,11 @@ public record Error0XinsiderComMcpApi
     public required int Code { get; init; }
 
     [JsonPropertyName("message")]
-    public required string Message { get; init; }
+    public required string Message
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Optional JSON-serializable error data.

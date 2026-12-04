@@ -7,7 +7,11 @@ namespace XinsiderCom0.Models;
 public record TraderContext
 {
     [JsonPropertyName("trader")]
-    public required Trader0XinsiderComTradersApi Trader { get; init; }
+    public required Trader0XinsiderComTradersApi Trader
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Aggregate position and P&amp;L coverage for the trader, over its synced markets. Since 2026-10-27 (#29366) a wallet that holds a sports or esports market has only sports and esports markets synced, so markets_synced, markets_resolved, markets_open, unrealized_mtm, cost_basis_locked and the resolved win figures cover those markets; before, they covered every Polymarket market. A wallet with no sports or esports market can still carry older markets of other categories until they are deleted. markets_total, total_realized_pnl and synced_realized_pnl still cover every Polymarket market of the wallet. Omitted entirely (key absent, never null) when the trader is not in the local database or native net economics is unavailable. Realized fields remain numbers when present, including a genuine zero.
@@ -26,7 +30,11 @@ public record TraderContext
     /// Human-readable statement of the point-in-time snapshot semantics (data_as_of is the open-position clock -- the latest /positions snapshot, else the last completed sync; the snapshot advances only open positions, so resolved counts and win rate can include settled markets recorded after the last full sync; native realized P&amp;L follows its accounting snapshot -- not a live feed; re-fetch for fresher data).
     /// </summary>
     [JsonPropertyName("freshness_note")]
-    public required string FreshnessNote { get; init; }
+    public required string FreshnessNote
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

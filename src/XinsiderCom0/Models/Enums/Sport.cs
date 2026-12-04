@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Sport>))]
-public sealed record Sport : OpenStringEnum<Sport>
+public sealed class Sport : OpenStringEnum<Sport>
 {
     private Sport(string value) : base(value)
     {

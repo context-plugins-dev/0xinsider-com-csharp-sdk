@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// available when a live-score frame supplied this game's scores.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Scores>))]
-public sealed record Scores : OpenStringEnum<Scores>
+public sealed class Scores : OpenStringEnum<Scores>
 {
     private Scores(string value) : base(value)
     {

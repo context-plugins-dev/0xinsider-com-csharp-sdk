@@ -14,7 +14,11 @@ public record LargeTradeInsertedV2Data
     /// Stable identity of this trade's event. It equals the envelope <c>id</c>, and the <c>id</c> of the same event on <c>GET /api/v1/events/feed/since</c>.
     /// </summary>
     [JsonPropertyName("event_id")]
-    public required string EventId { get; init; }
+    public required string EventId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Numeric id of the trade. <c>GET /api/v1/large-trades/{id}</c> accepts it.
@@ -26,7 +30,11 @@ public record LargeTradeInsertedV2Data
     /// Polymarket condition id of the market.
     /// </summary>
     [JsonPropertyName("condition_id")]
-    public required string ConditionId { get; init; }
+    public required string ConditionId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// 0xinsider's numeric id for the wallet.
@@ -38,7 +46,11 @@ public record LargeTradeInsertedV2Data
     /// Address of the wallet that made the trade.
     /// </summary>
     [JsonPropertyName("wallet")]
-    public required string Wallet { get; init; }
+    public required string Wallet
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The wallet's grade when the event was published; <c>null</c> when it has none.
@@ -50,22 +62,38 @@ public record LargeTradeInsertedV2Data
     /// USD notional of the trade; decimal string.
     /// </summary>
     [JsonPropertyName("size_usd")]
-    public required string SizeUsd { get; init; }
+    public required string SizeUsd
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Shares traded; decimal string.
     /// </summary>
     [JsonPropertyName("shares")]
-    public required string Shares { get; init; }
+    public required string Shares
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Price paid per share; decimal string.
     /// </summary>
     [JsonPropertyName("price")]
-    public required string Price { get; init; }
+    public required string Price
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("side")]
-    public required Side Side { get; init; }
+    public required Side Side
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Polymarket's index of the outcome traded.

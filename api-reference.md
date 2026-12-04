@@ -2,6 +2,8 @@
 
 Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
+Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
+
 > Source: [XinsiderCom0Client](src/XinsiderCom0/XinsiderCom0Client.cs)
 
 ## Account
@@ -421,7 +423,7 @@ catch (ApiException<GetEventReplaySinceError> ex)
 > Source: [Games](src/XinsiderCom0/Api/Games.cs)
 
 <details>
-<summary><code>Task&lt;ApiV1GamesResponse1&gt; GetGame(GetGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ApiV1GamesResponseGetGame&gt; GetGame(GetGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -445,7 +447,7 @@ The same game object GET /api/v1/games returns, for one event_slug, including so
 try
 {
     var response = await client.Games.GetGame(new GetGameRequest { EventSlug = "some example string" });
-    // TODO: Handle 'response' of type ApiV1GamesResponse1
+    // TODO: Handle 'response' of type ApiV1GamesResponseGetGame
 }
 catch (ApiException<GetGameError> ex)
 {
@@ -474,7 +476,7 @@ catch (ApiException<GetGameError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1GamesResponse1](src/XinsiderCom0/Models/ApiV1GamesResponse1.cs)</code>
+**OnSuccess**: <code>[ApiV1GamesResponseGetGame](src/XinsiderCom0/Models/ApiV1GamesResponseGetGame.cs)</code>
 
 **OnError**: <code>[ApiException](src/XinsiderCom0/Core/Exceptions/ApiException.cs)&lt;[GetGameError](src/XinsiderCom0/Errors/GetGameError.cs)&gt;</code>
 
@@ -557,7 +559,7 @@ catch (ApiException<ListGamesError> ex)
 > Source: [InsiderRadar](src/XinsiderCom0/Api/InsiderRadar.cs)
 
 <details>
-<summary><code>Task&lt;ApiV1InsiderRadarResponse1&gt; GetInsiderRadarFlag(GetInsiderRadarFlagRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ApiV1InsiderRadarResponseGetInsiderRadarFlag&gt; GetInsiderRadarFlag(GetInsiderRadarFlagRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -584,7 +586,7 @@ try
     {
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type ApiV1InsiderRadarResponse1
+    // TODO: Handle 'response' of type ApiV1InsiderRadarResponseGetInsiderRadarFlag
 }
 catch (ApiException<GetInsiderRadarFlagError> ex)
 {
@@ -613,7 +615,7 @@ catch (ApiException<GetInsiderRadarFlagError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1InsiderRadarResponse1](src/XinsiderCom0/Models/ApiV1InsiderRadarResponse1.cs)</code>
+**OnSuccess**: <code>[ApiV1InsiderRadarResponseGetInsiderRadarFlag](src/XinsiderCom0/Models/ApiV1InsiderRadarResponseGetInsiderRadarFlag.cs)</code>
 
 **OnError**: <code>[ApiException](src/XinsiderCom0/Core/Exceptions/ApiException.cs)&lt;[GetInsiderRadarFlagError](src/XinsiderCom0/Errors/GetInsiderRadarFlagError.cs)&gt;</code>
 
@@ -766,7 +768,7 @@ catch (ApiException<ListLargePositionsError> ex)
 > Source: [LargeTrades](src/XinsiderCom0/Api/LargeTrades.cs)
 
 <details>
-<summary><code>Task&lt;ApiV1LargeTradesResponse1&gt; GetLargeTrade(GetLargeTradeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ApiV1LargeTradesResponseGetLargeTrade&gt; GetLargeTrade(GetLargeTradeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -790,7 +792,7 @@ Returns one large trade by raw whale_alerts.id or the wt_-prefixed id emitted by
 try
 {
     var response = await client.LargeTrades.GetLargeTrade(new GetLargeTradeRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type ApiV1LargeTradesResponse1
+    // TODO: Handle 'response' of type ApiV1LargeTradesResponseGetLargeTrade
 }
 catch (ApiException<GetLargeTradeError> ex)
 {
@@ -819,7 +821,7 @@ catch (ApiException<GetLargeTradeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1LargeTradesResponse1](src/XinsiderCom0/Models/ApiV1LargeTradesResponse1.cs)</code>
+**OnSuccess**: <code>[ApiV1LargeTradesResponseGetLargeTrade](src/XinsiderCom0/Models/ApiV1LargeTradesResponseGetLargeTrade.cs)</code>
 
 **OnError**: <code>[ApiException](src/XinsiderCom0/Core/Exceptions/ApiException.cs)&lt;[GetLargeTradeError](src/XinsiderCom0/Errors/GetLargeTradeError.cs)&gt;</code>
 
@@ -832,7 +834,7 @@ catch (ApiException<GetLargeTradeError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ApiV1WhaleTradesResponse1&gt; GetWhaleTrade(GetWhaleTradeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ApiV1WhaleTradesResponseGetWhaleTrade&gt; GetWhaleTrade(GetWhaleTradeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -856,7 +858,7 @@ Returns one whale trade by raw whale_alerts.id or the wt_-prefixed id emitted by
 try
 {
     var response = await client.LargeTrades.GetWhaleTrade(new GetWhaleTradeRequest { Id = "some example string" });
-    // TODO: Handle 'response' of type ApiV1WhaleTradesResponse1
+    // TODO: Handle 'response' of type ApiV1WhaleTradesResponseGetWhaleTrade
 }
 catch (ApiException<GetWhaleTradeError> ex)
 {
@@ -885,7 +887,7 @@ catch (ApiException<GetWhaleTradeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1WhaleTradesResponse1](src/XinsiderCom0/Models/ApiV1WhaleTradesResponse1.cs)</code>
+**OnSuccess**: <code>[ApiV1WhaleTradesResponseGetWhaleTrade](src/XinsiderCom0/Models/ApiV1WhaleTradesResponseGetWhaleTrade.cs)</code>
 
 **OnError**: <code>[ApiException](src/XinsiderCom0/Core/Exceptions/ApiException.cs)&lt;[GetWhaleTradeError](src/XinsiderCom0/Errors/GetWhaleTradeError.cs)&gt;</code>
 
@@ -1682,9 +1684,9 @@ try
 }
 catch (ApiException<OpenMcpEventStreamError> ex)
 {
-    if (ex.Error.TryGetApiErrorModel(out var error))
+    if (ex.Error.TryGetApiError0XinsiderComMcpApi(out var error))
     {
-        // TODO: Handle 'error' of type ApiErrorModel
+        // TODO: Handle 'error' of type ApiError0XinsiderComMcpApi
     }
 }
 ```
@@ -1749,7 +1751,11 @@ try
 {
     var response = await client.Markets.BatchGetMarketFlow(new BatchGetMarketFlowRequest
     {
-        Body = new ApiV1MarketsFlowBatchRequest { ConditionIds = ["0x1234567890abcdef"], Timeframe = Timeframe4._24H },
+        Body = new ApiV1MarketsFlowBatchRequest
+        {
+            ConditionIds = ["0x1234567890abcdef"],
+            Timeframe = TimeframeVariantByfwzh._24H,
+        },
     });
     // TODO: Handle 'response' of type ApiV1MarketsFlowBatchResponse
 }
@@ -1818,7 +1824,11 @@ try
 {
     var response = await client.Markets.BatchGetMarketIntel(new BatchGetMarketIntelRequest
     {
-        Body = new ApiV1MarketsIntelBatchRequest { ConditionIds = ["0x1234567890abcdef"], Timeframe = Timeframe4._24H },
+        Body = new ApiV1MarketsIntelBatchRequest
+        {
+            ConditionIds = ["0x1234567890abcdef"],
+            Timeframe = TimeframeVariantByfwzh._24H,
+        },
     });
     // TODO: Handle 'response' of type ApiV1MarketsIntelBatchResponse
 }
@@ -3121,7 +3131,7 @@ catch (ApiException<GetPickOfTheDayLedgerError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ApiV1PickOfTheDayLedgerResponse1&gt; GetPickOfTheDayLedgerEntry(GetPickOfTheDayLedgerEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry&gt; GetPickOfTheDayLedgerEntry(GetPickOfTheDayLedgerEntryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3148,7 +3158,7 @@ try
     {
         PickId = "some example string",
     });
-    // TODO: Handle 'response' of type ApiV1PickOfTheDayLedgerResponse1
+    // TODO: Handle 'response' of type ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry
 }
 catch (ApiException<GetPickOfTheDayLedgerEntryError> ex)
 {
@@ -3177,7 +3187,7 @@ catch (ApiException<GetPickOfTheDayLedgerEntryError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1PickOfTheDayLedgerResponse1](src/XinsiderCom0/Models/ApiV1PickOfTheDayLedgerResponse1.cs)</code>
+**OnSuccess**: <code>[ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry](src/XinsiderCom0/Models/ApiV1PickOfTheDayLedgerResponseGetPickOfTheDayLedgerEntry.cs)</code>
 
 **OnError**: <code>[ApiException](src/XinsiderCom0/Core/Exceptions/ApiException.cs)&lt;[GetPickOfTheDayLedgerEntryError](src/XinsiderCom0/Errors/GetPickOfTheDayLedgerEntryError.cs)&gt;</code>
 
@@ -3612,7 +3622,7 @@ catch (ApiException<GetStreamError> ex)
 > Source: [SuspiciousTrades](src/XinsiderCom0/Api/SuspiciousTrades.cs)
 
 <details>
-<summary><code>Task&lt;ApiV1SuspiciousTradesResponse1&gt; GetSuspiciousTrade(GetSuspiciousTradeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ApiV1SuspiciousTradesResponseGetSuspiciousTrade&gt; GetSuspiciousTrade(GetSuspiciousTradeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -3639,7 +3649,7 @@ try
     {
         Id = "some example string",
     });
-    // TODO: Handle 'response' of type ApiV1SuspiciousTradesResponse1
+    // TODO: Handle 'response' of type ApiV1SuspiciousTradesResponseGetSuspiciousTrade
 }
 catch (ApiException<GetSuspiciousTradeError> ex)
 {
@@ -3668,7 +3678,7 @@ catch (ApiException<GetSuspiciousTradeError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1SuspiciousTradesResponse1](src/XinsiderCom0/Models/ApiV1SuspiciousTradesResponse1.cs)</code>
+**OnSuccess**: <code>[ApiV1SuspiciousTradesResponseGetSuspiciousTrade](src/XinsiderCom0/Models/ApiV1SuspiciousTradesResponseGetSuspiciousTrade.cs)</code>
 
 **OnError**: <code>[ApiException](src/XinsiderCom0/Core/Exceptions/ApiException.cs)&lt;[GetSuspiciousTradeError](src/XinsiderCom0/Errors/GetSuspiciousTradeError.cs)&gt;</code>
 
@@ -4112,7 +4122,7 @@ try
         Body = new ApiV1TradersBatchRequest
         {
             Traders = ["swisstony", "0x0000000000000000000000000000000000000000"],
-            Expand = [Expand10XinsiderComTradersApi.Strategy],
+            Expand = [ExpandVariantKiupkc.Strategy],
         },
     });
     // TODO: Handle 'response' of type ApiV1TradersBatchResponse
@@ -5467,7 +5477,7 @@ catch (ApiException<ActivateWebhookSecretError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ApiV1WebhooksResponse1&gt; CreateWebhook(CreateWebhookOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ApiV1WebhooksResponseWithoutHasMore&gt; CreateWebhook(CreateWebhookOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5500,7 +5510,7 @@ try
             EventTypes = [WebhookEventType.WhaleTradesInserted],
         },
     });
-    // TODO: Handle 'response' of type ApiV1WebhooksResponse1
+    // TODO: Handle 'response' of type ApiV1WebhooksResponseWithoutHasMore
 }
 catch (ApiException<CreateWebhookError> ex)
 {
@@ -5529,7 +5539,7 @@ catch (ApiException<CreateWebhookError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1WebhooksResponse1](src/XinsiderCom0/Models/ApiV1WebhooksResponse1.cs)</code>
+**OnSuccess**: <code>[ApiV1WebhooksResponseWithoutHasMore](src/XinsiderCom0/Models/ApiV1WebhooksResponseWithoutHasMore.cs)</code>
 
 **OnError**: <code>[ApiException](src/XinsiderCom0/Core/Exceptions/ApiException.cs)&lt;[CreateWebhookError](src/XinsiderCom0/Errors/CreateWebhookError.cs)&gt;</code>
 
@@ -5614,7 +5624,7 @@ catch (ApiException<CreateWebhookVerificationAttemptError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ApiV1WebhooksResponse1&gt; DeleteWebhook(DeleteWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ApiV1WebhooksResponseWithoutHasMore&gt; DeleteWebhook(DeleteWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5642,7 +5652,7 @@ try
         Id = 1L,
         IdempotencyKey = "wh_idem_01HX7Y9ZQ4K7Z0Q2E4N6A8C1BF",
     });
-    // TODO: Handle 'response' of type ApiV1WebhooksResponse1
+    // TODO: Handle 'response' of type ApiV1WebhooksResponseWithoutHasMore
 }
 catch (ApiException<DeleteWebhookError> ex)
 {
@@ -5671,7 +5681,7 @@ catch (ApiException<DeleteWebhookError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1WebhooksResponse1](src/XinsiderCom0/Models/ApiV1WebhooksResponse1.cs)</code>
+**OnSuccess**: <code>[ApiV1WebhooksResponseWithoutHasMore](src/XinsiderCom0/Models/ApiV1WebhooksResponseWithoutHasMore.cs)</code>
 
 **OnError**: <code>[ApiException](src/XinsiderCom0/Core/Exceptions/ApiException.cs)&lt;[DeleteWebhookError](src/XinsiderCom0/Errors/DeleteWebhookError.cs)&gt;</code>
 
@@ -5684,7 +5694,7 @@ catch (ApiException<DeleteWebhookError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ApiV1WebhooksResponse1&gt; GetWebhook(GetWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ApiV1WebhooksResponseWithoutHasMore&gt; GetWebhook(GetWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -5708,7 +5718,7 @@ Returns one webhook destination owned by the authenticated API key user.
 try
 {
     var response = await client.WebhooksApi.GetWebhook(new GetWebhookRequest { Id = 1L });
-    // TODO: Handle 'response' of type ApiV1WebhooksResponse1
+    // TODO: Handle 'response' of type ApiV1WebhooksResponseWithoutHasMore
 }
 catch (ApiException<GetWebhookError> ex)
 {
@@ -5737,7 +5747,7 @@ catch (ApiException<GetWebhookError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1WebhooksResponse1](src/XinsiderCom0/Models/ApiV1WebhooksResponse1.cs)</code>
+**OnSuccess**: <code>[ApiV1WebhooksResponseWithoutHasMore](src/XinsiderCom0/Models/ApiV1WebhooksResponseWithoutHasMore.cs)</code>
 
 **OnError**: <code>[ApiException](src/XinsiderCom0/Core/Exceptions/ApiException.cs)&lt;[GetWebhookError](src/XinsiderCom0/Errors/GetWebhookError.cs)&gt;</code>
 
@@ -6299,7 +6309,7 @@ catch (ApiException<RotateWebhookSecretError> ex)
 </details>
 
 <details>
-<summary><code>Task&lt;ApiV1WebhooksResponse1&gt; UpdateWebhook(UpdateWebhookOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;ApiV1WebhooksResponseWithoutHasMore&gt; UpdateWebhook(UpdateWebhookOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -6328,7 +6338,7 @@ try
         IdempotencyKey = "wh_idem_01HX7Y9ZQ4K7Z0Q2E4N6A8C1BF",
         Body = new UpdateWebhookRequest { Name = "Updated webhook", Enabled = true },
     });
-    // TODO: Handle 'response' of type ApiV1WebhooksResponse1
+    // TODO: Handle 'response' of type ApiV1WebhooksResponseWithoutHasMore
 }
 catch (ApiException<UpdateWebhookError> ex)
 {
@@ -6357,7 +6367,7 @@ catch (ApiException<UpdateWebhookError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>[ApiV1WebhooksResponse1](src/XinsiderCom0/Models/ApiV1WebhooksResponse1.cs)</code>
+**OnSuccess**: <code>[ApiV1WebhooksResponseWithoutHasMore](src/XinsiderCom0/Models/ApiV1WebhooksResponseWithoutHasMore.cs)</code>
 
 **OnError**: <code>[ApiException](src/XinsiderCom0/Core/Exceptions/ApiException.cs)&lt;[UpdateWebhookError](src/XinsiderCom0/Errors/UpdateWebhookError.cs)&gt;</code>
 

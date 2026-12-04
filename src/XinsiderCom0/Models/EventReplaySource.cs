@@ -15,7 +15,7 @@ public record EventReplaySource
     public string Owner { get; } = "whale_alerts";
 
     [JsonPropertyName("provider_fetch_at_request_time")]
-    public string ProviderFetchAtRequestTime { get; } = "False";
+    public bool ProviderFetchAtRequestTime { get; } = false;
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

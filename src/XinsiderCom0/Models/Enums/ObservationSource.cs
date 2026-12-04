@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// The clock used for observed_at. board_snapshot is this service’s cache observation, not a provider source timestamp.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ObservationSource>))]
-public sealed record ObservationSource : OpenStringEnum<ObservationSource>
+public sealed class ObservationSource : OpenStringEnum<ObservationSource>
 {
     private ObservationSource(string value) : base(value)
     {

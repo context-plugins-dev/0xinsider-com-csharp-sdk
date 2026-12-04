@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Tennis tour this competitor belongs to. Present for every tennis entry whether or not <c>headshot</c> resolved, so a consumer can tell a tennis player with no photo from a non-tennis team. Absent for every other sport. Only <c>atp</c> and <c>wta</c> name a gender; the ITF World Tennis Tour runs men's and women's events and the provider does not say which, so <c>itf</c> means tennis with gender unknown.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Tour>))]
-public sealed record Tour : OpenStringEnum<Tour>
+public sealed class Tour : OpenStringEnum<Tour>
 {
     private Tour(string value) : base(value)
     {

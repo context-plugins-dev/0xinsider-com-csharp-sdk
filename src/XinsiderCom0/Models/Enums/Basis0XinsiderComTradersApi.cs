@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// The rule behind realized_pnl, the same basis as pnl.in_scope.basis on GET /api/v1/trader/{address}.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Basis0XinsiderComTradersApi>))]
-public sealed record Basis0XinsiderComTradersApi : OpenStringEnum<Basis0XinsiderComTradersApi>
+public sealed class Basis0XinsiderComTradersApi : OpenStringEnum<Basis0XinsiderComTradersApi>
 {
     private Basis0XinsiderComTradersApi(string value) : base(value)
     {

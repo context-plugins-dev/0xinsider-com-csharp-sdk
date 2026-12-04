@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 
 namespace XinsiderCom0.Models;
@@ -11,10 +13,18 @@ public record ExploreGroup
     public string Type { get; } = "group";
 
     [JsonPropertyName("event_slug")]
-    public required string EventSlug { get; init; }
+    public required string EventSlug
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("parent_title")]
-    public required string ParentTitle { get; init; }
+    public required string ParentTitle
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("image")]
     public required string? Image { get; init; }
@@ -33,7 +43,11 @@ public record ExploreGroup
     /// </summary>
     [JsonPropertyName("markets")]
     [MaxLength(12)]
-    public required IReadOnlyList<ExploreMarket> Markets { get; init; }
+    public required IReadOnlyList<ExploreMarket> Markets
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The volume of the group's highest-volume market, which is markets[0]: the same figure as that market's volume, Polymarket's cumulative taker volume in shares rather than cash. Null when unavailable.
@@ -55,4 +69,44 @@ public record ExploreGroup
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ExploreGroup? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Type.ValueEquals(other.Type)
+            && EventSlug.ValueEquals(other.EventSlug)
+            && ParentTitle.ValueEquals(other.ParentTitle)
+            && Image.ValueEquals(other.Image)
+            && Platform.ValueEquals(other.Platform)
+            && Category.ValueEquals(other.Category)
+            && Markets.ValueEquals(other.Markets)
+            && RepVolume.ValueEquals(other.RepVolume)
+            && RepLargeTrades.ValueEquals(other.RepLargeTrades)
+            && RepWhales.ValueEquals(other.RepWhales)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Type);
+        hash.AddValue(EventSlug);
+        hash.AddValue(ParentTitle);
+        hash.AddValue(Image);
+        hash.AddValue(Platform);
+        hash.AddValue(Category);
+        hash.AddValue(Markets);
+        hash.AddValue(RepVolume);
+        hash.AddValue(RepLargeTrades);
+        hash.AddValue(RepWhales);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

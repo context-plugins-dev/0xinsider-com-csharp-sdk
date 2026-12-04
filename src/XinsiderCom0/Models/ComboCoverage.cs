@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
 
@@ -9,13 +10,21 @@ namespace XinsiderCom0.Models;
 public record ComboCoverage
 {
     [JsonPropertyName("state")]
-    public required State1 State { get; init; }
+    public required StateComboCoverage State
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("ingest_enabled")]
     public required bool IngestEnabled { get; init; }
 
     [JsonPropertyName("cursors")]
-    public required IReadOnlyList<ComboCoverageCursor> Cursors { get; init; }
+    public required IReadOnlyList<ComboCoverageCursor> Cursors
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("max_lag_blocks")]
     public required long? MaxLagBlocks { get; init; }
@@ -37,4 +46,40 @@ public record ComboCoverage
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ComboCoverage? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return State.ValueEquals(other.State)
+            && IngestEnabled.ValueEquals(other.IngestEnabled)
+            && Cursors.ValueEquals(other.Cursors)
+            && MaxLagBlocks.ValueEquals(other.MaxLagBlocks)
+            && OldestCursorUpdate.ValueEquals(other.OldestCursorUpdate)
+            && LifecycleLagBlocks.ValueEquals(other.LifecycleLagBlocks)
+            && LifecycleBackfilling.ValueEquals(other.LifecycleBackfilling)
+            && ComputedAt.ValueEquals(other.ComputedAt)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(State);
+        hash.AddValue(IngestEnabled);
+        hash.AddValue(Cursors);
+        hash.AddValue(MaxLagBlocks);
+        hash.AddValue(OldestCursorUpdate);
+        hash.AddValue(LifecycleLagBlocks);
+        hash.AddValue(LifecycleBackfilling);
+        hash.AddValue(ComputedAt);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

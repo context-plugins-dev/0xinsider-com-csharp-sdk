@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Source cohort or additive projection view. emerging_pile is projected from wider_holder after source computation, overlaps its funnel denominator, and uses the source row's directional evidence.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Cohort>))]
-public sealed record Cohort : OpenStringEnum<Cohort>
+public sealed class Cohort : OpenStringEnum<Cohort>
 {
     private Cohort(string value) : base(value)
     {

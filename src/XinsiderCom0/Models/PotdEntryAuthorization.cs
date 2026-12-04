@@ -20,43 +20,79 @@ public record PotdEntryAuthorization
     /// Identifier for the policy recorded with this authorization. It does not replace the returned max_entry_price or expires_at. Existing grants retain their recorded values.
     /// </summary>
     [JsonPropertyName("policy_version")]
-    public required PolicyVersion PolicyVersion { get; init; }
+    public required PolicyVersion PolicyVersion
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("condition_id")]
-    public required string ConditionId { get; init; }
+    public required string ConditionId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("token_id")]
-    public required string TokenId { get; init; }
+    public required string TokenId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("outcome_index")]
-    public required OutcomeIndex OutcomeIndex { get; init; }
+    public required OutcomeIndex OutcomeIndex
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Canonical sport bucket, not display_category.
     /// </summary>
     [JsonPropertyName("category")]
-    public required string Category { get; init; }
+    public required string Category
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Exact provider parent event ID, or provider event ID when no parent exists.
     /// </summary>
     [JsonPropertyName("canonical_event_id")]
-    public required string CanonicalEventId { get; init; }
+    public required string CanonicalEventId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Maximum authorized order price as an exact decimal string, excluding fees. Quote a current executable book for the actual stake and keep the submitted order price at or below this bound. Actual fills may be lower; this limit does not guarantee a fill or define fair probability.
     /// </summary>
     [JsonPropertyName("max_entry_price")]
-    public required string MaxEntryPrice { get; init; }
+    public required string MaxEntryPrice
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Selected-token best ask from the recorded reference book at issuance. This is a reference quote, not the authorized order-price limit; use max_entry_price for that limit.
     /// </summary>
     [JsonPropertyName("reference_best_ask")]
-    public required string ReferenceBestAsk { get; init; }
+    public required string ReferenceBestAsk
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("reference_book_hash")]
-    public required string ReferenceBookHash { get; init; }
+    public required string ReferenceBookHash
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("reference_book_at")]
     public required DateTimeOffset ReferenceBookAt { get; init; }

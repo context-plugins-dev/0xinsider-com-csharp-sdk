@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Canonical sport bucket.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Category>))]
-public sealed record Category : OpenStringEnum<Category>
+public sealed class Category : OpenStringEnum<Category>
 {
     private Category(string value) : base(value)
     {

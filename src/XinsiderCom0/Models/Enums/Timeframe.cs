@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Timeframe>))]
-public sealed record Timeframe : OpenStringEnum<Timeframe>
+public sealed class Timeframe : OpenStringEnum<Timeframe>
 {
     private Timeframe(string value) : base(value)
     {

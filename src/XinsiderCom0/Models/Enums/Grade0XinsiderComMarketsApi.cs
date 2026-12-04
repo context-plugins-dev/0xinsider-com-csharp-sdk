@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// All-time trader grade. This route lists the S/A/B cohort only, the same cohort a Pick of the Day roster lists.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Grade0XinsiderComMarketsApi>))]
-public sealed record Grade0XinsiderComMarketsApi : OpenStringEnum<Grade0XinsiderComMarketsApi>
+public sealed class Grade0XinsiderComMarketsApi : OpenStringEnum<Grade0XinsiderComMarketsApi>
 {
     private Grade0XinsiderComMarketsApi(string value) : base(value)
     {

@@ -14,25 +14,41 @@ public record GameFreshness
     /// Which board half produced this game.
     /// </summary>
     [JsonPropertyName("source")]
-    public required Source0XinsiderComGamesApi Source { get; init; }
+    public required Source0XinsiderComGamesApi Source
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Whether that half returned a truthful source body for this read.
     /// </summary>
     [JsonPropertyName("source_status")]
-    public required SourceStatus SourceStatus { get; init; }
+    public required SourceStatus SourceStatus
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Whether that half had a source body at all. not_applicable means the sport has no configured source for that half.
     /// </summary>
     [JsonPropertyName("source_availability")]
-    public required SourceAvailability SourceAvailability { get; init; }
+    public required SourceAvailability SourceAvailability
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Freshness of the cached source body, never inferred from the response clock or the row count.
     /// </summary>
     [JsonPropertyName("source_freshness")]
-    public required SourceFreshness SourceFreshness { get; init; }
+    public required SourceFreshness SourceFreshness
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The source body's data vintage. Omitted when the read has no vintage anchor, which is not age zero.

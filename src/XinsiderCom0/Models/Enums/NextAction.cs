@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// What to do next: poll the status route after poll_after_s, follow the download route, or submit a new export. Published beside status so a status value added later does not strand a client.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<NextAction>))]
-public sealed record NextAction : OpenStringEnum<NextAction>
+public sealed class NextAction : OpenStringEnum<NextAction>
 {
     private NextAction(string value) : base(value)
     {

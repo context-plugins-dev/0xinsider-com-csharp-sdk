@@ -17,13 +17,21 @@ public record SnapshotState
     /// durable for canonical daily, ISO-week, and monthly snapshot identities; ephemeral for explicit weekly from/to ranges, which are recomputed within a bounded 31-day window and never persisted.
     /// </summary>
     [JsonPropertyName("storage")]
-    public required Storage Storage { get; init; }
+    public required Storage Storage
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// final only for a body whose source read started at or after final_after (the UTC close of the range plus the whale-trade ingestion budget). rolling for a live range and for a closed range still inside that budget: such a body refreshes every five minutes, is rebuilt once after final_after, and is then frozen. Before 2026-09-22 a closed range read final from the calendar alone, even for a body built before the range ended (#16225).
     /// </summary>
     [JsonPropertyName("status")]
-    public required Status10XinsiderComReportsApi Status { get; init; }
+    public required StatusSnapshotState Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("generated_at")]
     public required DateTimeOffset GeneratedAt { get; init; }

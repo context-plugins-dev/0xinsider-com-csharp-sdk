@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Freshness of the cached source body, never inferred from the response clock or the row count.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<SourceFreshness>))]
-public sealed record SourceFreshness : OpenStringEnum<SourceFreshness>
+public sealed class SourceFreshness : OpenStringEnum<SourceFreshness>
 {
     private SourceFreshness(string value) : base(value)
     {

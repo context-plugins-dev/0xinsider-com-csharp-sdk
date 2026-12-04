@@ -62,7 +62,7 @@ public sealed record ListPositionsRequest
     /// <summary>
     /// Filter by the binary outcome side. <c>yes</c> maps to outcome_index=0, <c>no</c> to outcome_index=1.
     /// </summary>
-    public Side2? Side { get; init; }
+    public SideListPositions? Side { get; init; }
 
     /// <summary>
     /// Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete.

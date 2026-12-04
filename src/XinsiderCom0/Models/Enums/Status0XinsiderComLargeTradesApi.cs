@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// fresh when every group is fresh, unavailable when every group is unavailable, and partial in every other case.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Status0XinsiderComLargeTradesApi>))]
-public sealed record Status0XinsiderComLargeTradesApi : OpenStringEnum<Status0XinsiderComLargeTradesApi>
+public sealed class Status0XinsiderComLargeTradesApi : OpenStringEnum<Status0XinsiderComLargeTradesApi>
 {
     private Status0XinsiderComLargeTradesApi(string value) : base(value)
     {

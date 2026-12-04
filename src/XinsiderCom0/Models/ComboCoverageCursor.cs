@@ -10,7 +10,11 @@ public record ComboCoverageCursor
     /// Indexed contract.
     /// </summary>
     [JsonPropertyName("contract")]
-    public required string Contract { get; init; }
+    public required string Contract
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("last_block")]
     public required long LastBlock { get; init; }
@@ -19,7 +23,11 @@ public record ComboCoverageCursor
     public required long SeedBlock { get; init; }
 
     [JsonPropertyName("seed_origin")]
-    public required string SeedOrigin { get; init; }
+    public required string SeedOrigin
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("chain_finalized_block")]
     public required long? ChainFinalizedBlock { get; init; }

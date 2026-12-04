@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.Enums;
 
@@ -12,10 +13,18 @@ public record TrendingWallet
     /// Prefixed trader ID (<c>trd_...</c>).
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("address")]
-    public required string Address { get; init; }
+    public required string Address
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// 1-based rank within the full ranked set (stable across pages).
@@ -102,7 +111,7 @@ public record TrendingWallet
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("pnl_correction")]
-    public PnlCorrection3? PnlCorrection { get; init; }
+    public PnlCorrectionTrendingWallet? PnlCorrection { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("all_time_score")]
@@ -116,14 +125,82 @@ public record TrendingWallet
     /// The wallet's sports and esports realized P&amp;L on each UTC day of the window, ascending, one point a day, pnl_usd 0 on a day with none: the same in-scope realized day series the trader P&amp;L endpoint serves. Empty while daily_pnl_series_status is pending, which never means zero. It leaves out non-sports markets, so it does not sum to trending_pnl_usd, which is Polymarket's leaderboard figure across all markets.
     /// </summary>
     [JsonPropertyName("daily_pnl_series")]
-    public required IReadOnlyList<DailyPnlSeries> DailyPnlSeries { get; init; }
+    public required IReadOnlyList<DailyPnlSeries> DailyPnlSeries
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// <c>ready</c> when daily_pnl_series is served; an all-zero one is a wallet with no sports or esports P&amp;L in the window. <c>pending</c> when the wallet's sports and esports record does not carry its daily series yet, or the wallet is not in the 0xinsider database: daily_pnl_series is empty and never means zero. Retry later.
     /// </summary>
     [JsonPropertyName("daily_pnl_series_status")]
-    public required DailyPnlSeriesStatus DailyPnlSeriesStatus { get; init; }
+    public required DailyPnlSeriesStatus DailyPnlSeriesStatus
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(TrendingWallet? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Address.ValueEquals(other.Address)
+            && Rank.ValueEquals(other.Rank)
+            && Username.ValueEquals(other.Username)
+            && ProfileImageUrl.ValueEquals(other.ProfileImageUrl)
+            && Platform.ValueEquals(other.Platform)
+            && TrendingPnlUsd.ValueEquals(other.TrendingPnlUsd)
+            && WindowVolumeUsd.ValueEquals(other.WindowVolumeUsd)
+            && WindowVolumeShares.ValueEquals(other.WindowVolumeShares)
+            && WindowMarketsTraded.ValueEquals(other.WindowMarketsTraded)
+            && WindowTradeDays.ValueEquals(other.WindowTradeDays)
+            && Grade.ValueEquals(other.Grade)
+            && StreakTier.ValueEquals(other.StreakTier)
+            && InScopeRealizedPnl.ValueEquals(other.InScopeRealizedPnl)
+            && AllTimePnlUsd.ValueEquals(other.AllTimePnlUsd)
+            && PnlCorrection.ValueEquals(other.PnlCorrection)
+            && AllTimeScore.ValueEquals(other.AllTimeScore)
+            && LastSynced.ValueEquals(other.LastSynced)
+            && DailyPnlSeries.ValueEquals(other.DailyPnlSeries)
+            && DailyPnlSeriesStatus.ValueEquals(other.DailyPnlSeriesStatus)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Address);
+        hash.AddValue(Rank);
+        hash.AddValue(Username);
+        hash.AddValue(ProfileImageUrl);
+        hash.AddValue(Platform);
+        hash.AddValue(TrendingPnlUsd);
+        hash.AddValue(WindowVolumeUsd);
+        hash.AddValue(WindowVolumeShares);
+        hash.AddValue(WindowMarketsTraded);
+        hash.AddValue(WindowTradeDays);
+        hash.AddValue(Grade);
+        hash.AddValue(StreakTier);
+        hash.AddValue(InScopeRealizedPnl);
+        hash.AddValue(AllTimePnlUsd);
+        hash.AddValue(PnlCorrection);
+        hash.AddValue(AllTimeScore);
+        hash.AddValue(LastSynced);
+        hash.AddValue(DailyPnlSeries);
+        hash.AddValue(DailyPnlSeriesStatus);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

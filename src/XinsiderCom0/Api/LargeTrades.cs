@@ -34,14 +34,14 @@ public sealed class LargeTrades
     /// Get large trade by ID
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1LargeTradesResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1LargeTradesResponseGetLargeTrade"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetLargeTradeError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns one large trade by raw whale_alerts.id or the wt_-prefixed id emitted by list and history responses.
     /// </remarks>
-    public Task<ApiV1LargeTradesResponse1> GetLargeTrade(GetLargeTradeRequest request,
+    public Task<ApiV1LargeTradesResponseGetLargeTrade> GetLargeTrade(GetLargeTradeRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -54,7 +54,7 @@ public sealed class LargeTrades
             ],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiV1LargeTradesResponse1>(),
+            JsonResponse.Create<ApiV1LargeTradesResponseGetLargeTrade>(),
             GetLargeTradeError.Response,
             AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
             requestOptions,
@@ -64,14 +64,14 @@ public sealed class LargeTrades
     /// Get whale trade by ID
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WhaleTradesResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WhaleTradesResponseGetWhaleTrade"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetWhaleTradeError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns one whale trade by raw whale_alerts.id or the wt_-prefixed id emitted by list and history responses. Deprecated alias of GET /api/v1/large-trades/{id}, kept live until its sunset on 2027-02-01 (#16304, #29351); every response carries <c>Deprecation: @1790132400</c> (RFC 9745, 2026-09-23T03:00:00Z) and a <c>Link</c> to the successor (<c>rel="successor-version"</c>) and to the versioning policy (<c>rel="deprecation"</c>). <c>Sunset: Mon, 01 Feb 2027 00:00:00 GMT</c> (RFC 8594) names that date, after which the path answers 410 Gone with error.code endpoint_retired.
     /// </remarks>
-    public Task<ApiV1WhaleTradesResponse1> GetWhaleTrade(GetWhaleTradeRequest request,
+    public Task<ApiV1WhaleTradesResponseGetWhaleTrade> GetWhaleTrade(GetWhaleTradeRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -81,7 +81,7 @@ public sealed class LargeTrades
             [new HeaderParam("If-None-Match", request.IfNoneMatch)],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiV1WhaleTradesResponse1>(),
+            JsonResponse.Create<ApiV1WhaleTradesResponseGetWhaleTrade>(),
             GetWhaleTradeError.Response,
             AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
             requestOptions,
@@ -91,7 +91,7 @@ public sealed class LargeTrades
     /// Page counterparty executions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1LargeTradesCounterpartiesExecutionsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListLargeTradeCounterpartyExecutionsError"/> when the server returns an error response.</exception>
@@ -122,7 +122,7 @@ public sealed class LargeTrades
     /// Page maker counterparties
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1LargeTradesCounterpartiesExecutionsMakersResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListLargeTradeCounterpartyMakersError"/> when the server returns an error response.</exception>
@@ -153,7 +153,7 @@ public sealed class LargeTrades
     /// Replay historical large trades
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1LargeTradesHistoryResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListLargeTradeHistoryError"/> when the server returns an error response.</exception>
@@ -197,7 +197,7 @@ public sealed class LargeTrades
     /// List large trades
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1LargeTradesResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListLargeTradesError"/> when the server returns an error response.</exception>
@@ -234,7 +234,7 @@ public sealed class LargeTrades
     /// Page counterparty executions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WhaleTradesCounterpartiesExecutionsResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListWhaleTradeCounterpartyExecutionsError"/> when the server returns an error response.</exception>
@@ -265,7 +265,7 @@ public sealed class LargeTrades
     /// Page maker counterparties
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WhaleTradesCounterpartiesExecutionsMakersResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListWhaleTradeCounterpartyMakersError"/> when the server returns an error response.</exception>
@@ -296,7 +296,7 @@ public sealed class LargeTrades
     /// Replay historical whale trades
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WhaleTradesHistoryResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListWhaleTradeHistoryError"/> when the server returns an error response.</exception>
@@ -337,7 +337,7 @@ public sealed class LargeTrades
     /// List whale trades
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1WhaleTradesResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListWhaleTradesError"/> when the server returns an error response.</exception>

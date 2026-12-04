@@ -17,7 +17,7 @@ public sealed record ExploreMarketsRequest
     /// <summary>
     /// Filter by market status. A market is closed once Polymarket has closed trading or it has resolved, and active otherwise; all returns both.
     /// </summary>
-    public Status14 Status { get; init; } = Status14.All;
+    public StatusActiveAll Status { get; init; } = StatusActiveAll.All;
 
     /// <summary>
     /// Filter by source platform. Explore is Polymarket-only; polymarket is the only supported value and the parameter is accepted for backward-compatibility but does not change the result set.

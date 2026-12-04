@@ -32,7 +32,11 @@ public record PickOfTheDayLedgerSealedEntry
     /// sha256(canonical_json(payload) || nonce), lowercase hex, no 0x prefix. Publishable the moment the pick releases: without the nonce it is not invertible.
     /// </summary>
     [JsonPropertyName("commitment_hash")]
-    public required string CommitmentHash { get; init; }
+    public required string CommitmentHash
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The construction the hash was taken with, stated in the response so a verifier never has to guess the serialization.
@@ -51,14 +55,22 @@ public record PickOfTheDayLedgerSealedEntry
     /// </summary>
     [JsonPropertyName("permalink")]
     [Format(FormatKind.Uri)]
-    public required string Permalink { get; init; }
+    public required string Permalink
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Stable pick row identity as decimal text. Never use a quality rank as identity.
     /// </summary>
     [JsonPropertyName("pick_id")]
     [RegularExpression("^[1-9][0-9]*$")]
-    public required string PickId { get; init; }
+    public required string PickId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Compatibility release slot. No quality claim; historic scheduling order is retained.
@@ -83,7 +95,11 @@ public record PickOfTheDayLedgerSealedEntry
     /// Explicit proof provenance: 1 retains historic eight-field canonical JSON; 2 binds stable pick_id and version without pick_rank.
     /// </summary>
     [JsonPropertyName("commitment_version")]
-    public required CommitmentVersion CommitmentVersion { get; init; }
+    public required CommitmentVersion CommitmentVersion
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

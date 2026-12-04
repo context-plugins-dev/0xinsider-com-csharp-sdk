@@ -10,7 +10,11 @@ public record WalletGradeChangedRequest
     /// Stable event id, identical across retries of the same logical event.
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("type")]
     public string Type { get; } = "wallet_grade_changed";
@@ -25,7 +29,11 @@ public record WalletGradeChangedRequest
     /// <c>wallet_grade_changed</c> data (Pro and Max): a tracked wallet's grade moved on a re-grade.
     /// </summary>
     [JsonPropertyName("data")]
-    public required WalletGradeChangedData Data { get; init; }
+    public required WalletGradeChangedData Data
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

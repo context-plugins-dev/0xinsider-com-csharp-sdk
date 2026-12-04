@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 
 namespace XinsiderCom0.Models;
@@ -11,7 +12,11 @@ public record LargePosition
     /// Composite prefixed ID <c>pos_&lt;wallet&gt;:&lt;condition_id&gt;:&lt;outcome_index&gt;</c>.
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Provider discriminator. Always polymarket.
@@ -57,7 +62,11 @@ public record LargePosition
     /// Every outcome the wallet holds, primary first. holdings[0] restates the top-level per-outcome fields; a further entry is a leg those fields do not describe. No amount here is a share-proportional slice of a both-sides total.
     /// </summary>
     [JsonPropertyName("holdings")]
-    public required IReadOnlyList<Holding> Holdings { get; init; }
+    public required IReadOnlyList<Holding> Holdings
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Live share count for this position.
@@ -112,11 +121,77 @@ public record LargePosition
     public required DateTimeOffset LastUpdatedAt { get; init; }
 
     [JsonPropertyName("trader")]
-    public required Trader0XinsiderComLargePositionsApi Trader { get; init; }
+    public required Trader0XinsiderComLargePositionsApi Trader
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("market")]
-    public required Market0XinsiderComLargePositionsApi Market { get; init; }
+    public required Market0XinsiderComLargePositionsApi Market
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(LargePosition? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Platform.ValueEquals(other.Platform)
+            && TotalSizeUsd.ValueEquals(other.TotalSizeUsd)
+            && PositionUnrealizedPnl.ValueEquals(other.PositionUnrealizedPnl)
+            && CombinedValueUsd.ValueEquals(other.CombinedValueUsd)
+            && CombinedUnrealizedPnl.ValueEquals(other.CombinedUnrealizedPnl)
+            && IsTwoSided.ValueEquals(other.IsTwoSided)
+            && Holdings.ValueEquals(other.Holdings)
+            && ShareCount.ValueEquals(other.ShareCount)
+            && AvgEntryPrice.ValueEquals(other.AvgEntryPrice)
+            && CurrentPrice.ValueEquals(other.CurrentPrice)
+            && OutcomeLabel.ValueEquals(other.OutcomeLabel)
+            && TokenId.ValueEquals(other.TokenId)
+            && EventLegCount.ValueEquals(other.EventLegCount)
+            && EventTotalValueUsd.ValueEquals(other.EventTotalValueUsd)
+            && FirstSeenAt.ValueEquals(other.FirstSeenAt)
+            && LastUpdatedAt.ValueEquals(other.LastUpdatedAt)
+            && Trader.ValueEquals(other.Trader)
+            && Market.ValueEquals(other.Market)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Platform);
+        hash.AddValue(TotalSizeUsd);
+        hash.AddValue(PositionUnrealizedPnl);
+        hash.AddValue(CombinedValueUsd);
+        hash.AddValue(CombinedUnrealizedPnl);
+        hash.AddValue(IsTwoSided);
+        hash.AddValue(Holdings);
+        hash.AddValue(ShareCount);
+        hash.AddValue(AvgEntryPrice);
+        hash.AddValue(CurrentPrice);
+        hash.AddValue(OutcomeLabel);
+        hash.AddValue(TokenId);
+        hash.AddValue(EventLegCount);
+        hash.AddValue(EventTotalValueUsd);
+        hash.AddValue(FirstSeenAt);
+        hash.AddValue(LastUpdatedAt);
+        hash.AddValue(Trader);
+        hash.AddValue(Market);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

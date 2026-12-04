@@ -20,7 +20,7 @@ Accessor: `client.Positions` · Source: `src/XinsiderCom0/Api/Positions.cs` · 1
 | `ListPositionsRequest` | `src/XinsiderCom0/Requests/Positions/ListPositionsRequest.cs` |
 | `Consistency` | `src/XinsiderCom0/Models/Enums/Consistency.cs` |
 | `MinGrade` | `src/XinsiderCom0/Models/Enums/MinGrade.cs` |
-| `Side2` | `src/XinsiderCom0/Models/Enums/Side2.cs` |
+| `SideListPositions` | `src/XinsiderCom0/Models/Enums/SideListPositions.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
 | `ApiV1PositionsResponse` | `src/XinsiderCom0/Models/ApiV1PositionsResponse.cs` |
 | `ListPositionsError` | `src/XinsiderCom0/Errors/ListPositionsError.cs` |

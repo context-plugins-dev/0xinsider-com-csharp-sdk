@@ -21,7 +21,7 @@ public sealed record GetMarketSnapshotRequest
     /// <summary>
     /// Include trust metadata for current_price and spread_bps. Repeatable: trust.
     /// </summary>
-    public IReadOnlyList<Expand10XinsiderComMarketsApi>? ExpandQuery { get; init; }
+    public IReadOnlyList<ExpandGetMarketSnapshot>? ExpandQuery { get; init; }
 
     /// <summary>
     /// Opt into strict query-name validation. The default is compatible: unknown names are ignored and reported in X-Query-Ignored. With strict, an unknown name returns 400 bad_request with error.reason unknown_query_parameter before the handler runs, including when its percent escape is incomplete.

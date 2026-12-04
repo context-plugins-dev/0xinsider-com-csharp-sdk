@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Sections represented by the artifact. JSON and NDJSON carry the full envelope and trades; CSV carries trade rows only.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Coverage>))]
-public sealed record Coverage : OpenStringEnum<Coverage>
+public sealed class Coverage : OpenStringEnum<Coverage>
 {
     private Coverage(string value) : base(value)
     {

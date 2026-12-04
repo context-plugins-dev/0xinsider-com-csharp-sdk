@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// available when the provider supplied a kickoff.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Schedule>))]
-public sealed record Schedule : OpenStringEnum<Schedule>
+public sealed class Schedule : OpenStringEnum<Schedule>
 {
     private Schedule(string value) : base(value)
     {

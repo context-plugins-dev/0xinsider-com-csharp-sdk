@@ -640,6 +640,161 @@ public record XinsiderCom0EventPayload
         else if (TryGetUnknown(out var unknownValue)) otherwise(unknownValue);
         else throw new InvalidOperationException($"{nameof(XinsiderCom0EventPayload)} holds no value.");
     }
+
+    public virtual bool Equals(XinsiderCom0EventPayload? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return this switch
+        {
+            _ when TryGetLargeTradeInsertedV2Request(out var value) => other.TryGetLargeTradeInsertedV2Request(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetLargeTradesInsertedRequest(out var value) => other.TryGetLargeTradesInsertedRequest(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetWhaleTradesInsertedRequest(out var value) => other.TryGetWhaleTradesInsertedRequest(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetLiveSportsUpdatedRequest(out var value) => other.TryGetLiveSportsUpdatedRequest(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetTraderSyncedRequest(out var value) => other.TryGetTraderSyncedRequest(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetWhaleTraderSyncedRequest(out var value) => other.TryGetWhaleTraderSyncedRequest(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetLargePositionsUpdatedRequest(out var value) => other.TryGetLargePositionsUpdatedRequest(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetWalletGradeChangedRequest(out var value) => other.TryGetWalletGradeChangedRequest(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetSuspiciousTradeFlaggedRequest(out var value) => other.TryGetSuspiciousTradeFlaggedRequest(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetInsiderRadarFlagRaisedRequest(out var value) => other.TryGetInsiderRadarFlagRaisedRequest(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetSharpMoneyFlowDetectedRequest(out var value) => other.TryGetSharpMoneyFlowDetectedRequest(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetSmartMoneyFlowDetectedRequest(out var value) => other.TryGetSmartMoneyFlowDetectedRequest(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetExportJobReadyRequest(out var value) => other.TryGetExportJobReadyRequest(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetExportJobFailedRequest(out var value) => other.TryGetExportJobFailedRequest(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetExportJobExpiredRequest(out var value) => other.TryGetExportJobExpiredRequest(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetExportJobCancelledRequest(out var value) => other.TryGetExportJobCancelledRequest(
+                    out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ when TryGetUnknown(out var value) => other.TryGetUnknown(out var otherValue)
+                && value.ValueEquals(otherValue),
+            _ => false
+        };
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+
+        if (TryGetLargeTradeInsertedV2Request(out var largeTradeInsertedV2RequestValue))
+        {
+            hash.Add(0);
+            hash.AddValue(largeTradeInsertedV2RequestValue);
+        }
+        else if (TryGetLargeTradesInsertedRequest(out var largeTradesInsertedRequestValue))
+        {
+            hash.Add(1);
+            hash.AddValue(largeTradesInsertedRequestValue);
+        }
+        else if (TryGetWhaleTradesInsertedRequest(out var whaleTradesInsertedRequestValue))
+        {
+            hash.Add(2);
+            hash.AddValue(whaleTradesInsertedRequestValue);
+        }
+        else if (TryGetLiveSportsUpdatedRequest(out var liveSportsUpdatedRequestValue))
+        {
+            hash.Add(3);
+            hash.AddValue(liveSportsUpdatedRequestValue);
+        }
+        else if (TryGetTraderSyncedRequest(out var traderSyncedRequestValue))
+        {
+            hash.Add(4);
+            hash.AddValue(traderSyncedRequestValue);
+        }
+        else if (TryGetWhaleTraderSyncedRequest(out var whaleTraderSyncedRequestValue))
+        {
+            hash.Add(5);
+            hash.AddValue(whaleTraderSyncedRequestValue);
+        }
+        else if (TryGetLargePositionsUpdatedRequest(out var largePositionsUpdatedRequestValue))
+        {
+            hash.Add(6);
+            hash.AddValue(largePositionsUpdatedRequestValue);
+        }
+        else if (TryGetWalletGradeChangedRequest(out var walletGradeChangedRequestValue))
+        {
+            hash.Add(7);
+            hash.AddValue(walletGradeChangedRequestValue);
+        }
+        else if (TryGetSuspiciousTradeFlaggedRequest(out var suspiciousTradeFlaggedRequestValue))
+        {
+            hash.Add(8);
+            hash.AddValue(suspiciousTradeFlaggedRequestValue);
+        }
+        else if (TryGetInsiderRadarFlagRaisedRequest(out var insiderRadarFlagRaisedRequestValue))
+        {
+            hash.Add(9);
+            hash.AddValue(insiderRadarFlagRaisedRequestValue);
+        }
+        else if (TryGetSharpMoneyFlowDetectedRequest(out var sharpMoneyFlowDetectedRequestValue))
+        {
+            hash.Add(10);
+            hash.AddValue(sharpMoneyFlowDetectedRequestValue);
+        }
+        else if (TryGetSmartMoneyFlowDetectedRequest(out var smartMoneyFlowDetectedRequestValue))
+        {
+            hash.Add(11);
+            hash.AddValue(smartMoneyFlowDetectedRequestValue);
+        }
+        else if (TryGetExportJobReadyRequest(out var exportJobReadyRequestValue))
+        {
+            hash.Add(12);
+            hash.AddValue(exportJobReadyRequestValue);
+        }
+        else if (TryGetExportJobFailedRequest(out var exportJobFailedRequestValue))
+        {
+            hash.Add(13);
+            hash.AddValue(exportJobFailedRequestValue);
+        }
+        else if (TryGetExportJobExpiredRequest(out var exportJobExpiredRequestValue))
+        {
+            hash.Add(14);
+            hash.AddValue(exportJobExpiredRequestValue);
+        }
+        else if (TryGetExportJobCancelledRequest(out var exportJobCancelledRequestValue))
+        {
+            hash.Add(15);
+            hash.AddValue(exportJobCancelledRequestValue);
+        }
+        else if (TryGetUnknown(out var unknownValue))
+        {
+            hash.Add(16);
+            hash.AddValue(unknownValue);
+        }
+
+        return hash.ToHashCode();
+    }
 }
 
 file sealed class XinsiderCom0EventPayloadConverter : JsonConverter<XinsiderCom0EventPayload>

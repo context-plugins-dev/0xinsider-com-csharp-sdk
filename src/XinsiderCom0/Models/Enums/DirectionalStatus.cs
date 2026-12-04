@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Truthful state of the directional read, which classifies each graded holder by its fresh synced legs across the game's markets and, when holder_scan_complete is true, by Polymarket's currentValue on both outcomes of this market. A wider_holder row can remain emitted with unavailable and terminal wider_holder_emitted; in_play fails closed instead and terminates as in_play_directional_unavailable.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<DirectionalStatus>))]
-public sealed record DirectionalStatus : OpenStringEnum<DirectionalStatus>
+public sealed class DirectionalStatus : OpenStringEnum<DirectionalStatus>
 {
     private DirectionalStatus(string value) : base(value)
     {

@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Bucketing granularity that produced these candles.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Resolution>))]
-public sealed record Resolution : OpenStringEnum<Resolution>
+public sealed class Resolution : OpenStringEnum<Resolution>
 {
     private Resolution(string value) : base(value)
     {

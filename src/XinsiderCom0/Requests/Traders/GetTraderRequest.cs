@@ -22,7 +22,7 @@ public sealed record GetTraderRequest
     /// <summary>
     /// Include heavy fields and trust metadata. Repeatable: strategy, categories, trust. quant_metrics is accepted and returns nothing since 2026-10-27.
     /// </summary>
-    public IReadOnlyList<Expand10XinsiderComTradersApi>? ExpandQuery { get; init; }
+    public IReadOnlyList<ExpandVariantKiupkc>? ExpandQuery { get; init; }
 
     /// <summary>
     /// Opt into a whole-response freshness ceiling in seconds. The server returns 200 only when data_quality.status is fresh and data_quality.as_of is no older than this value; otherwise it returns 409 with error.reason=freshness_ceiling_unsatisfied. No refresh or alternate read is attempted.

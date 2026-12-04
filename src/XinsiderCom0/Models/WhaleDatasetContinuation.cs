@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 
@@ -12,13 +13,21 @@ public record WhaleDatasetContinuation
     /// Opaque commit-safe replay cursor; replay the same condition_id and min_size.
     /// </summary>
     [JsonPropertyName("cursor")]
-    public required string Cursor { get; init; }
+    public required string Cursor
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Writer floor included by the replay cursor. It can precede the snapshot horizon to include arrivals after the finite window end.
     /// </summary>
     [JsonPropertyName("from_commit_xid")]
-    public required string FromCommitXid { get; init; }
+    public required string FromCommitXid
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("condition_id")]
     public required string? ConditionId { get; init; }
@@ -30,13 +39,21 @@ public record WhaleDatasetContinuation
     public required string? MinSize { get; init; }
 
     [JsonPropertyName("deduplication_identity")]
-    public required string DeduplicationIdentity { get; init; }
+    public required string DeduplicationIdentity
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("time_window_applies_to_deltas")]
-    public string TimeWindowAppliesToDeltas { get; } = "False";
+    public bool TimeWindowAppliesToDeltas { get; } = false;
 
     [JsonPropertyName("delivery")]
-    public required string Delivery { get; init; }
+    public required string Delivery
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

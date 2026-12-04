@@ -13,7 +13,11 @@ public record TraderPnlInScope
     /// The rule behind realized_pnl: polymarket_sports_esports_v1 (Polymarket's sports and esports category figures plus apportioned rebates) or sports_esports_split_v1 (the published realized figure split by cost). A new value means the rule changed; compare figures only within one basis.
     /// </summary>
     [JsonPropertyName("basis")]
-    public required string Basis { get; init; }
+    public required string Basis
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Sports and esports realized P&amp;L in USD, display-safe. null when the split basis has no published realized figure to split.

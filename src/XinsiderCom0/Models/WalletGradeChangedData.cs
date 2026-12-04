@@ -14,7 +14,11 @@ public record WalletGradeChangedData
     /// Lowercased proxy wallet address.
     /// </summary>
     [JsonPropertyName("wallet")]
-    public required string Wallet { get; init; }
+    public required string Wallet
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// 0xinsider's numeric id for the wallet.
@@ -26,16 +30,28 @@ public record WalletGradeChangedData
     /// The grade before the move. Never equal to <c>new_grade</c>.
     /// </summary>
     [JsonPropertyName("old_grade")]
-    public required OldGrade OldGrade { get; init; }
+    public required OldGrade OldGrade
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("new_grade")]
-    public required NewGrade NewGrade { get; init; }
+    public required NewGrade NewGrade
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// <c>upgrade</c> when <c>new_grade</c> is better than <c>old_grade</c>, else <c>downgrade</c>.
     /// </summary>
     [JsonPropertyName("direction")]
-    public required Direction0XinsiderComWebhooksApi Direction { get; init; }
+    public required Direction0XinsiderComWebhooksApi Direction
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Cohort skill index that drove the grade, 0 to 1.

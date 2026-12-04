@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Every capability the API serves reports supported. The field names a per-capability status so a client can branch on coverage; no other value is emitted.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<PlatformCapabilityStatus>))]
-public sealed record PlatformCapabilityStatus : OpenStringEnum<PlatformCapabilityStatus>
+public sealed class PlatformCapabilityStatus : OpenStringEnum<PlatformCapabilityStatus>
 {
     private PlatformCapabilityStatus(string value) : base(value)
     {

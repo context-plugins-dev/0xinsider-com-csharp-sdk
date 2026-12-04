@@ -10,7 +10,11 @@ public record SuspiciousTradeFlaggedRequest
     /// Stable event id, identical across retries of the same logical event.
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("type")]
     public string Type { get; } = "suspicious_trade_flagged";
@@ -25,7 +29,11 @@ public record SuspiciousTradeFlaggedRequest
     /// <c>suspicious_trade_flagged</c> data (Pro and Max): a trade's suspicion score crossed the flag threshold for the first time. The deprecated spelling <c>insider_radar_flag_raised</c> delivers the same object until its sunset on 2027-02-01 (#29352).
     /// </summary>
     [JsonPropertyName("data")]
-    public required SuspiciousTradeFlaggedData Data { get; init; }
+    public required SuspiciousTradeFlaggedData Data
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

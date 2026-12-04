@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// The provider status folded onto one vocabulary across leagues. unknown means the provider sent a value this API has no meaning for; provider_status keeps that value verbatim. Omitted when no live-score frame carries a status.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<MatchStatus>))]
-public sealed record MatchStatus : OpenStringEnum<MatchStatus>
+public sealed class MatchStatus : OpenStringEnum<MatchStatus>
 {
     private MatchStatus(string value) : base(value)
     {

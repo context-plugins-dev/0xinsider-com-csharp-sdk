@@ -11,7 +11,7 @@ Accessor: `client.Games` · Source: `src/XinsiderCom0/Api/Games.cs` · 2 operati
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `GetGame(GetGameRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `EventSlug`
-- **Returns**: `ApiV1GamesResponse1`
+- **Returns**: `ApiV1GamesResponseGetGame`
 - **Error**: `ApiException<GetGameError>` — **Case A (typed)**
 - **Error accessors**: `TryGetApiErrorModel([NotNullWhen(true)] out ApiErrorModel? value)` [401, 402, 403, 404, 408, 423, 429, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -19,7 +19,7 @@ Accessor: `client.Games` · Source: `src/XinsiderCom0/Api/Games.cs` · 2 operati
 | --- | --- |
 | `GetGameRequest` | `src/XinsiderCom0/Requests/Games/GetGameRequest.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
-| `ApiV1GamesResponse1` | `src/XinsiderCom0/Models/ApiV1GamesResponse1.cs` |
+| `ApiV1GamesResponseGetGame` | `src/XinsiderCom0/Models/ApiV1GamesResponseGetGame.cs` |
 | `GetGameError` | `src/XinsiderCom0/Errors/GetGameError.cs` |
 | `ApiErrorModel` | `src/XinsiderCom0/Models/ApiErrorModel.cs` |
 

@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Sanitized last observation. Null before an observation; queued retries may retain their previous failure outcome.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Outcome0XinsiderComWebhooksApi>))]
-public sealed record Outcome0XinsiderComWebhooksApi : OpenStringEnum<Outcome0XinsiderComWebhooksApi>
+public sealed class Outcome0XinsiderComWebhooksApi : OpenStringEnum<Outcome0XinsiderComWebhooksApi>
 {
     private Outcome0XinsiderComWebhooksApi(string value) : base(value)
     {

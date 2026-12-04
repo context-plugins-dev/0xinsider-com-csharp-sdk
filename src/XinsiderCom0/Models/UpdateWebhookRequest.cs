@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Core.Validation;
 using XinsiderCom0.Core.Validation.Attributes;
@@ -41,4 +43,34 @@ public record UpdateWebhookRequest
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(UpdateWebhookRequest? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Name.ValueEquals(other.Name)
+            && Url.ValueEquals(other.Url)
+            && EventTypes.ValueEquals(other.EventTypes)
+            && TradeFilters.ValueEquals(other.TradeFilters)
+            && Enabled.ValueEquals(other.Enabled)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Name);
+        hash.AddValue(Url);
+        hash.AddValue(EventTypes);
+        hash.AddValue(TradeFilters);
+        hash.AddValue(Enabled);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

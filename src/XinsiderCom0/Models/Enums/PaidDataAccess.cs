@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<PaidDataAccess>))]
-public sealed record PaidDataAccess : OpenStringEnum<PaidDataAccess>
+public sealed class PaidDataAccess : OpenStringEnum<PaidDataAccess>
 {
     private PaidDataAccess(string value) : base(value)
     {

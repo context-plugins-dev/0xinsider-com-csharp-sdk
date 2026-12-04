@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Window0XinsiderComLeaderboardApi>))]
-public sealed record Window0XinsiderComLeaderboardApi : OpenStringEnum<Window0XinsiderComLeaderboardApi>
+public sealed class Window0XinsiderComLeaderboardApi : OpenStringEnum<Window0XinsiderComLeaderboardApi>
 {
     private Window0XinsiderComLeaderboardApi(string value) : base(value)
     {

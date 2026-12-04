@@ -32,10 +32,13 @@ internal sealed record PageState<TResponse> : IPageState<TResponse, PageState<TR
         if (_hasMore?.Invoke(page, headers) is { } hasMore)
             return hasMore ? this with { Page = currentPage + 1 } : null;
 
+        if (totalPages is not null)
+            return this with { Page = currentPage + 1 };
+
         if (itemCount == 0)
             return null;
 
-        if (totalPages is null && _limit is { } limit && itemCount < limit)
+        if (_limit is { } limit && itemCount < limit)
             return null;
 
         return this with { Page = currentPage + 1 };

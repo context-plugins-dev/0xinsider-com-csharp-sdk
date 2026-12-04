@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Shape the provider score string was parsed into. <c>two_side</c> is one aggregate per side (basketball <c>105-98</c>), <c>multi_set</c> is per-set columns (tennis <c>6-7(5-7), 6-0, 1-0</c>), <c>esports_series</c> is a maps/sets/format triplet (<c>000-000|2-0|Bo3</c>). Omitted when the score could not be parsed.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ScoreFormat>))]
-public sealed record ScoreFormat : OpenStringEnum<ScoreFormat>
+public sealed class ScoreFormat : OpenStringEnum<ScoreFormat>
 {
     private ScoreFormat(string value) : base(value)
     {

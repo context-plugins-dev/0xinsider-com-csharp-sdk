@@ -18,7 +18,7 @@ internal sealed class UriFactory
     public Uri Create(UrlTemplate urlTemplate, IReadOnlyCollection<Param> queryParameters,
         IReadOnlyCollection<TemplateParam> templateParams)
     {
-        var hostPath = _templateParamsFactory.Create(urlTemplate, templateParams);
+        var hostPath = $"{urlTemplate.ResolveBaseUrl()}/{_templateParamsFactory.Create(urlTemplate.Path, templateParams)}";
 
         var queryString = _factory.Serialize(queryParameters);
         var separator = hostPath.IndexOf('?') < 0 ? '?' : '&';

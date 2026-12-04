@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 
@@ -15,13 +16,21 @@ public record ExportJobFailedData
     public string Status { get; } = "failed";
 
     [JsonPropertyName("format")]
-    public required string Format { get; init; }
+    public required string Format
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("next_action")]
     public string NextAction { get; } = "resubmit";
 
     [JsonPropertyName("failure_reason")]
-    public required string FailureReason { get; init; }
+    public required string FailureReason
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

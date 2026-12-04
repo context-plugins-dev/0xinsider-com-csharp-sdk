@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// S is best; ungraded trades do not match.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<MinGrade0XinsiderComWebhooksApi>))]
-public sealed record MinGrade0XinsiderComWebhooksApi : OpenStringEnum<MinGrade0XinsiderComWebhooksApi>
+public sealed class MinGrade0XinsiderComWebhooksApi : OpenStringEnum<MinGrade0XinsiderComWebhooksApi>
 {
     private MinGrade0XinsiderComWebhooksApi(string value) : base(value)
     {

@@ -10,7 +10,11 @@ public record WhaleTradesInsertedRequest
     /// Stable event id, identical across retries of the same logical event.
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("type")]
     public string Type { get; } = "whale_trades_inserted";
@@ -25,7 +29,11 @@ public record WhaleTradesInsertedRequest
     /// <c>large_trades_inserted</c> data (Pro and Max): new large trades were ingested. It carries a count and no trade; subscribe to <c>large_trade_inserted_v2</c> for the trade itself. The deprecated spelling <c>whale_trades_inserted</c> delivers the same object until its sunset on 2027-02-01 (#29352).
     /// </summary>
     [JsonPropertyName("data")]
-    public required LargeTradesInsertedData Data { get; init; }
+    public required LargeTradesInsertedData Data
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

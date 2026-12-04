@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Models.AnyOf;
@@ -17,10 +18,18 @@ public record ComboLeg
     public required long ModuleId { get; init; }
 
     [JsonPropertyName("state")]
-    public required State State { get; init; }
+    public required State State
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("market")]
-    public required Market0XinsiderComAccountApi Market { get; init; }
+    public required Market0XinsiderComAccountApi Market
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

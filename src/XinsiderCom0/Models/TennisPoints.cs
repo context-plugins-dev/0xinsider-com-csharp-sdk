@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using XinsiderCom0.Core.Extensions;
 using XinsiderCom0.Core.Models;
 using XinsiderCom0.Core.Validation.Attributes;
 using XinsiderCom0.Models.Enums;
@@ -28,7 +29,11 @@ public record TennisPoints
     [JsonPropertyName("player_keys")]
     [MinLength(2)]
     [MaxLength(2)]
-    public required IReadOnlyList<int> PlayerKeys { get; init; }
+    public required IReadOnlyList<int> PlayerKeys
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Current-game point values in first/second order. Read strings, including A for advantage and numeric tiebreak points. Missing points are not zero.
@@ -36,7 +41,11 @@ public record TennisPoints
     [JsonPropertyName("points")]
     [MinLength(2)]
     [MaxLength(2)]
-    public required IReadOnlyList<string> Points { get; init; }
+    public required IReadOnlyList<string> Points
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// The serving player in live_score.scores display order. Omitted when API-Tennis does not identify the server.
@@ -77,7 +86,11 @@ public record TennisPoints
     [JsonPropertyName("games")]
     [MinLength(2)]
     [MaxLength(2)]
-    public required IReadOnlyList<int> Games { get; init; }
+    public required IReadOnlyList<int> Games
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// API-Tennis games in every listed set, first set first, each in first/second order. Present only when Polymarket publishes no score for the match (tennis doubles): display these as the set score, and discard the group once live_score carries a nonzero game. A deciding match tie-break is listed as games, for example 9-5. Omitted for every other match.
@@ -88,4 +101,46 @@ public record TennisPoints
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(TennisPoints? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Source.ValueEquals(other.Source)
+            && MatchKey.ValueEquals(other.MatchKey)
+            && PlayerKeys.ValueEquals(other.PlayerKeys)
+            && Points.ValueEquals(other.Points)
+            && ServingSide.ValueEquals(other.ServingSide)
+            && SourceRevision.ValueEquals(other.SourceRevision)
+            && ObservedAt.ValueEquals(other.ObservedAt)
+            && ExpiresAt.ValueEquals(other.ExpiresAt)
+            && SetNumber.ValueEquals(other.SetNumber)
+            && Games.ValueEquals(other.Games)
+            && SetGames.ValueEquals(other.SetGames)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Source);
+        hash.AddValue(MatchKey);
+        hash.AddValue(PlayerKeys);
+        hash.AddValue(Points);
+        hash.AddValue(ServingSide);
+        hash.AddValue(SourceRevision);
+        hash.AddValue(ObservedAt);
+        hash.AddValue(ExpiresAt);
+        hash.AddValue(SetNumber);
+        hash.AddValue(Games);
+        hash.AddValue(SetGames);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

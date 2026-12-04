@@ -10,7 +10,11 @@ public record LargeTradeInsertedV2Request
     /// Stable event id, identical across retries of the same logical event.
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("type")]
     public string Type { get; } = "large_trade_inserted_v2";
@@ -25,7 +29,11 @@ public record LargeTradeInsertedV2Request
     /// <c>large_trade_inserted_v2</c> data (Pro and Max): one large trade, with the trade itself. The three amounts are decimal strings that keep the stored precision: parse them with a decimal library when the exact value matters. The endpoint's <c>trade_filters</c> decide which trades it receives.
     /// </summary>
     [JsonPropertyName("data")]
-    public required LargeTradeInsertedV2Data Data { get; init; }
+    public required LargeTradeInsertedV2Data Data
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

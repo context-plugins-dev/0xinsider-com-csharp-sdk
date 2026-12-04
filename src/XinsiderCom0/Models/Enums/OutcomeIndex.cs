@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(IntEnumConverter<OutcomeIndex>))]
-public sealed record OutcomeIndex : OpenIntEnum<OutcomeIndex>
+public sealed class OutcomeIndex : OpenIntEnum<OutcomeIndex>
 {
     private OutcomeIndex(long value) : base(value)
     {

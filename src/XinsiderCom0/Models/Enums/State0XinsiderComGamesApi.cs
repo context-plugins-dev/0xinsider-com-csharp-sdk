@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// scheduled: kickoff is ahead or the provider still calls it scheduled. live: the provider reports it in play. paused: halftime or a provider-reported break. ended: the provider reported a final, an award or a forfeit. postponed, cancelled, suspended, delayed: the provider's own verdict, kept distinct. A tennis match that the provider still lists in play, with no live score feed and no change of period or score for 3 hours, also reads suspended. unknown: no provider state reached this read. A kickoff in the past is never read as live on its own.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<State0XinsiderComGamesApi>))]
-public sealed record State0XinsiderComGamesApi : OpenStringEnum<State0XinsiderComGamesApi>
+public sealed class State0XinsiderComGamesApi : OpenStringEnum<State0XinsiderComGamesApi>
 {
     private State0XinsiderComGamesApi(string value) : base(value)
     {

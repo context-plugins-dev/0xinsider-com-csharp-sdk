@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Whether that half returned a truthful source body for this read.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<SourceStatus>))]
-public sealed record SourceStatus : OpenStringEnum<SourceStatus>
+public sealed class SourceStatus : OpenStringEnum<SourceStatus>
 {
     private SourceStatus(string value) : base(value)
     {

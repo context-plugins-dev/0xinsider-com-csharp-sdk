@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// The wallet's own side of this fill: buy or sell.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Action0XinsiderComTradersApi>))]
-public sealed record Action0XinsiderComTradersApi : OpenStringEnum<Action0XinsiderComTradersApi>
+public sealed class Action0XinsiderComTradersApi : OpenStringEnum<Action0XinsiderComTradersApi>
 {
     private Action0XinsiderComTradersApi(string value) : base(value)
     {

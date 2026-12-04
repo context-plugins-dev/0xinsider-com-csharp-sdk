@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Which markets the report counts. sports_and_esports for a period that ends on or after 2026-10-21: totals, categories, top trades and the grade cohort cover sports and esports markets only. all_markets for an earlier period, whose stored report keeps every Polymarket market it published.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<MarketScope>))]
-public sealed record MarketScope : OpenStringEnum<MarketScope>
+public sealed class MarketScope : OpenStringEnum<MarketScope>
 {
     private MarketScope(string value) : base(value)
     {

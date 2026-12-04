@@ -33,14 +33,14 @@ public sealed class SuspiciousTrades
     /// Get suspicious trade by ID
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1SuspiciousTradesResponse1"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1SuspiciousTradesResponseGetSuspiciousTrade"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetSuspiciousTradeError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Returns one suspicious trade by raw whale_alerts.id or the rf_-prefixed id emitted by list responses. A flag on a market outside sports and esports returns 404 not_found with error.reason=market_out_of_scope (#27305); stop requesting it. Canonical since 2026-09-23; GET /api/v1/insider-radar/{id} is its deprecated alias and keeps answering object: radar_flag.
     /// </remarks>
-    public Task<ApiV1SuspiciousTradesResponse1> GetSuspiciousTrade(GetSuspiciousTradeRequest request,
+    public Task<ApiV1SuspiciousTradesResponseGetSuspiciousTrade> GetSuspiciousTrade(GetSuspiciousTradeRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -53,7 +53,7 @@ public sealed class SuspiciousTrades
             ],
             HttpMethod.Get,
             EmptyBody.Instance,
-            JsonResponse.Create<ApiV1SuspiciousTradesResponse1>(),
+            JsonResponse.Create<ApiV1SuspiciousTradesResponseGetSuspiciousTrade>(),
             GetSuspiciousTradeError.Response,
             AuthScheme.Any(_auth.BearerAuth, _auth.Oauth2),
             requestOptions,
@@ -63,7 +63,7 @@ public sealed class SuspiciousTrades
     /// Get suspicious trades
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiV1SuspiciousTradesResponse"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="ListSuspiciousTradesError"/> when the server returns an error response.</exception>

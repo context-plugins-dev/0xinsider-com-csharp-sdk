@@ -22,15 +22,9 @@ internal static class AuthScheme
         public IAuthScheme OrAnonymous() => new AnonymousFallbackScheme(scheme);
     }
 
-    private static IReadOnlyList<IAuthScheme> NonEmpty(IReadOnlyList<IAuthScheme> schemes)
-    {
-        if (schemes is null or [])
-            throw new ArgumentException("Must provide at least one scheme.", nameof(schemes));
-        if (schemes.Any(s => s is null))
-            throw new ArgumentException("All schemes must be non-null.", nameof(schemes));
-
-        return schemes;
-    }
+    private static IReadOnlyList<IAuthScheme> NonEmpty(IReadOnlyList<IAuthScheme> schemes) => schemes is null or []
+        ? throw new ArgumentException("Must provide at least one scheme.", nameof(schemes))
+        : schemes;
 
     private sealed class NoneScheme : IAuthScheme
     {

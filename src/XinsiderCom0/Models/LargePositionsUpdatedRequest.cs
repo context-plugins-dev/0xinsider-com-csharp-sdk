@@ -10,7 +10,11 @@ public record LargePositionsUpdatedRequest
     /// Stable event id, identical across retries of the same logical event.
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("type")]
     public string Type { get; } = "large_positions_updated";
@@ -25,7 +29,11 @@ public record LargePositionsUpdatedRequest
     /// <c>large_positions_updated</c> data: one large-positions refresh finished.
     /// </summary>
     [JsonPropertyName("data")]
-    public required LargePositionsUpdatedData Data { get; init; }
+    public required LargePositionsUpdatedData Data
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

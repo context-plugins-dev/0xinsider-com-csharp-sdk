@@ -11,13 +11,21 @@ public record TraderGradeAt
     /// Prefixed trader id (trd_&lt;wallet&gt;).
     /// </summary>
     [JsonPropertyName("id")]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Resolved wallet address, lowercased.
     /// </summary>
     [JsonPropertyName("address")]
-    public required string Address { get; init; }
+    public required string Address
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Requested event or decision time.
@@ -29,13 +37,17 @@ public record TraderGradeAt
     /// graded has a proven grade; ungraded is a proven null grade; unknown has no valid historical observation.
     /// </summary>
     [JsonPropertyName("status")]
-    public required Status9 Status { get; init; }
+    public required StatusTraderGradeAt Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Grade only when status is graded; null otherwise.
     /// </summary>
     [JsonPropertyName("grade")]
-    public required Grade1? Grade { get; init; }
+    public required GradeTraderGradeAt? Grade { get; init; }
 
     /// <summary>
     /// First proven visibility instant for this trader. Null when no observation exists. Earlier times remain unknown.

@@ -27,7 +27,7 @@ Accessor: `client.WebhooksApi` · Source: `src/XinsiderCom0/Api/WebhooksApi.cs` 
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `CreateWebhook(CreateWebhookOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Body`
-- **Returns**: `ApiV1WebhooksResponse1`
+- **Returns**: `ApiV1WebhooksResponseWithoutHasMore`
 - **Error**: `ApiException<CreateWebhookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetApiErrorModel([NotNullWhen(true)] out ApiErrorModel? value)` [400, 401, 402, 403, 408, 409, 413, 415, 422, 423, 429, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -36,7 +36,7 @@ Accessor: `client.WebhooksApi` · Source: `src/XinsiderCom0/Api/WebhooksApi.cs` 
 | `CreateWebhookOperationRequest` | `src/XinsiderCom0/Requests/WebhooksApi/CreateWebhookOperationRequest.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
 | `CreateWebhookRequest` | `src/XinsiderCom0/Models/CreateWebhookRequest.cs` |
-| `ApiV1WebhooksResponse1` | `src/XinsiderCom0/Models/ApiV1WebhooksResponse1.cs` |
+| `ApiV1WebhooksResponseWithoutHasMore` | `src/XinsiderCom0/Models/ApiV1WebhooksResponseWithoutHasMore.cs` |
 | `CreateWebhookError` | `src/XinsiderCom0/Errors/CreateWebhookError.cs` |
 | `ApiErrorModel` | `src/XinsiderCom0/Models/ApiErrorModel.cs` |
 
@@ -63,7 +63,7 @@ Accessor: `client.WebhooksApi` · Source: `src/XinsiderCom0/Api/WebhooksApi.cs` 
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `DeleteWebhook(DeleteWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `ApiV1WebhooksResponse1`
+- **Returns**: `ApiV1WebhooksResponseWithoutHasMore`
 - **Error**: `ApiException<DeleteWebhookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetApiErrorModel([NotNullWhen(true)] out ApiErrorModel? value)` [401, 402, 403, 404, 408, 409, 422, 423, 429, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,7 +71,7 @@ Accessor: `client.WebhooksApi` · Source: `src/XinsiderCom0/Api/WebhooksApi.cs` 
 | --- | --- |
 | `DeleteWebhookRequest` | `src/XinsiderCom0/Requests/WebhooksApi/DeleteWebhookRequest.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
-| `ApiV1WebhooksResponse1` | `src/XinsiderCom0/Models/ApiV1WebhooksResponse1.cs` |
+| `ApiV1WebhooksResponseWithoutHasMore` | `src/XinsiderCom0/Models/ApiV1WebhooksResponseWithoutHasMore.cs` |
 | `DeleteWebhookError` | `src/XinsiderCom0/Errors/DeleteWebhookError.cs` |
 | `ApiErrorModel` | `src/XinsiderCom0/Models/ApiErrorModel.cs` |
 
@@ -80,7 +80,7 @@ Accessor: `client.WebhooksApi` · Source: `src/XinsiderCom0/Api/WebhooksApi.cs` 
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `GetWebhook(GetWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`
-- **Returns**: `ApiV1WebhooksResponse1`
+- **Returns**: `ApiV1WebhooksResponseWithoutHasMore`
 - **Error**: `ApiException<GetWebhookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetApiErrorModel([NotNullWhen(true)] out ApiErrorModel? value)` [401, 402, 403, 404, 408, 423, 429, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -88,7 +88,7 @@ Accessor: `client.WebhooksApi` · Source: `src/XinsiderCom0/Api/WebhooksApi.cs` 
 | --- | --- |
 | `GetWebhookRequest` | `src/XinsiderCom0/Requests/WebhooksApi/GetWebhookRequest.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
-| `ApiV1WebhooksResponse1` | `src/XinsiderCom0/Models/ApiV1WebhooksResponse1.cs` |
+| `ApiV1WebhooksResponseWithoutHasMore` | `src/XinsiderCom0/Models/ApiV1WebhooksResponseWithoutHasMore.cs` |
 | `GetWebhookError` | `src/XinsiderCom0/Errors/GetWebhookError.cs` |
 | `ApiErrorModel` | `src/XinsiderCom0/Models/ApiErrorModel.cs` |
 
@@ -230,7 +230,7 @@ Accessor: `client.WebhooksApi` · Source: `src/XinsiderCom0/Api/WebhooksApi.cs` 
 - **Auth**: `options.BearerAuth` OR `options.Oauth2`
 - **Signature**: `UpdateWebhook(UpdateWebhookOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Id`, `Body`
-- **Returns**: `ApiV1WebhooksResponse1`
+- **Returns**: `ApiV1WebhooksResponseWithoutHasMore`
 - **Error**: `ApiException<UpdateWebhookError>` — **Case A (typed)**
 - **Error accessors**: `TryGetApiErrorModel([NotNullWhen(true)] out ApiErrorModel? value)` [400, 401, 402, 403, 404, 408, 409, 413, 415, 422, 423, 429, 500, 503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -239,7 +239,7 @@ Accessor: `client.WebhooksApi` · Source: `src/XinsiderCom0/Api/WebhooksApi.cs` 
 | `UpdateWebhookOperationRequest` | `src/XinsiderCom0/Requests/WebhooksApi/UpdateWebhookOperationRequest.cs` |
 | `XQueryValidation` | `src/XinsiderCom0/Models/Enums/XQueryValidation.cs` |
 | `UpdateWebhookRequest` | `src/XinsiderCom0/Models/UpdateWebhookRequest.cs` |
-| `ApiV1WebhooksResponse1` | `src/XinsiderCom0/Models/ApiV1WebhooksResponse1.cs` |
+| `ApiV1WebhooksResponseWithoutHasMore` | `src/XinsiderCom0/Models/ApiV1WebhooksResponseWithoutHasMore.cs` |
 | `UpdateWebhookError` | `src/XinsiderCom0/Errors/UpdateWebhookError.cs` |
 | `ApiErrorModel` | `src/XinsiderCom0/Models/ApiErrorModel.cs` |
 

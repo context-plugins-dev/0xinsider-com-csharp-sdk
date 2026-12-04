@@ -12,10 +12,18 @@ namespace XinsiderCom0.Models;
 public record CategorySkillV2
 {
     [JsonPropertyName("status")]
-    public required Status20XinsiderComMarketsApi Status { get; init; }
+    public required StatusLive Status
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("model_version")]
-    public required string ModelVersion { get; init; }
+    public required string ModelVersion
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("taxonomy_version")]
     public required string? TaxonomyVersion { get; init; }
@@ -27,10 +35,18 @@ public record CategorySkillV2
     public string Scope { get; } = "observed_goldsky_primary_taker_fill";
 
     [JsonPropertyName("source_coverage")]
-    public required SourceCoverage SourceCoverage { get; init; }
+    public required SourceCoverage SourceCoverage
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("canonical_category")]
-    public required string CanonicalCategory { get; init; }
+    public required string CanonicalCategory
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonPropertyName("as_of")]
     public required DateTimeOffset AsOf { get; init; }

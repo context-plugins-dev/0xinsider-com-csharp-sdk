@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Requested holder-presence grade floor, S/A/B. A holder at that grade or better admits the row; other holders remain visible.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<MinGrade0XinsiderComMarketsApi>))]
-public sealed record MinGrade0XinsiderComMarketsApi : OpenStringEnum<MinGrade0XinsiderComMarketsApi>
+public sealed class MinGrade0XinsiderComMarketsApi : OpenStringEnum<MinGrade0XinsiderComMarketsApi>
 {
     private MinGrade0XinsiderComMarketsApi(string value) : base(value)
     {

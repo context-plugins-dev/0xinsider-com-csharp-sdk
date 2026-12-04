@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Consistency>))]
-public sealed record Consistency : OpenStringEnum<Consistency>
+public sealed class Consistency : OpenStringEnum<Consistency>
 {
     private Consistency(string value) : base(value)
     {

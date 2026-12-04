@@ -5,7 +5,7 @@ using XinsiderCom0.Core.Enum;
 namespace XinsiderCom0.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<IdentityStatus>))]
-public sealed record IdentityStatus : OpenStringEnum<IdentityStatus>
+public sealed class IdentityStatus : OpenStringEnum<IdentityStatus>
 {
     private IdentityStatus(string value) : base(value)
     {

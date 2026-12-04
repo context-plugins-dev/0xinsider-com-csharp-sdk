@@ -8,7 +8,7 @@ namespace XinsiderCom0.Models.Enums;
 /// Why next_attempt_at was scheduled: receiver_retry_after for an accepted Retry-After on a 408, 429, or 5xx response; transient_failure for a network or ordinary transient retry; permanent_or_auth_failure for another non-2xx response; manual_redelivery or configuration_changed for those queue actions. null while an attempt is in flight or once the delivery is terminal.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<RetryScheduleReason>))]
-public sealed record RetryScheduleReason : OpenStringEnum<RetryScheduleReason>
+public sealed class RetryScheduleReason : OpenStringEnum<RetryScheduleReason>
 {
     private RetryScheduleReason(string value) : base(value)
     {
